@@ -3,18 +3,18 @@
 <link rel="stylesheet" href="studio.css?v=2">
 <link rel="stylesheet" href="search-style.css?v=2">
 <link rel="stylesheet" href="lesson-style.css?v=2">
-<link rel="stylesheet" href="coupon-style.css?v=2">
+<link rel="stylesheet" href="coupon-style.css?v=3">
 <link rel="stylesheet" href="daily-style.css?v=2">
-<link rel="stylesheet" href="whiteboard-style.css?v=2">
+<link rel="stylesheet" href="whiteboard-style.css?v=3">
 <link rel="stylesheet" href="class-style.css?v=2">
 <link rel="stylesheet" href="calendar-style.css?v=2">
 <link rel="stylesheet" href="worksheets-style.css?v=2"><script src="studio.js?v=2" defer></script>
 <script src="tools.js?v=2" defer></script>
 <script src="reveal.js?v=2" defer></script>
 <script src="lesson.js?v=2" defer></script>
-<script src="coupons.js?v=2" defer></script>
+<script src="coupons.js?v=3" defer></script>
 <script src="daily.js?v=2" defer></script>
-<script src="whiteboard.js?v=2" defer></script>
+<script src="whiteboard.js?v=3" defer></script>
 <script src="classes.js?v=2" defer></script>
 <script src="calendar.js?v=2" defer></script>
 <script src="worksheets.js?v=2" defer></script>
@@ -68,12 +68,14 @@ Weekend</textarea><button id="applyWheel" type="button" style="margin-top:10px">
 
 <section id="couponsPage" class="studio-page" hidden aria-labelledby="couponHeading">
   <div class="coupon-heading">
-    <div><p class="eyebrow">DOBRA WSPÓŁPRACA MA ZNACZENIE</p><h2 id="couponHeading">Kupony dla całej klasy</h2><p class="small">Wspólny cel, małe sukcesy i przyjemny finał. Wybierz nagrodę, a kupon przyznaj, gdy klasa osiągnie ustalony cel.</p></div>
+    <div><p class="eyebrow">DOBRA WSPÓŁPRACA MA ZNACZENIE</p><h2 id="couponHeading">Kupony dla całej klasy</h2><p class="small">Wspólny cel, małe sukcesy i finał z niespodzianką. Zawartość skrzyni poznacie dopiero, gdy osiągniecie cel i ją otworzycie.</p></div>
     <span class="coupon-label">Razem na lekcji</span>
   </div>
   <div class="coupon-workspace">
-    <form id="couponForm" class="box coupon-form" novalidate>
-      <h3>Ustalcie nagrodę</h3>
+    <details id="couponTeacherSettings" class="box coupon-teacher-panel">
+      <summary id="couponTeacherSummary">Ustawienia nauczyciela <span>Przygotuj niespodziankę przed pokazaniem ekranu klasie</span></summary>
+    <form id="couponForm" class="coupon-form" novalidate>
+      <h3>Przygotuj niespodziankę</h3>
       <div class="coupon-field"><label for="couponClass">Klasa</label><input id="couponClass" name="class" maxlength="32" placeholder="np. 4b" required autocomplete="off"></div>
       <div class="coupon-field"><label for="couponGoal">Nasz wspólny cel</label><textarea id="couponGoal" name="goal" rows="3" maxlength="240" placeholder="np. Słuchamy się nawzajem i rozpoczynamy pracę po poleceniu." required></textarea><p class="small">Wpisz zachowanie, które uczniowie mogą zaobserwować i ćwiczyć.</p></div>
       <div class="coupon-field"><label for="couponReward">Nagroda dla klasy</label><select id="couponReward" name="reward" required>
@@ -94,20 +96,21 @@ Weekend</textarea><button id="applyWheel" type="button" style="margin-top:10px">
       </select></div>
       <div class="coupon-field" id="couponCustomWrap" hidden><label for="couponCustom">Nazwa własnej nagrody</label><input id="couponCustom" name="customReward" maxlength="100" placeholder="np. Klasowy turniej słówek" disabled></div>
       <div class="coupon-field"><label for="couponTiming">Kiedy wykorzystamy kupon?</label><input id="couponTiming" name="timing" maxlength="100" value="Na następnej lekcji" required><p class="small">Wybierz termin i nagrodę zgodne z zasadami ustalonymi w klasie.</p></div>
-      <button class="primary coupon-award" type="submit">Cel osiągnięty — przyznaj kupon</button>
-      <p class="coupon-notice" id="couponStatus" role="status" aria-live="polite"></p>
+      <button class="primary coupon-award" type="submit">Schowaj ustawienia i pokaż skrzynię</button>
     </form>
+    </details>
     <div class="coupon-preview-column">
       <div class="coupon-preview-heading"><h3>Skrzynia klasowych sukcesów</h3><span class="small">Nagroda za wspólny cel</span></div>
+      <div class="coupon-audience-goal"><span id="couponAudienceClass" class="coupon-label">Wasza klasa</span><p class="coupon-mini-label">NASZ WSPÓLNY CEL</p><p id="couponAudienceGoal">Każdy ma swój udział we wspólnym sukcesie.</p></div>
       <div id="couponRevealStage" class="coupon-reveal-stage" data-open="false">
-      <p id="couponChestMessage" class="coupon-chest-message">W środku czeka Wasza nagroda. Gdy osiągniecie cel, otwórzcie skrzynię.</p>
+      <p id="couponChestMessage" class="coupon-chest-message">W środku czeka niespodzianka. Gdy osiągniecie cel, otwórzcie skrzynię!</p>
       <div id="couponTicketReveal" class="coupon-ticket-reveal" hidden>
       <article id="couponPrintable" class="coupon-ticket" aria-label="Przyznany kupon klasowy">
         <div class="coupon-ticket-main">
           <div class="coupon-ticket-top"><span class="coupon-wordmark">GMorning! <span>English</span></span><span id="couponState" class="coupon-state">Projekt kuponu</span></div>
           <div class="coupon-ticket-kicker">DOBRA ROBOTA, KLASO!</div>
           <p id="couponPreviewClass" class="coupon-class-name">Wasza klasa</p>
-          <h3 id="couponPreviewReward" class="coupon-reward-name">Tu pojawi się Wasza nagroda</h3>
+          <h3 id="couponPreviewReward" class="coupon-reward-name">Niespodzianka</h3>
           <div class="coupon-goal-box"><span class="coupon-mini-label">OSIĄGNĘLIŚMY WSPÓLNY CEL</span><p id="couponPreviewGoal">Wpisz cel, nad którym pracujecie razem.</p></div>
           <div class="coupon-ticket-bottom"><div><span class="coupon-mini-label">CZAS NA NAGRODĘ</span><p id="couponPreviewTiming">Na następnej lekcji</p></div><div class="coupon-issued"><span class="coupon-mini-label" id="couponDateLabel">MAŁE KROKI, DOBRA WSPÓŁPRACA</span><p id="couponPreviewDate">Każdy ma swój udział.</p></div></div>
         </div>
@@ -141,15 +144,18 @@ Weekend</textarea><button id="applyWheel" type="button" style="margin-top:10px">
         </button>
       </div>
       </div>
-      <div class="coupon-preview-actions"><button id="couponPrint" type="button" disabled>Drukuj przyznany kupon</button><button id="couponNewDraft" type="button">Przygotuj następny kupon</button><span class="small" id="couponPrintHelp">Najpierw ustal cel i nagrodę, a potem otwórz skrzynię.</span></div>
+      <div class="coupon-preview-actions"><button id="couponPrint" type="button" disabled>Drukuj przyznany kupon</button><button id="couponNewDraft" type="button">Przygotuj następny kupon</button><span class="small" id="couponPrintHelp">Nagroda pozostaje tajemnicą aż do otwarcia skrzyni.</span></div>
+      <p class="coupon-notice" id="couponStatus" role="status" aria-live="polite"></p>
       <div class="coupon-note"><strong>Doceniaj konkretny sukces.</strong><p>Przed przyznaniem kuponu nazwij to, co klasa zrobiła dobrze. Nagroda dotyczy całej grupy, a jej wykorzystanie ustalacie wspólnie.</p></div>
     </div>
   </div>
-  <div class="box coupon-history-box">
-    <div class="row coupon-history-top"><div><h3>Historia klasowych sukcesów</h3><p class="small" id="couponStorageInfo">Kupony zapisują się tylko w tej przeglądarce.</p></div><span class="coupon-label" id="couponHistoryCount">0 kuponów</span></div>
+  <details id="couponHistoryPanel" class="box coupon-history-box">
+    <summary>Historia klasowych sukcesów <span class="coupon-label" id="couponHistoryCount">0 kuponów</span></summary>
+    <div class="coupon-history-content"><p class="small" id="couponStorageInfo">Kupony zapisują się tylko w tej przeglądarce.</p>
     <div id="couponHistory" class="coupon-history" aria-label="Przyznane kupony"></div>
     <p id="couponHistoryEmpty" class="coupon-empty">Pierwszy przyznany kupon pojawi się tutaj. Możesz do niego wrócić, wydrukować go i oznaczyć jako wykorzystany.</p>
-  </div>
+    </div>
+  </details>
 </section>
 
 <section id="dailyPage" class="studio-page" hidden aria-labelledby="dailyHeading">
@@ -210,7 +216,7 @@ Weekend</textarea><button id="applyWheel" type="button" style="margin-top:10px">
     <div id="wbBoard" class="wb-board" tabindex="0" aria-label="Biała tablica z edytowalnymi polami tekstowymi">
       <div class="wb-empty" id="wbEmpty"><span aria-hidden="true">Aa</span><strong>Od czego zaczniemy?</strong><p>Dodaj pole tekstowe i zacznij pisać.<br>Przesuwaj pola za uchwyt nad tekstem.</p></div>
     </div>
-    <div class="wb-bottom"><span id="wbSelection">Dodaj pierwsze pole tekstowe.</span><span class="wb-shortcuts">Przesuwanie: uchwyt lub strzałki na uchwycie · Shift: większy krok</span></div>
+    <div class="wb-bottom"><span id="wbSelection">Dodaj pierwsze pole tekstowe.</span><span class="wb-shortcuts">Przesuń pole górnym uchwytem · Zmień rozmiar dolnym rogiem · Strzałki / Shift</span></div>
   </div>
   <p class="small wb-storage" id="wbStorage">Treść tablicy zapisuje się tylko w tej przeglądarce na tym urządzeniu.</p>
   <p class="small wb-status" id="wbStatus" role="status" aria-live="polite"></p>

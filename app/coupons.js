@@ -17,10 +17,13 @@
   function save(){if(canStore)try{localStorage.setItem(key,JSON.stringify(coupons));}catch{canStore=false;}storageInfo();}
   function say(message,error=false){$('couponStatus').textContent=message;$('couponStatus').dataset.error=String(error);}
   function formValues(){return{className:text($('couponClass').value,32),goal:text($('couponGoal').value,240),reward:$('couponReward').value==='custom'?text($('couponCustom').value,100):text($('couponReward').value,100),timing:text($('couponTiming').value,100)};}
+  function hideTeacherPanels(){$('couponTeacherSettings').open=false;$('couponHistoryPanel').open=false;}
   function preview(coupon=null){
     const c=coupon||formValues();
+    $('couponAudienceClass').textContent=c.className?'Klasa '+c.className:'Wasza klasa';
+    $('couponAudienceGoal').textContent=c.goal||'Każdy ma swój udział we wspólnym sukcesie.';
     $('couponPreviewClass').textContent=c.className?'Klasa '+c.className:'Wasza klasa';
-    $('couponPreviewReward').textContent=c.reward||'Tu pojawi się Wasza nagroda';
+    $('couponPreviewReward').textContent=coupon?c.reward:'Niespodzianka';
     $('couponPreviewGoal').textContent=c.goal||'Wpisz cel, nad którym pracujecie razem.';
     $('couponPreviewTiming').textContent=c.timing||'Wspólnie ustalony termin';
     const state=coupon?(coupon.usedAt?'used':'earned'):'draft';
@@ -29,10 +32,10 @@
     $('couponDateLabel').textContent=coupon?'PRZYZNANO':'MAŁE KROKI, DOBRA WSPÓŁPRACA';
     $('couponPreviewDate').textContent=coupon?dateLabel(coupon.issuedAt):'Każdy ma swój udział.';
     $('couponPrint').disabled=!coupon;
-    $('couponPrintHelp').textContent=coupon?(coupon.usedAt?'Ten kupon został już wykorzystany.':'Kupon jest przyznany i gotowy do wydrukowania.'):'Najpierw ustal cel i nagrodę, a potem otwórz skrzynię.';
+    $('couponPrintHelp').textContent=coupon?(coupon.usedAt?'Ten kupon został już wykorzystany.':'Kupon jest przyznany i gotowy do wydrukowania.'):'Nagroda pozostaje tajemnicą aż do otwarcia skrzyni.';
   }
   const reducedMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function closeChest(){clearTimeout(ceremonyTimeout);$('couponRevealStage').dataset.open='false';$('couponRevealStage').classList.remove('coupon-celebrate');$('couponTicketReveal').hidden=true;$('couponChest').setAttribute('aria-expanded','false');$('couponChestButtonText').textContent='Otwórz skrzynię z kuponem';$('couponChestMessage').textContent='W środku czeka Wasza nagroda. Gdy osiągniecie cel, otwórzcie skrzynię.';}
+  function closeChest(){clearTimeout(ceremonyTimeout);$('couponRevealStage').dataset.open='false';$('couponRevealStage').classList.remove('coupon-celebrate');$('couponTicketReveal').hidden=true;$('couponChest').setAttribute('aria-expanded','false');$('couponChestButtonText').textContent='Cel osiągnięty — otwórz skrzynię';$('couponChestMessage').textContent='W środku czeka niespodzianka. Gdy osiągniecie cel, otwórzcie skrzynię!';}
   function openChest(animate=true){
     const stage=$('couponRevealStage'),wasOpen=stage.dataset.open==='true';clearTimeout(ceremonyTimeout);stage.dataset.open='true';$('couponTicketReveal').hidden=false;$('couponChest').setAttribute('aria-expanded','true');$('couponChestButtonText').textContent='Wasz kupon jest już przyznany';$('couponChestMessage').textContent='Wspólny wysiłek, wspólny sukces. Oto Wasza nagroda!';
     stage.classList.remove('coupon-celebrate');if(animate&&!wasOpen&&!reducedMotion()){void stage.offsetWidth;stage.classList.add('coupon-celebrate');ceremonyTimeout=setTimeout(()=>stage.classList.remove('coupon-celebrate'),1100);}
@@ -40,6 +43,7 @@
   function toggleCustom(){const custom=$('couponReward').value==='custom';$('couponCustomWrap').hidden=!custom;$('couponCustom').disabled=!custom;$('couponCustom').required=custom;}
   function draft(){activeId=null;toggleCustom();preview();closeChest();for(const id of ['couponClass','couponGoal','couponReward','couponCustom','couponTiming'])$(id).removeAttribute('aria-invalid');say('');}
   function loadCoupon(c,animate=true){
+    hideTeacherPanels();
     $('couponClass').value=c.className;$('couponGoal').value=c.goal;$('couponTiming').value=c.timing;
     const match=[...$('couponReward').options].some(o=>o.value===c.reward&&o.value!=='custom');
     $('couponReward').value=match?c.reward:'custom';$('couponCustom').value=match?'':c.reward;toggleCustom();activeId=c.id;roundCouponId=c.id;preview(c);openChest(animate);
@@ -65,18 +69,32 @@
     });
   }
   $('couponForm').addEventListener('input',draft);$('couponForm').addEventListener('change',draft);
-  function awardCoupon(){
+  function validatedValues(showFields){
     const c=formValues();
     const missing=[['couponClass',c.className,'Wpisz klasę.'],['couponGoal',c.goal,'Wpisz wspólny cel klasy.'],[$('couponReward').value==='custom'?'couponCustom':'couponReward',c.reward,'Wybierz nagrodę albo wpisz własną.'],['couponTiming',c.timing,'Wpisz termin wykorzystania kuponu.']].find(([,v])=>!v);
-    if(missing){const [id,,message]=missing;$(id).setAttribute('aria-invalid','true');$(id).focus();say(message,true);return;}
+    if(missing){const [id,,message]=missing;$(id).setAttribute('aria-invalid','true');if(showFields){$('couponTeacherSettings').open=true;$(id).focus();say(message,true);}else{say('Najpierw przygotuj skrzynię w ustawieniach nauczyciela.',true);}return null;}
+    return c;
+  }
+  function prepareCoupon(){
+    const c=validatedValues(true);if(!c)return;
+    const existing=coupons.find(item=>item.id===roundCouponId);
+    if(existing&&existing.className===c.className&&existing.goal===c.goal){say('Za ten cel kupon jest już przyznany. Aby przygotować nową niespodziankę, wybierz „Przygotuj następny kupon”.');return;}
+    activeId=null;preview();closeChest();hideTeacherPanels();
+    say('Skrzynia gotowa! Jej zawartość poznacie dopiero po osiągnięciu wspólnego celu.');
+    $('couponChest').focus();
+  }
+  function awardCoupon(){
+    const c=validatedValues(false);if(!c)return;
+    hideTeacherPanels();
     const existing=coupons.find(item=>item.id===roundCouponId);
     if(existing&&existing.className===c.className&&existing.goal===c.goal){loadCoupon(existing);say('Za ten cel kupon jest już przyznany. Aby nagrodzić kolejny sukces, wybierz „Przygotuj następny kupon” lub wpisz nowy cel.');return;}
     const coupon={...c,id:'coupon-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),issuedAt:new Date().toISOString(),usedAt:null};
     coupons.push(coupon);activeId=coupon.id;roundCouponId=coupon.id;save();preview(coupon);renderHistory();openChest();say('Kupon dla klasy '+coupon.className+' został przyznany.'+(canStore?' Zapisano go w tej przeglądarce.':' Możesz go teraz wydrukować; zapis jest dostępny tylko podczas tej sesji.'));
   }
-  $('couponForm').addEventListener('submit',event=>{event.preventDefault();awardCoupon();});
+  $('couponForm').addEventListener('submit',event=>{event.preventDefault();prepareCoupon();});
   $('couponChest').addEventListener('click',awardCoupon);
-  $('couponNewDraft').addEventListener('click',()=>{roundCouponId=null;activeId=null;$('couponGoal').value='';$('couponReward').value='';$('couponCustom').value='';$('couponTiming').value='Na następnej lekcji';draft();say('Skrzynia czeka na kolejny wspólny sukces. Poprzednie kupony znajdziesz w historii.');$('couponGoal').focus();});
+  $('couponNewDraft').addEventListener('click',()=>{roundCouponId=null;activeId=null;$('couponGoal').value='';$('couponReward').value='';$('couponCustom').value='';$('couponTiming').value='Na następnej lekcji';draft();hideTeacherPanels();say('Skrzynia czeka na kolejną niespodziankę. Przygotuj ją w ustawieniach nauczyciela przed pokazaniem ekranu klasie.');$('couponTeacherSummary').focus();});
   $('couponPrint').addEventListener('click',()=>{const c=coupons.find(item=>item.id===activeId);if(c)printCoupon(c);});
-  toggleCustom();storageInfo();preview();closeChest();renderHistory();
+  window.addEventListener('gmorning:page',event=>{if(event.detail?.route==='kupony')hideTeacherPanels();});
+  hideTeacherPanels();toggleCustom();storageInfo();preview();closeChest();renderHistory();
 })();
