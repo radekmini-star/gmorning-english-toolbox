@@ -1,0 +1,42 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verb Spin • GMorning!English</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4e9;color:#183e39;font:18px system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px}header,footer,.scores{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:2px solid #244a40;padding-bottom:14px}header strong{letter-spacing:-1px}button{font:inherit;font-weight:700;border:0;cursor:pointer;color:inherit;border-radius:12px;padding:13px 20px;background:#e6ecdf}button:focus-visible{outline:4px solid #bd601d}section{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;margin:34px 0}.wheel{position:relative;margin:12px auto;width:min(100%,480px);aspect-ratio:1}.wheel:before{content:'';position:absolute;z-index:2;top:-7px;left:calc(50% - 16px);border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid #163e36}canvas{width:100%;height:100%;transition:transform 1.7s cubic-bezier(.17,.67,.14,1)}h1{font:bold clamp(42px,6vw,76px) Georgia,serif;letter-spacing:-3px;margin:12px 0}.card{background:#fffdf6;border:2px solid #25483f;border-radius:24px;padding:clamp(20px,3vw,38px);box-shadow:5px 5px #c7d6c6}.eyebrow{font-weight:800;font-size:14px;letter-spacing:2px;text-transform:uppercase}p{line-height:1.5}.primary{background:#154c41;color:white}.actions{display:flex;flex-wrap:wrap;gap:9px}.scores{justify-content:flex-start;flex-wrap:wrap}.scores span{padding:10px 15px;border-radius:30px;background:#ede8d9}.scores .active{background:#c5e4c9;outline:2px solid #2b6052}footer{border-top:1px solid #b5c3b6;padding-top:18px}#answer{font-weight:750;font-size:24px;color:#195542}dialog{max-width:min(420px,90vw);border:2px solid;border-radius:18px;color:inherit}dialog::backdrop{background:#1238}button[hidden]{display:none}@media(max-width:720px){main{padding:16px}section{grid-template-columns:1fr;gap:12px;margin:14px 0}.wheel{width:min(70vw,320px)}footer{align-items:flex-start;flex-wrap:wrap}h1{font-size:44px}}@media(prefers-reduced-motion:reduce){canvas{transition:none}}
+</style><main><header><strong>GMorning!English</strong><span>Irregular verbs · A2</span></header><section><div class="wheel"><canvas id="wheel" width="900" height="900" aria-label="Koło z 25 czasownikami"></canvas></div><div class="card" aria-live="polite"><span id="round" class="eyebrow"></span><h1 id="title">Verb Spin!</h1><p id="prompt"></p><p id="answer"></p><div class="actions"><button id="spin" class="primary">Zakręć kołem ↻</button><button id="show" hidden>Pokaż odpowiedź</button><button id="point" class="primary" hidden>+1 punkt</button><button id="skip" hidden>Bez punktu</button></div></div></section><footer><div class="scores"><span id="a"></span><span id="b"></span></div><button id="reset">Od początku</button></footer></main><dialog id="modal"><h2>Zacząć od początku?</h2><p>Punkty obu drużyn zostaną wyzerowane.</p><button id="cancel">Wróć</button> <button id="yes" class="primary">Nowa gra</button></dialog><script>
+const verbs=`be|was / were|been|być
+begin|began|begun|zaczynać
+break|broke|broken|łamać
+buy|bought|bought|kupować
+come|came|come|przychodzić
+do|did|done|robić
+draw|drew|drawn|rysować
+drink|drank|drunk|pić
+eat|ate|eaten|jeść
+fall|fell|fallen|upadać
+find|found|found|znajdować
+fly|flew|flown|latać
+give|gave|given|dawać
+go|went|gone|iść
+have|had|had|mieć
+know|knew|known|wiedzieć
+make|made|made|tworzyć
+ride|rode|ridden|jeździć rowerem
+run|ran|run|biegać
+see|saw|seen|widzieć
+sing|sang|sung|śpiewać
+speak|spoke|spoken|mówić
+swim|swam|swum|pływać
+take|took|taken|brać
+write|wrote|written|pisać`.split('\n').map(row=>row.split('|'));
+const $=id=>document.getElementById(id),wheel=$('wheel'),ctx=wheel.getContext('2d');
+let used,slots,score,turn,angle,selected,timer;
+function controls(...ids){for(const id of ['spin','show','point','skip'])$(id).hidden=!ids.includes(id)}
+function draw(){const colors=['#f4bf78','#c8ddad','#efab90','#afd9cc','#f8d591','#b9ccdf','#e5bdd0','#b8d4b7'];ctx.clearRect(0,0,900,900);
+slots.forEach((v,i)=>{const step=2*Math.PI/slots.length,theta=i*step-Math.PI/2;ctx.save();ctx.translate(450,450);ctx.rotate(theta);ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,432,-step/2,step/2);ctx.closePath();ctx.fillStyle=used.has(i)?"#e1e5df":colors[i%colors.length];ctx.fill();ctx.strokeStyle='#274a40';ctx.lineWidth=4;ctx.stroke();ctx.translate(314,0);if(Math.cos(theta)<-.01)ctx.rotate(Math.PI);ctx.fillStyle='#193f38';ctx.font='bold 36px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v[0],0,0);ctx.restore()});
+ctx.beginPath();ctx.arc(450,450,55,0,Math.PI*2);ctx.fillStyle='#214f44';ctx.fill();ctx.fillStyle='#fff3c8';ctx.font='52px Georgia';ctx.textAlign='center';ctx.fillText('★',450,468)}
+function scores(){['a','b'].forEach((id,i)=>{$(id).textContent='Drużyna '+(i?'B':'A')+' · '+score[i];$(id).className=turn<12&&turn%2===i?'active':''})}
+function ready(){scores();$('round').textContent='Runda '+(turn+1)+' / 12 · Drużyna '+(turn%2?'B':'A');$('title').textContent='Verb Spin!';$('prompt').textContent='Zakręć kołem i podaj dwie formy wylosowanego czasownika. Za obie poprawne formy drużyna zdobywa 1 punkt.';$('answer').textContent='';controls('spin')}
+function start(){clearTimeout(timer);used=new Set();slots=[...verbs];turn=0;angle=0;score=[0,0];wheel.style.transform='rotate(0deg)';draw();ready()}
+$('spin').onclick=()=>{controls();const available=slots.map((_,i)=>i).filter(i=>!used.has(i));selected=available[Math.floor(Math.random()*available.length)];const target=(360-selected*360/slots.length)%360;angle+=720+(target-angle%360+360)%360;wheel.style.transform='rotate('+angle+'deg)';$('prompt').textContent='Koło się kręci…';timer=setTimeout(()=>{const v=slots[selected];$('title').textContent=v[0];$('prompt').textContent=v[3]+' — podaj Past Simple i Past Participle (II i III formę).';controls('show')},matchMedia('(prefers-reduced-motion:reduce)').matches?10:1750)};
+$('show').onclick=()=>{$('answer').textContent=slots[selected].slice(0,3).join(' → ');controls('point','skip')};
+function finish(n){score[turn%2]+=n;turn++;scores();if(turn===12){$('round').textContent='Koniec gry';$('title').textContent=score[0]===score[1]?'Remis!':'Wygrywa '+(score[0]>score[1]?'A':'B')+'!';$('prompt').textContent='Wynik drużyn A i B: '+score.join(' – ');$('answer').textContent='';controls();return}used.add(selected);draw();ready()}
+$('point').onclick=()=>finish(1);$('skip').onclick=()=>finish(0);$('reset').onclick=()=>$('modal').showModal();$('cancel').onclick=()=>$('modal').close();$('yes').onclick=()=>{$('modal').close();start()};start();
+</script></html>

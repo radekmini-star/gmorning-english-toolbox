@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>What's the time? – English Class 4</title>
+<style>
+  :root{
+    --bg1:#6ec6ff; --bg2:#b388ff;
+    --ink:#23305a; --card:#ffffff;
+    --green:#2ecc71; --red:#ff5252; --orange:#ff9f1c; --blue:#2e86ff; --yellow:#ffd23f;
+    --teamA:#ff5a5f; --teamB:#2e86ff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+  html{font-size:min(2.2vh,1.4vw)}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--ink);
+       background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+  button{font-family:inherit;color:inherit;cursor:pointer;border:none}
+  .screen{display:none;position:absolute;inset:0;padding:1.2rem 2rem;flex-direction:column}
+  .screen.active{display:flex}
+
+  /* ---------- generic buttons ---------- */
+  .btn{background:#fff;border-radius:1.2rem;padding:.6rem 1.3rem;font-size:1.2rem;font-weight:700;
+       box-shadow:0 .25rem 0 rgba(0,0,0,.18);transition:transform .08s}
+  .btn:active{transform:translateY(.2rem);box-shadow:0 .05rem 0 rgba(0,0,0,.18)}
+  .btn.big{font-size:1.7rem;padding:.7rem 2rem}
+  .btn.go{background:var(--green);color:#fff}
+  .btn.warn{background:var(--orange);color:#fff}
+
+  /* ---------- menu ---------- */
+  #menu{align-items:center;text-align:center;overflow:auto}
+  #menu h1{font-size:3.4rem;margin:.2rem 0 0;color:#fff;text-shadow:0 .2rem 0 rgba(0,0,0,.25)}
+  .sub{color:#fff;font-size:1.4rem;margin:.2rem 0 .8rem;font-weight:700}
+  .panel{background:rgba(255,255,255,.88);border-radius:1.5rem;padding:.6rem 1.4rem;margin:.35rem 0;width:min(70rem,100%)}
+  .panel h2{margin:.1rem 0 .4rem;font-size:1.3rem}
+  .opts{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .opt{background:#eef2ff;border-radius:1rem;padding:.5rem 1.1rem;font-size:1.15rem;font-weight:700;border:.18rem solid transparent}
+  .opt small{display:block;font-weight:400;font-size:.85rem}
+  .opt.sel{background:var(--yellow);border-color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;width:min(70rem,100%);margin-top:.3rem}
+  .card{background:#fff;border-radius:1.5rem;padding:.8rem .5rem;box-shadow:0 .35rem 0 rgba(0,0,0,.2);
+        font-size:1.2rem;font-weight:700;transition:transform .1s}
+  .card:active{transform:scale(.96)}
+  .card .ico{font-size:3rem;display:block}
+  .card small{display:block;font-weight:400;font-size:.9rem;margin-top:.2rem}
+
+  /* ---------- game ---------- */
+  #game{gap:.8rem}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .top .left,.top .right{display:flex;gap:.6rem;align-items:center}
+  .qcount{background:#fff;border-radius:1rem;padding:.4rem 1rem;font-weight:800;font-size:1.3rem}
+  .scores{display:flex;gap:1rem}
+  .team{background:rgba(255,255,255,.75);border-radius:1.2rem;padding:.3rem 1.3rem;font-size:1.4rem;font-weight:800;
+        border:.25rem solid transparent;display:flex;gap:.8rem;align-items:center;transition:all .2s}
+  .team .pts{background:var(--ink);color:#fff;border-radius:.8rem;padding:0 .7rem;min-width:2.2rem;text-align:center}
+  .team.active{transform:scale(1.1);background:#fff;border-color:var(--yellow);box-shadow:0 0 0 .2rem #fff}
+  .team.t0 .nm{color:var(--teamA)} .team.t1 .nm{color:var(--teamB)}
+  .toggle.on{background:var(--yellow)}
+
+  #stage{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  .pane{background:rgba(255,255,255,.9);border-radius:2rem;padding:1.2rem;min-height:0;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+  .clockbox{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  .clock{width:100%;height:100%;max-height:100%;touch-action:none}
+  .face{fill:#fff;stroke:var(--ink);stroke-width:5}
+  .tick{stroke:var(--ink);stroke-width:1.2}
+  .tick.maj{stroke-width:2.8}
+  .num{font-size:19px;font-weight:800;fill:var(--ink);text-anchor:middle;font-family:inherit}
+  .mnum{font-size:8px;font-weight:700;fill:var(--orange);text-anchor:middle;font-family:inherit}
+  .hh{stroke:var(--blue);stroke-width:7;stroke-linecap:round}
+  .mh{stroke:var(--teamA);stroke-width:4.5;stroke-linecap:round}
+  .pin{fill:var(--ink)}
+  .helper{opacity:0;transition:opacity .3s;pointer-events:none}
+  .show-helper .helper{opacity:1}
+  .helper .past{fill:rgba(46,204,113,.22)} .helper .to{fill:rgba(255,159,28,.25)}
+  .helper text.lbl{font-size:10px;font-weight:800;text-anchor:middle;font-family:inherit}
+
+  .prompt{font-size:2.6rem;font-weight:800;text-align:center;line-height:1.2}
+  .prompt.q{font-size:2.2rem}
+  .prompt .hl{color:var(--blue)}
+  .digital{font-family:"Courier New",monospace;font-size:4rem;font-weight:900;background:#1b2437;color:#7dff9b;
+           border-radius:1rem;padding:.1rem 1.2rem;letter-spacing:.2rem}
+  .answers{display:grid;gap:.9rem;width:100%}
+  .ans{background:#eef2ff;border-radius:1.2rem;padding:1rem;font-size:1.9rem;font-weight:800;
+       box-shadow:0 .3rem 0 rgba(0,0,0,.18);border:.2rem solid transparent}
+  .ans:active{transform:translateY(.2rem)}
+  .ans.right{background:var(--green);color:#fff}
+  .ans.wrong{background:var(--red);color:#fff;animation:shake .4s}
+  .ans.dim{opacity:.5}
+  .clockgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1rem;width:100%;height:100%;min-height:0}
+  .cbtn{background:#eef2ff;border-radius:1.5rem;padding:.5rem;display:flex;align-items:center;justify-content:center;
+        min-height:0;border:.25rem solid transparent;box-shadow:0 .3rem 0 rgba(0,0,0,.18)}
+  .cbtn .clock{pointer-events:none}
+  .cbtn.right{background:var(--green)} .cbtn.wrong{background:var(--red);animation:shake .4s} .cbtn.dim{opacity:.45}
+  .controls{display:grid;grid-template-columns:repeat(2,auto);gap:.7rem;align-items:center;justify-content:center}
+  .controls .btn{font-size:1.5rem}
+  .listen{background:var(--yellow)}
+
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.2rem}
+  #msg{flex:1;font-size:1.9rem;font-weight:800;color:#fff;text-shadow:0 .12rem 0 rgba(0,0,0,.3)}
+  #nextBtn{display:none}
+
+  /* ---------- end ---------- */
+  #end{align-items:center;justify-content:center;text-align:center;gap:1rem}
+  #end h1{font-size:4rem;margin:0;color:#fff;text-shadow:0 .2rem 0 rgba(0,0,0,.25)}
+  #endScores{display:flex;gap:2rem}
+  .endteam{background:#fff;border-radius:2rem;padding:1rem 3rem;font-size:2rem;font-weight:800}
+  .endteam b{display:block;font-size:4.5rem}
+  .endteam.win{outline:.4rem solid var(--yellow);transform:scale(1.1)}
+  .stars{font-size:3rem}
+
+  /* ---------- help modal ---------- */
+  #help{position:absolute;inset:0;background:rgba(20,20,60,.7);display:none;align-items:center;justify-content:center;z-index:50}
+  #help.open{display:flex}
+  #helpBox{background:#fff;border-radius:2rem;padding:1.2rem 1.8rem;width:min(92vw,80rem);max-height:94vh;overflow:auto;text-align:center}
+  #helpBox h2{margin:0 0 .5rem;font-size:2rem}
+  .hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+  .hitem{background:#eef2ff;border-radius:1rem;padding:.4rem;font-size:1.05rem;font-weight:800}
+  .hitem .clock{width:7rem;height:7rem}
+  .hitem div{margin-top:.1rem}
+  .phr{font-size:1.3rem;margin:.6rem 0;font-weight:700}
+
+  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:99}
+
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-.5rem)}75%{transform:translateX(.5rem)}}
+  @keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+  .pop{animation:pop .3s ease-out}
+</style>
+<meta name="robots" content="noindex,nofollow"><style>button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #e99626;outline-offset:3px}</style></head>
+<body>
+
+<!-- ================= MENU ================= -->
+<section id="menu" class="screen active">
+  <h1>⏰ What's the time?</h1>
+  <div class="sub">English · Class 4 · Telling the time</div>
+
+  <div class="panel">
+    <h2>1. Choose a level</h2>
+    <div class="opts" id="levelOpts">
+      <button class="opt sel" data-v="1">Level 1<small>o'clock · half past</small></button>
+      <button class="opt" data-v="2">Level 2<small>+ quarter past · quarter to</small></button>
+      <button class="opt" data-v="3">Level 3<small>every 5 minutes</small></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Who is playing?</h2>
+    <div class="opts" id="teamOpts">
+      <button class="opt sel" data-v="1">👥 Whole class</button>
+      <button class="opt" data-v="2">🔴 Team Red vs 🔵 Team Blue</button>
+    </div>
+  </div>
+
+  <h2 style="color:#fff;margin:.5rem 0 0;font-size:1.5rem">3. Choose a game</h2>
+  <div class="cards">
+    <button class="card" data-mode="read"><span class="ico">👀</span>Read the clock<small>Look and choose the time</small></button>
+    <button class="card" data-mode="find"><span class="ico">🔎</span>Find the clock<small>Read the time, pick the clock</small></button>
+    <button class="card" data-mode="set"><span class="ico">🕹️</span>Set the clock<small>Move the hands</small></button>
+    <button class="card" data-mode="mixed"><span class="ico">🎲</span>Mix it up!<small>All games together</small></button>
+  </div>
+  <div style="margin-top:.8rem;display:flex;gap:1rem">
+    <button class="btn" id="menuHelp">📖 Word list</button>
+    <button class="btn" id="menuFs">⛶ Full screen</button>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="game" class="screen">
+  <div class="top">
+    <div class="left">
+      <button class="btn" id="homeBtn">🏠 Menu</button>
+      <div class="qcount" id="qcount">1 / 10</div>
+    </div>
+    <div class="scores" id="scores"></div>
+    <div class="right">
+      <button class="btn toggle" id="helperBtn" title="Show PAST / TO and minutes">💡 Clue</button>
+      <button class="btn toggle on" id="soundBtn">🔊</button>
+      <button class="btn" id="helpBtn">📖</button>
+    </div>
+  </div>
+
+  <div id="stage"></div>
+
+  <div class="foot">
+    <div id="msg"></div>
+    <button class="btn go big" id="nextBtn">Next ➜</button>
+  </div>
+</section>
+
+<!-- ================= END ================= -->
+<section id="end" class="screen">
+  <h1 id="endTitle">Well done!</h1>
+  <div class="stars" id="endStars"></div>
+  <div id="endScores"></div>
+  <div style="display:flex;gap:1rem;margin-top:1rem">
+    <button class="btn go big" id="againBtn">🔁 Play again</button>
+    <button class="btn big" id="endHome">🏠 Menu</button>
+  </div>
+</section>
+
+<!-- ================= HELP ================= -->
+<div id="help"><div id="helpBox">
+  <h2>📖 Telling the time</h2>
+  <div class="phr">What time is it? – It's … &nbsp;|&nbsp; What's the time? – It's …</div>
+  <div class="hgrid" id="helpGrid"></div>
+  <p class="phr">🟢 <b>PAST</b> = the minute hand is on the right side &nbsp;&nbsp; 🟠 <b>TO</b> = the minute hand is on the left side</p>
+  <button class="btn go big" id="helpClose">OK</button>
+</div></div>
+
+<canvas id="fx"></canvas>
+
+<script>
+/* =========================================================
+   DATA & HELPERS
+   ========================================================= */
+const NAMES=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const MINW={5:'five',10:'ten',20:'twenty',25:'twenty-five'};
+const LEVELS={1:[0,30],2:[0,15,30,45],3:[0,5,10,15,20,25,30,35,40,45,50,55]};
+const TOTAL=10;
+const nx=h=>h%12+1, pv=h=>(h+10)%12+1;
+const key=t=>t.h+':'+t.m;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function words(h,m){
+  if(m===0)  return `${NAMES[h]} o'clock`;
+  if(m===15) return `quarter past ${NAMES[h]}`;
+  if(m===30) return `half past ${NAMES[h]}`;
+  if(m===45) return `quarter to ${NAMES[nx(h)]}`;
+  if(m<30)   return `${MINW[m]} past ${NAMES[h]}`;
+  return `${MINW[60-m]} to ${NAMES[nx(h)]}`;
+}
+const sentence=t=>`It's ${words(t.h,t.m)}.`;
+const digital=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+
+/* =========================================================
+   CLOCK SVG
+   ========================================================= */
+function clockSVG(extra=''){
+  let s=`<svg class="clock ${extra}" viewBox="0 0 200 200"><circle class="face" cx="100" cy="100" r="96"/>`;
+  // helper: PAST / TO halves + minute numbers
+  s+=`<g class="helper">
+        <path class="past" d="M100 100 L100 6 A94 94 0 0 1 100 194 Z"/>
+        <path class="to"   d="M100 100 L100 194 A94 94 0 0 1 100 6 Z"/>
+        <text class="lbl" x="128" y="150" fill="#1b8f4a">PAST</text>
+        <text class="lbl" x="72"  y="150" fill="#c46f00">TO</text>`;
+  for(let i=1;i<=12;i++){
+    const a=i*30*Math.PI/180;
+    s+=`<text class="mnum" x="${(100+80*Math.sin(a)).toFixed(1)}" y="${(100-80*Math.cos(a)+3).toFixed(1)}">${i*5===60?0:i*5}</text>`;
+  }
+  s+=`</g>`;
+  for(let i=0;i<60;i++){
+    const a=i*6*Math.PI/180, maj=i%5===0, r1=maj?85:89;
+    s+=`<line class="tick ${maj?'maj':''}" x1="${(100+r1*Math.sin(a)).toFixed(1)}" y1="${(100-r1*Math.cos(a)).toFixed(1)}" x2="${(100+93*Math.sin(a)).toFixed(1)}" y2="${(100-93*Math.cos(a)).toFixed(1)}"/>`;
+  }
+  for(let i=1;i<=12;i++){
+    const a=i*30*Math.PI/180;
+    s+=`<text class="num" x="${(100+66*Math.sin(a)).toFixed(1)}" y="${(100-66*Math.cos(a)+7).toFixed(1)}">${i}</text>`;
+  }
+  s+=`<g class="hh"><line x1="100" y1="110" x2="100" y2="52"/></g>
+      <g class="mh"><line x1="100" y1="112" x2="100" y2="20"/></g>
+      <circle class="pin" cx="100" cy="100" r="6"/></svg>`;
+  return s;
+}
+function setHands(svg,h,m){
+  svg.querySelector('.hh').setAttribute('transform',`rotate(${(h%12)*30+m/2} 100 100)`);
+  svg.querySelector('.mh').setAttribute('transform',`rotate(${m*6} 100 100)`);
+}
+function makeClock(h,m,extra){
+  const d=document.createElement('div');d.innerHTML=clockSVG(extra);
+  const svg=d.firstChild;setHands(svg,h,m);return svg;
+}
+
+/* =========================================================
+   SOUND, SPEECH, CONFETTI
+   ========================================================= */
+let ac;
+function tone(f,t,d,type='sine',g=.18){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),gn=ac.createGain(),n=ac.currentTime+t;
+    o.type=type;o.frequency.value=f;
+    gn.gain.setValueAtTime(g,n);gn.gain.exponentialRampToValueAtTime(.001,n+d);
+    o.connect(gn).connect(ac.destination);o.start(n);o.stop(n+d);
+  }catch(e){}
+}
+const sfx={
+  ok(){if(!S.sound)return;tone(523,0,.15);tone(659,.12,.15);tone(784,.24,.3)},
+  bad(){if(!S.sound)return;tone(220,0,.25,'sawtooth',.12);tone(165,.2,.35,'sawtooth',.12)},
+  win(){if(!S.sound)return;[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.25))}
+};
+function speak(txt){
+  if(!S.sound||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u);
+}
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function resizeFx(){cv.width=innerWidth;cv.height=innerHeight}
+addEventListener('resize',resizeFx);resizeFx();
+function confetti(n=140){
+  const cols=['#ff5a5f','#ffd23f','#2ecc71','#2e86ff','#b388ff','#ff9f1c'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*300,y:innerHeight*.45,
+    vx:(Math.random()-.5)*18,vy:-Math.random()*18-4,s:6+Math.random()*10,c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.4,life:120+Math.random()*60});
+  if(!raf)loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life>0);
+  parts.forEach(p=>{p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  raf=parts.length?requestAnimationFrame(loop):0;
+  if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const S={level:1,teams:1,mode:'read',kind:'read',q:0,team:0,scores:[0,0],used:new Set(),
+         target:null,answered:false,sound:true,helper:false,setH:12,setM:0};
+const TEAMNAMES=['🔴 Team Red','🔵 Team Blue'];
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')};
+
+/* ---------- menu ---------- */
+function bindOpts(id,key){
+  $(id).addEventListener('click',e=>{
+    const b=e.target.closest('.opt');if(!b)return;
+    $(id).querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');
+    S[key]=+b.dataset.v;
+  });
+}
+bindOpts('levelOpts','level');bindOpts('teamOpts','teams');
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>startGame(c.dataset.mode));
+$('menuHelp').onclick=openHelp;$('helpBtn').onclick=openHelp;$('helpClose').onclick=()=>$('help').classList.remove('open');
+$('menuFs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+$('homeBtn').onclick=()=>{speechSynthesis?.cancel();show('menu')};
+$('endHome').onclick=()=>show('menu');
+$('againBtn').onclick=()=>startGame(S.mode);
+$('nextBtn').onclick=nextQuestion;
+$('soundBtn').onclick=e=>{S.sound=!S.sound;e.currentTarget.classList.toggle('on',S.sound);e.currentTarget.textContent=S.sound?'🔊':'🔇';if(!S.sound)speechSynthesis?.cancel()};
+$('helperBtn').onclick=e=>{S.helper=!S.helper;e.currentTarget.classList.toggle('on',S.helper);$('stage').classList.toggle('show-helper',S.helper)};
+
+function openHelp(){
+  const g=$('helpGrid');g.innerHTML='';
+  for(let m=0;m<60;m+=5){
+    const it=document.createElement('div');it.className='hitem';
+    it.appendChild(makeClock(3,m,m>=0?'show-helper':''));
+    const d=document.createElement('div');d.textContent=`${digital(3,m)} – ${words(3,m)}`;it.appendChild(d);g.appendChild(it);
+  }
+  $('help').classList.add('open');
+}
+
+/* =========================================================
+   GAME FLOW
+   ========================================================= */
+function startGame(mode){
+  S.mode=mode;S.q=0;S.scores=[0,0];S.used=new Set();
+  S.helper=false;$('helperBtn').classList.remove('on');
+  show('game');nextQuestion();
+}
+function renderScores(){
+  const el=$('scores');el.innerHTML='';
+  const n=S.teams;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    d.className=`team t${i} ${S.team===i?'active':''}`;
+    d.innerHTML=`<span class="nm">${n===1?'👥 Class':TEAMNAMES[i]}</span><span class="pts">${S.scores[i]}</span>`;
+    el.appendChild(d);
+  }
+}
+function randomTarget(){
+  let t,tries=0;
+  do{t={h:1+Math.floor(Math.random()*12),m:pick(LEVELS[S.level])};tries++}while(S.used.has(key(t))&&tries<50);
+  S.used.add(key(t));return t;
+}
+function distractors(t,n){
+  const mins=LEVELS[S.level],seen=new Set([key(t)]),pool=[];
+  const add=x=>{if(mins.includes(x.m)&&!seen.has(key(x))){seen.add(key(x));pool.push(x)}};
+  mins.forEach(m=>add({h:t.h,m}));
+  add({h:nx(t.h),m:t.m});add({h:pv(t.h),m:t.m});
+  add({h:t.m/5||12,m:(t.h%12)*5});               // swapped hands trap
+  let out=shuffle(pool).slice(0,n);
+  while(out.length<n){const x={h:1+Math.floor(Math.random()*12),m:pick(mins)};
+    if(!seen.has(key(x))){seen.add(key(x));out.push(x)}}
+  return out;
+}
+function nextQuestion(){
+  if(S.q>=TOTAL){return endGame()}
+  S.q++;S.team=(S.q-1)%S.teams;S.answered=false;S.target=randomTarget();
+  S.kind=S.mode==='mixed'?pick(['read','find','set']):S.mode;
+  $('qcount').textContent=`${S.q} / ${TOTAL}`;
+  $('msg').textContent=S.teams===2?`${TEAMNAMES[S.team]}, it's your turn!`:'';
+  $('nextBtn').style.display='none';
+  $('nextBtn').textContent=S.q===TOTAL?'Finish 🏁':'Next ➜';
+  renderScores();
+  const st=$('stage');st.innerHTML='';st.classList.toggle('show-helper',S.helper);
+  ({read:renderRead,find:renderFind,set:renderSet})[S.kind](st);
+  st.querySelectorAll('.pane').forEach(p=>p.classList.add('pop'));
+}
+
+function resolve(ok){
+  if(S.answered)return;S.answered=true;
+  const t=S.target;
+  if(ok){
+    S.scores[S.team]++;sfx.ok();confetti();
+    $('msg').textContent=`✔ Great job!  ${digital(t.h,t.m)} – ${sentence(t)}`;
+  }else{
+    sfx.bad();
+    $('msg').textContent=`✘ Not quite.  ${digital(t.h,t.m)} – ${sentence(t)}`;
+  }
+  renderScores();
+  setTimeout(()=>speak(sentence(t)),500);
+  $('nextBtn').style.display='block';
+}
+
+function endGame(){
+  show('end');
+  const box=$('endScores');box.innerHTML='';
+  const best=Math.max(...S.scores.slice(0,S.teams));
+  for(let i=0;i<S.teams;i++){
+    const d=document.createElement('div');
+    d.className='endteam'+(S.teams===2&&S.scores[i]===best&&S.scores[0]!==S.scores[1]?' win':'');
+    d.innerHTML=`${S.teams===1?'👥 Class':TEAMNAMES[i]}<b>${S.scores[i]} / ${S.teams===1?TOTAL:TOTAL/2}</b>`;
+    box.appendChild(d);
+  }
+  let title,stars;
+  if(S.teams===2){
+    title=S.scores[0]===S.scores[1]?"It's a draw! 🤝":`${TEAMNAMES[S.scores[0]>S.scores[1]?0:1]} wins! 🏆`;
+    stars='⭐⭐⭐';
+  }else{
+    const r=S.scores[0]/TOTAL;
+    title=r>=.8?'Fantastic! 🏆':r>=.5?'Well done! 👏':'Good try! Practise more 💪';
+    stars=r>=.8?'⭐⭐⭐':r>=.5?'⭐⭐':'⭐';
+  }
+  $('endTitle').textContent=title;$('endStars').textContent=stars;
+  sfx.win();confetti(250);
+}
+
+/* =========================================================
+   GAME TYPES
+   ========================================================= */
+function pane(){const p=document.createElement('div');p.className='pane';return p}
+function clockBox(svg){const b=document.createElement('div');b.className='clockbox';b.appendChild(svg);return b}
+
+/* ---- 1. READ THE CLOCK ---- */
+function renderRead(st){
+  const t=S.target,L=pane(),R=pane();
+  L.appendChild(clockBox(makeClock(t.h,t.m)));
+  const q=document.createElement('div');q.className='prompt q';q.textContent="What's the time?";R.appendChild(q);
+  const wrap=document.createElement('div');wrap.className='answers';
+  const opts=shuffle([t,...distractors(t,3)]);
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='ans';b.textContent=sentence(o);
+    b.onclick=()=>{
+      if(S.answered)return;
+      const ok=key(o)===key(t);b.classList.add(ok?'right':'wrong');
+      if(!ok)[...wrap.children].forEach((c,i)=>{if(key(opts[i])===key(t))c.classList.add('right')});
+      [...wrap.children].forEach(c=>{if(!c.classList.contains('right')&&!c.classList.contains('wrong'))c.classList.add('dim')});
+      resolve(ok);
+    };
+    wrap.appendChild(b);
+  });
+  R.appendChild(wrap);st.append(L,R);
+}
+
+/* ---- 2. FIND THE CLOCK ---- */
+function renderFind(st){
+  const t=S.target,L=pane(),R=pane();
+  const q=document.createElement('div');q.className='prompt q';q.textContent='Find the clock!';
+  const p=document.createElement('div');p.className='prompt';p.innerHTML=`<span class="hl">${sentence(t)}</span>`;
+  const l=document.createElement('button');l.className='btn big listen';l.textContent='🔊 Listen';
+  l.onclick=()=>{const was=S.sound;S.sound=true;speak(sentence(t));S.sound=was};
+  L.append(q,p,l);
+  const g=document.createElement('div');g.className='clockgrid';
+  const opts=shuffle([t,...distractors(t,3)]);
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='cbtn';b.appendChild(makeClock(o.h,o.m));
+    b.onclick=()=>{
+      if(S.answered)return;
+      const ok=key(o)===key(t);b.classList.add(ok?'right':'wrong');
+      [...g.children].forEach((c,i)=>{
+        if(!ok&&key(opts[i])===key(t))c.classList.add('right');
+        if(!c.classList.contains('right')&&!c.classList.contains('wrong'))c.classList.add('dim');
+      });
+      resolve(ok);
+    };
+    g.appendChild(b);
+  });
+  R.style.padding='.8rem';R.appendChild(g);st.append(L,R);
+}
+
+/* ---- 3. SET THE CLOCK ---- */
+function renderSet(st){
+  const t=S.target,L=pane(),R=pane();
+  S.setH=12;S.setM=0;
+  const q=document.createElement('div');q.className='prompt q';q.textContent='Set the clock to:';
+  const p=document.createElement('div');p.className='prompt';p.innerHTML=`<span class="hl">${sentence(t)}</span>`;
+  const l=document.createElement('button');l.className='btn listen';l.textContent='🔊 Listen';
+  l.onclick=()=>{const was=S.sound;S.sound=true;speak(sentence(t));S.sound=was};
+  const dg=document.createElement('div');dg.className='digital';
+  const ctr=document.createElement('div');ctr.className='controls';
+  const mk=(txt,fn)=>{const b=document.createElement('button');b.className='btn';b.textContent=txt;
+    b.onclick=()=>{if(S.answered)return;fn();refresh()};return b};
+  ctr.append(
+    mk('🔵 Hour −',()=>S.setH=pv(S.setH)), mk('🔵 Hour +',()=>S.setH=nx(S.setH)),
+    mk('🔴 Min −5',()=>S.setM=(S.setM+55)%60), mk('🔴 Min +5',()=>S.setM=(S.setM+5)%60));
+  const chk=document.createElement('button');chk.className='btn go big';chk.textContent='✔ Check';
+  chk.onclick=()=>{
+    if(S.answered)return;
+    const ok=S.setH===t.h&&S.setM===t.m;
+    if(!ok){S.setH=t.h;S.setM=t.m;refresh()}
+    chk.style.display='none';resolve(ok);
+  };
+  L.append(q,p,l,dg,ctr,chk);
+
+  const svg=makeClock(12,0);
+  svg.style.cursor='pointer';
+  R.appendChild(clockBox(svg));
+  const hint=document.createElement('div');hint.style.cssText='font-size:1.1rem;font-weight:700';
+  hint.textContent='👆 Drag the red minute hand or use the buttons';R.appendChild(hint);
+
+  function refresh(){setHands(svg,S.setH,S.setM);dg.textContent=digital(S.setH,S.setM)}
+  let drag=false;
+  const upd=e=>{
+    const r=svg.getBoundingClientRect(),cxx=r.left+r.width/2,cyy=r.top+r.height/2;
+    let a=Math.atan2(e.clientX-cxx,-(e.clientY-cyy))*180/Math.PI;if(a<0)a+=360;
+    S.setM=(Math.round(a/30)*5)%60;refresh();
+  };
+  svg.addEventListener('pointerdown',e=>{if(S.answered)return;drag=true;svg.setPointerCapture(e.pointerId);upd(e)});
+  svg.addEventListener('pointermove',e=>{if(drag&&!S.answered)upd(e)});
+  svg.addEventListener('pointerup',()=>drag=false);
+  svg.addEventListener('pointercancel',()=>drag=false);
+  refresh();st.append(L,R);
+}
+</script>
+</body>
+</html>

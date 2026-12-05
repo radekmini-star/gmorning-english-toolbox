@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-12-05",
+  "games": [
+    {
+      "id": "verb-spin",
+      "title": "Verb Spin",
+      "description": "Zakręć kołem i podaj drugą oraz trzecią formę czasownika. Gra z punktami dla dwóch drużyn.",
+      "grades": [],
+      "level": "A2",
+      "topics": [
+        "czasowniki nieregularne",
+        "irregular verbs",
+        "Past Simple",
+        "Past Participle",
+        "koło",
+        "spin wheel"
+      ],
+      "url": "games/verb-spin.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 6827
+    },
+    {
+      "id": "zoo-adventure",
+      "title": "Zoo Adventure",
+      "description": "Zgaduj zwierzęta, słuchaj prostych poleceń i zbieraj punkty w dwóch drużynach.",
+      "grades": [
+        "zero",
+        "1",
+        "2",
+        "3"
+      ],
+      "topics": [
+        "zwierzęta",
+        "animals",
+        "zoo",
+        "słuchanie",
+        "speaking"
+      ],
+      "url": "games/zoo-adventure.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 13814
+    },
+    {
+      "id": "teddys-playroom",
+      "title": "Teddy’s Playroom",
+      "description": "Zbuduj misia z części ciała, a potem słuchaj pytań i pokazuj właściwe elementy.",
+      "grades": [
+        "zero"
+      ],
+      "topics": [
+        "części ciała",
+        "body parts",
+        "miś",
+        "teddy",
+        "zerówka",
+        "słuchanie"
+      ],
+      "url": "games/teddys-playroom.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 17823
+    },
+    {
+      "id": "school-objects",
+      "title": "School Objects Master",
+      "description": "Przybory szkolne w quizie, memory, pakowaniu plecaka i rozsypankach literowych.",
+      "grades": [
+        "4"
+      ],
+      "topics": [
+        "przybory szkolne",
+        "school objects",
+        "plecak",
+        "memory",
+        "pisownia",
+        "słownictwo"
+      ],
+      "url": "games/school-objects.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 57087
+    },
+    {
+      "id": "whats-the-time",
+      "title": "What’s the time?",
+      "description": "Odczytuj godziny, wybieraj właściwy zegar i ustawiaj wskazówki. Trzy poziomy trudności.",
+      "grades": [
+        "4"
+      ],
+      "topics": [
+        "godziny",
+        "zegar",
+        "time",
+        "telling the time",
+        "o’clock",
+        "half past",
+        "quarter past",
+        "quarter to"
+      ],
+      "url": "games/whats-the-time.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 26289
+    }
+  ]
+}

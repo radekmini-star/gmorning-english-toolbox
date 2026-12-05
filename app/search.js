@@ -1,0 +1,177 @@
+/* GMorning! Lesson Studio — public resources search. No class or student data is indexed. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  if (!$('searchPage')) return;
+  const TYPE_LABELS = {material:'Materiał', game:'Gra', speaking:'Speaking', lesson:'Zadanie', tool:'Narzędzie'};
+  const TYPE_FILTERS = new Set(['all', ...Object.keys(TYPE_LABELS)]);
+  const PAGE_SIZE = 24;
+  let docs = [], loaded = false, missing = [], query = '', type = 'all', limit = PAGE_SIZE, debounce;
+
+  function normalize(value) {
+    return String(value || '').toLocaleLowerCase('pl').replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
+  }
+  function searchable(value) {
+    if (Array.isArray(value)) return value.map(searchable).join(' ');
+    if (value && typeof value === 'object') return Object.values(value).map(searchable).join(' ');
+    return String(value ?? '');
+  }
+  function gradeLabel(grade) {
+    const key = String(grade);
+    return key === 'preschool' ? 'Przedszkole' : key === 'zero' ? 'Zerówka' : /^[1-8]$/.test(key) ? `Klasa ${key}` : '';
+  }
+  function gradesLabel(grades) { return [...new Set((grades || []).map(gradeLabel).filter(Boolean))].join(' · '); }
+  function externalMaterialURL(value) {
+    try { const url = new URL(value); return url.protocol === 'https:' && ['zlotynauczyciel.pl','www.zlotynauczyciel.pl'].includes(url.hostname) ? url.href : null; }
+    catch { return null; }
+  }
+  function addDoc(item, extra) {
+    const text = searchable([item.title, item.description, item.meta, TYPE_LABELS[item.type], extra]);
+    docs.push({...item, searchText:normalize(text), searchTitle:normalize(item.title)});
+  }
+  function addCatalog(products) {
+    (products || []).forEach(p => {
+      const url = externalMaterialURL(p.url); if (!url || !p.title) return;
+      const grades = gradesLabel(p.grades?.length ? p.grades : p.primaryGrades);
+      const categories = (p.categories || []).map(c => c === 'przedszkole' ? 'przedszkole' : c === 'zerowka' ? 'zerówka' : c.replace(/-/g,' '));
+      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,p.textbook].filter(Boolean).join(' · '), free:!!p.free, url, external:true, action:'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,p.textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
+    });
+  }
+  function addSpeaking(cards) {
+    const labels = {question:'Pytanie',pair:'Rozmowa w parze',choice:'Wybór i uzasadnienie',challenge:'Wyzwanie'};
+    (cards || []).forEach(c => {
+      if (!c.id || !c.question) return;
+      addDoc({id:`speaking:${c.id}`,type:'speaking', title:c.question, description:c.instruction || c.hint || '', meta:[c.topic,labels[c.type],gradesLabel(c.grades)].filter(Boolean).join(' · '),route:'speaking',event:'gmorning:open-speaking',detail:{id:c.id},action:'Otwórz tę kartę speaking'}, [c.topic,c.hint,'angielski mówienie rozmowa konwersacje speaking']);
+    });
+  }
+  function addUnits(units) {
+    (units || []).forEach(u => {
+      if (!u.id || !u.textbook) return;
+      const grades = u.grades?.length ? u.grades : (u.grade ? [u.grade] : []);
+      addDoc({id:`lesson:${u.id}`,type:'lesson',title:`${u.textbook} · Unit ${u.unit}`,description:u.title || (u.topics || []).join(', '),meta:[gradesLabel(grades),'Zadanie na 5 minut lub zastępstwo'].filter(Boolean).join(' · '),route:'lekcja',event:'gmorning:open-unit',detail:{id:u.id,grade:Number(u.grade || grades[0]) || null},action:'Przygotuj zadanie z tego unitu'}, [u.topics,u.content,'podręcznik podręczniki unit lekcja zadanie ćwiczenie pięć minut 5 minut zastępstwo']);
+    });
+  }
+  function addGames(games) {
+    (games || []).forEach(g => {
+      if (!g.title || !/^games\/[a-z0-9-]+\.html$/.test(g.url || '')) return;
+      addDoc({id:`game:${g.id}`,type:'game',title:g.title,description:g.description || '',meta:[gradesLabel(g.grades),g.level,'Otwiera się w nowej karcie'].filter(Boolean).join(' · '),url:g.url,external:true,action:'Otwórz grę'}, [g.topics,'gra gry game games zabawa']);
+    });
+  }
+  const TOOLS = [
+    {id:'reveal',title:'Odsłoń i opowiedz',description:'Odsłaniaj fragmenty obrazka. Uczniowie zgadują po angielsku, co widzą i co się dzieje.',route:'odslon',keywords:'obrazek odsłanianie obrazka zgadywanie speaking picture reveal'},
+    {id:'wheel',title:'Koło tematów',description:'Zakręć kołem i wylosuj temat do rozmowy po angielsku.',route:'speaking',tabId:'tab-wheel',keywords:'koło losowanie tematy speaking wheel spin'},
+    {id:'timer',title:'Minutnik',description:'Ustaw czas zadania i wyświetl odliczanie dla klasy.',route:'speaking',tabId:'tab-timer',keywords:'timer czas zegar odliczanie licznik minutnik'},
+    {id:'daily',title:'Daily Activities',description:'Ułóż plan lekcji i odmierzaj czas kolejnych aktywności, korzystając ze świateł i sygnału dźwiękowego.',route:'plan',keywords:'plan lekcji aktywności timer minutnik światła zielone pomarańczowe czerwone dźwięk daily activities'},
+    {id:'whiteboard',title:'Biała tablica',description:'Pisz na klawiaturze, dodawaj pola tekstowe i dobieraj czcionki, kolory oraz wielkość tekstu.',route:'tablica',keywords:'tablica tekst pisanie czcionka kolor pełny ekran whiteboard'},
+    {id:'coupons',title:'Skrzynia kuponów klasy',description:'Otwórz skrzynię i odkryj nagrodę za dobre zachowanie lub aktywność całej klasy.',route:'kupony',keywords:'kupon kupony nagroda skarb skrzynia zachowanie aktywność kahoot bez kartkówki'},
+    {id:'worksheets',title:'Live Worksheets',description:'Uzupełniaj interaktywne karty pracy lub utwórz własną kartę i przygotuj ją do wydruku albo zapisu jako PDF.',route:'karty',keywords:'live leave worksheets karta karty pracy uzupełnianie PDF druk drukowanie'},
+    {id:'classes',title:'Moje klasy',description:'Zapisuj listy klas i wracaj do nich podczas kolejnych lekcji.',route:'klasy',keywords:'klasa klasy lista uczniowie uczeń imiona nazwiska zapisz'},
+    {id:'calendar',title:'Mój tydzień',description:'Wpisz swój plan i zanotuj, co przygotować na następną lekcję danej klasy.',route:'kalendarz',keywords:'kalendarz plan tygodnia harmonogram kartkówka sprawdzian pytanie prezentacja następna lekcja'},
+    {id:'groups',title:'Losowanie par',description:'Podziel klasę na pary lub grupy do wspólnego zadania.',route:'speaking',tabId:'tab-groups',keywords:'losowanie pary grupy drużyny uczniowie podział'},
+    {id:'speaking',title:'Karty speaking',description:'Wybieraj pytania, rozmowy w parach i wyzwania dopasowane do klasy oraz tematu.',route:'speaking',tabId:'tab-speaking',keywords:'speaking mówienie rozmowa konwersacje pytania'},
+    {id:'quick-lesson',title:'Lekcja na szybko',description:'Wybierz klasę, podręcznik i unit, a następnie przygotuj krótkie zadanie na lekcję lub zastępstwo.',route:'lekcja',keywords:'zastępstwo ostatnie 5 pięć minut podręcznik unit generowanie zadania'},
+    {id:'free',title:'Darmowe materiały',description:'Przejrzyj bezpłatne materiały z odnośnikami do ZłotyNauczyciel.',route:'darmowe',keywords:'darmowe bezpłatne za darmo free materiały'}
+  ];
+  function addTools() {
+    TOOLS.forEach(t => addDoc({id:`tool:${t.id}`,type:'tool',title:t.title,description:t.description,meta:'Narzędzie Lesson Studio',route:t.route,event:t.tabId?'gmorning:open-tool':null,detail:t.tabId?{tabId:t.tabId,route:t.route}:null,action:'Otwórz narzędzie'},t.keywords));
+    [
+      {id:'havegot',title:'What have you got?',description:'Interaktywna karta pracy z have got i has got.',meta:'A1 · have got',keywords:'have got has got rzeczy przedmioty'},
+      {id:'food',title:'A little food practice',description:'Uzupełniaj zadania dotyczące jedzenia i napojów.',meta:'A1 · food and drinks',keywords:'jedzenie żywność napoje food drinks'},
+      {id:'past',title:'What happened yesterday?',description:'Przećwicz opowiadanie o przeszłości w zadaniach z Past Simple.',meta:'A2 · Past Simple',keywords:'Past Simple wczoraj przeszłość czasowniki'}
+    ].forEach(t => addDoc({id:`worksheet:${t.id}`,type:'lesson',title:t.title,description:t.description,meta:`Live Worksheets · ${t.meta}`,route:'karty',event:'gmorning:open-worksheet',detail:{template:t.id},action:'Otwórz kartę pracy'}, [t.keywords,'karta karty pracy worksheets live interaktywne PDF']));
+  }
+  function termsFor(value) {
+    const aliases = {klasy:'klasa',klasie:'klasa',klase:'klasa',material:'material',materialy:'material',materialow:'material',darmowy:'darmow',darmowe:'darmow',darmowych:'darmow',zwierzat:'zwierz',zwierzeta:'zwierz',zwierzecy:'zwierz',narzedzia:'narzedz',narzedzie:'narzedz',zadania:'zadan',zadanie:'zadan',zadaniu:'zadan',uczniowie:'uczni',uczniow:'uczni',ucznia:'uczni'};
+    return normalize(value).split(/[^a-z0-9]+/).filter(Boolean).map(t => aliases[t] || t).slice(0,20);
+  }
+  function findMatches() {
+    const terms = termsFor(query);
+    let result = docs.filter(d => (type === 'all' || d.type === type) && terms.every(t => d.searchText.includes(t)));
+    if (terms.length) result = result.map(d => ({doc:d,score:(d.searchTitle.includes(normalize(query))?50:0)+terms.reduce((s,t)=>s+(d.searchTitle.includes(t)?5:0),0)})).sort((a,b)=>b.score-a.score || a.doc.title.localeCompare(b.doc.title,'pl')).map(r=>r.doc);
+    else if (type === 'all') result = result.filter(d => d.type === 'tool' || d.type === 'game');
+    return result;
+  }
+  function el(tag, className, value) {
+    const node = document.createElement(tag); if (className) node.className = className; if (value != null) node.textContent = value; return node;
+  }
+  function openResult(item) {
+    const emit = () => { if (item.event) window.dispatchEvent(new CustomEvent(item.event,{detail:item.detail})); };
+    const hash = `#${item.route}`;
+    if (location.hash === hash) emit();
+    else {
+      window.addEventListener('hashchange',emit,{once:true});
+      location.hash = hash;
+    }
+  }
+  function card(item) {
+    const article=el('article','search-result');article.dataset.kind=item.type;
+    const badges=el('div','search-result-badges'),badge=el('span','search-result-kind',TYPE_LABELS[item.type]);badge.dataset.kind=item.type;badges.append(badge);
+    if(item.free)badges.append(el('span','search-result-extra','Darmowy'));
+    article.append(badges,el('h2','',item.title));
+    if(item.description)article.append(el('p','search-result-description',item.description));
+    if(item.meta)article.append(el('p','search-result-meta',item.meta));
+    const action=el('a','',item.action);action.href=item.url || `#${item.route}`;
+    const arrow=el('span','',item.external?'↗':'→');arrow.setAttribute('aria-hidden','true');action.append(arrow);
+    if(item.external){action.target='_blank';action.rel='noopener noreferrer';action.setAttribute('aria-label',`${item.action}: ${item.title} (nowa karta)`);}
+    else if(item.event)action.addEventListener('click',e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openResult(item);}});
+    article.append(action);return article;
+  }
+  function render() {
+    const result=findMatches();
+    $('searchResults').replaceChildren(...result.slice(0,limit).map(card));
+    $('searchEmpty').hidden=!loaded || result.length>0;
+    $('searchMore').hidden=result.length<=limit;
+    $('searchFilters').querySelectorAll('[data-search-type]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.searchType===type)));
+    $('searchSuggestions').hidden=!!query.trim();
+    if(!loaded)$('searchStatus').textContent='Wczytuję materiały i pomysły…';
+    else if(!query.trim()&&type==='all')$('searchStatus').textContent=`Wpisz hasło, aby przeszukać ${docs.length} materiałów, gier, kart i narzędzi. Na początek: szybkie skróty.`;
+    else $('searchStatus').textContent=`Wyniki: ${result.length}${query.trim()?` dla „${query.trim()}”`:''}${result.length>limit?` · pokazuję ${limit}`:''}.`;
+    if(loaded&&missing.length)$('searchStatus').textContent+=` Nie udało się wczytać: ${missing.join(', ')}. Odśwież stronę, aby spróbować ponownie.`;
+  }
+  function getRoute() { return location.hash.slice(1).split('?')[0]; }
+  function updateHash(replace=false) {
+    const current=getRoute(),route=current==='gry'&&type==='game'?'gry':'szukaj';
+    const params=new URLSearchParams();if(query.trim())params.set('q',query.trim());if(type!=='all'&&route!=='gry')params.set('type',type);
+    const hash=`#${route}${params.size?'?'+params.toString():''}`;
+    if(replace)history.replaceState(null,'',hash);else if(location.hash!==hash)location.hash=hash;
+    setPageHeading(route);
+  }
+  function setPageHeading(route) {
+    const isGames=route==='gry';
+    $('searchEyebrow').textContent=isGames?'CZAS NA WSPÓLNĄ ZABAWĘ':'JEDNO HASŁO, WIELE POMYSŁÓW';
+    $('searchHeading').textContent=isGames?'Gry na dobrą lekcję.':'Szukaj w Lesson Studio.';
+    $('searchIntro').textContent=isGames?'Wybierz grę i otwórz ją w nowej karcie. Możesz szukać także po temacie lub klasie.':'Materiały, gry, speaking i narzędzia. Wpisz temat, podręcznik albo pomysł na lekcję.';
+  }
+  function syncFromHash() {
+    const route=getRoute();if(!['szukaj','gry'].includes(route))return;
+    const params=new URLSearchParams(location.hash.split('?').slice(1).join('?'));
+    query=(params.get('q')||'').slice(0,120);const chosen=params.get('type');type=TYPE_FILTERS.has(chosen)?chosen:route==='gry'?'game':'all';limit=PAGE_SIZE;
+    $('siteSearchInput').value=query;if($('globalSearchInput'))$('globalSearchInput').value=query;
+    setPageHeading(route);render();
+  }
+  function submitQuery(value) {
+    clearTimeout(debounce);query=String(value||'').slice(0,120);limit=PAGE_SIZE;
+    $('siteSearchInput').value=query;if($('globalSearchInput'))$('globalSearchInput').value=query;
+    updateHash();render();
+  }
+  $('siteSearchForm').addEventListener('submit',e=>{e.preventDefault();submitQuery($('siteSearchInput').value);});
+  $('globalSearchForm')?.addEventListener('submit',e=>{e.preventDefault();type='all';submitQuery($('globalSearchInput').value);});
+  $('siteSearchInput').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{query=$('siteSearchInput').value.slice(0,120);limit=PAGE_SIZE;if($('globalSearchInput'))$('globalSearchInput').value=query;updateHash(true);render();},160);});
+  $('searchFilters').addEventListener('click',e=>{const b=e.target.closest('[data-search-type]');if(!b)return;clearTimeout(debounce);query=$('siteSearchInput').value.slice(0,120);type=b.dataset.searchType;limit=PAGE_SIZE;updateHash();render();});
+  $('searchSuggestions').addEventListener('click',e=>{const b=e.target.closest('[data-search-query]');if(b)submitQuery(b.dataset.searchQuery);});
+  $('searchMore').addEventListener('click',()=>{limit+=PAGE_SIZE;render();});
+  window.addEventListener('gmorning:page',syncFromHash);
+  window.addEventListener('hashchange',syncFromHash);
+
+  addTools();syncFromHash();
+  const sources=[
+    ['data/catalog.json','products','materiały',addCatalog],
+    ['data/speaking.json','cards','speaking',addSpeaking],
+    ['data/units.json','units','zadania z unitów',addUnits],
+    ['data/games.json','games','gry',addGames]
+  ];
+  Promise.allSettled(sources.map(async([url,key])=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();if(!Array.isArray(data[key]))throw new Error('Invalid data');return data[key];})).then(results=>{
+    results.forEach((result,index)=>{if(result.status==='fulfilled')sources[index][3](result.value);else missing.push(sources[index][2]);});
+    loaded=true;render();
+  });
+})();
