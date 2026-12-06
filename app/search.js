@@ -21,6 +21,11 @@
     return key === 'preschool' ? 'Przedszkole' : key === 'zero' ? 'Zerówka' : /^[1-8]$/.test(key) ? `Klasa ${key}` : '';
   }
   function gradesLabel(grades) { return [...new Set((grades || []).map(gradeLabel).filter(Boolean))].join(' · '); }
+  function textbookLabel(value) {
+    if (typeof value === 'string') return value.trim();
+    if (!value || typeof value !== 'object') return '';
+    return [value.series, value.grade].filter(part => typeof part === 'string' || (typeof part === 'number' && Number.isFinite(part))).map(part => String(part).trim()).filter(Boolean).join(' ');
+  }
   function externalMaterialURL(value) {
     try { const url = new URL(value); return url.protocol === 'https:' && ['zlotynauczyciel.pl','www.zlotynauczyciel.pl'].includes(url.hostname) ? url.href : null; }
     catch { return null; }
@@ -33,8 +38,9 @@
     (products || []).forEach(p => {
       const url = externalMaterialURL(p.url); if (!url || !p.title) return;
       const grades = gradesLabel(p.grades?.length ? p.grades : p.primaryGrades);
+      const textbook = textbookLabel(p.textbook);
       const categories = (p.categories || []).map(c => c === 'przedszkole' ? 'przedszkole' : c === 'zerowka' ? 'zerówka' : c.replace(/-/g,' '));
-      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,p.textbook].filter(Boolean).join(' · '), free:!!p.free, url, external:true, action:'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,p.textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
+      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,textbook].filter(Boolean).join(' · '), free:!!p.free, url, external:true, action:'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
     });
   }
   function addSpeaking(cards) {
