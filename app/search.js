@@ -32,7 +32,8 @@
   }
   function addDoc(item, extra) {
     const text = searchable([item.title, item.description, item.meta, TYPE_LABELS[item.type], extra]);
-    docs.push({...item, searchText:normalize(text), searchTitle:normalize(item.title)});
+    const gradeTags = [...String(item.meta || '').matchAll(/\bKlasa\s+([1-8])\b/gi)].map(match => match[1]);
+    docs.push({...item, gradeTags, searchText:normalize(text), searchTitle:normalize(item.title)});
   }
   function addCatalog(products) {
     (products || []).forEach(p => {
@@ -91,9 +92,13 @@
     return normalize(value).split(/[^a-z0-9]+/).filter(Boolean).map(t => aliases[t] || t).slice(0,20);
   }
   function findMatches() {
-    const terms = termsFor(query);
-    let result = docs.filter(d => (type === 'all' || d.type === type) && terms.every(t => d.searchText.includes(t)));
-    if (terms.length) result = result.map(d => ({doc:d,score:(d.searchTitle.includes(normalize(query))?50:0)+terms.reduce((s,t)=>s+(d.searchTitle.includes(t)?5:0),0)})).sort((a,b)=>b.score-a.score || a.doc.title.localeCompare(b.doc.title,'pl')).map(r=>r.doc);
+    const tokens = termsFor(query), terms = [], grades = [];
+    for (let i = 0; i < tokens.length; i++) {
+      if (tokens[i] === 'klasa' && /^[1-8]$/.test(tokens[i + 1] || '')) grades.push(tokens[++i]);
+      else terms.push(tokens[i]);
+    }
+    let result = docs.filter(d => (type === 'all' || d.type === type) && grades.every(g => d.gradeTags.includes(g)) && terms.every(t => d.searchText.includes(t)));
+    if (tokens.length) result = result.map(d => ({doc:d,score:(d.searchTitle.includes(normalize(query))?50:0)+terms.reduce((s,t)=>s+(d.searchTitle.includes(t)?5:0),0)})).sort((a,b)=>b.score-a.score || a.doc.title.localeCompare(b.doc.title,'pl')).map(r=>r.doc);
     else if (type === 'all') result = result.filter(d => d.type === 'tool' || d.type === 'game');
     return result;
   }

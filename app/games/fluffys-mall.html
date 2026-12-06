@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluffy's Mall – Shop & Compare (English, Class 6)</title>
+<style>
+:root{
+  --ink:#1f2a44; --bg:#fff6e5; --pink:#ef476f; --blue:#118ab2; --green:#06a77d;
+  --yellow:#ffd166; --purple:#7b2ff7; --orange:#f78c1f;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(14px,2.1vmin,32px)}
+body{
+  margin:0;height:100vh;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 10% 15%,#ffe0ec 0 12%,transparent 13%),
+    radial-gradient(circle at 92% 80%,#d6f0ff 0 14%,transparent 15%),
+    radial-gradient(circle at 85% 10%,#e4ffe9 0 9%,transparent 10%),
+    var(--bg);
+  user-select:none;-webkit-user-select:none;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+/* ---------- top bar ---------- */
+#top{display:flex;align-items:center;gap:1rem;padding:.5rem 1.2rem;background:#fff;border-bottom:.2rem solid #ecdcc0;box-shadow:0 .2rem .6rem #0001;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;white-space:nowrap}
+.logo small{display:block;font-size:.55rem;font-weight:600;opacity:.65}
+#teams{display:flex;gap:.6rem;flex:1;justify-content:center;flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:.5rem;padding:.25rem .8rem;border-radius:1rem;background:color-mix(in srgb,var(--c) 14%,#fff);border:.18rem solid transparent;transition:.25s}
+.team.active{border-color:var(--c);transform:scale(1.07);box-shadow:0 .2rem .8rem color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 25%,#fff)}
+.team .av{font-size:1.6rem}
+.team .nm{font-weight:800;font-size:.85rem;max-width:8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .sc{font-weight:900;font-size:1.5rem;min-width:2.4ch;text-align:center;color:var(--c)}
+.team .adj{display:flex;flex-direction:column;gap:.1rem}
+.team .adj button{border:0;background:#0001;border-radius:.4rem;font-size:.6rem;line-height:1;padding:.1rem .35rem;font-weight:800}
+.team .adj button:hover{background:#0003}
+.tools{display:flex;gap:.4rem}
+.tools button{border:0;background:#f1e7d3;border-radius:.7rem;font-size:1.1rem;padding:.35rem .7rem}
+.tools button:hover{background:#e8d8b8}
+/* ---------- screens ---------- */
+main{flex:1;position:relative;min-height:0}
+.screen{display:none;position:absolute;inset:0;overflow:auto;padding:1rem 2rem 1.2rem}
+.screen.active{display:flex;flex-direction:column;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}
+h1{font-size:2.4rem;margin:.2rem 0;line-height:1.1}
+h2{font-size:1.8rem;margin:.2rem 0}
+.center{align-items:center;justify-content:center;text-align:center}
+.primary{border:0;background:linear-gradient(#ff7a9a,var(--pink));color:#fff;font-weight:800;font-size:1.4rem;padding:.7rem 2rem;border-radius:1.2rem;box-shadow:0 .3rem 0 #b3254b;transition:.1s}
+.primary:hover{transform:translateY(-.1rem)}
+.primary:active{transform:translateY(.2rem);box-shadow:0 .1rem 0 #b3254b}
+.ghost{border:.15rem solid #cdbb98;background:#fff;font-size:1rem;padding:.45rem 1.1rem;border-radius:.9rem;font-weight:700}
+.ghost:hover{background:#fff3d6}
+/* ---------- setup ---------- */
+.setup-card{background:#fff;border-radius:2rem;padding:1.6rem 2.6rem;box-shadow:0 .6rem 2rem #0002;max-width:50rem;width:100%}
+.mascots{font-size:3.4rem;letter-spacing:.3rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.4rem)}}
+.sub{opacity:.75;font-size:1rem;margin:.2rem 0 1rem}
+.cnts{display:flex;gap:.6rem;justify-content:center;margin:.4rem 0 .8rem}
+.cnt{width:3rem;height:3rem;border-radius:50%;border:.18rem solid #cdbb98;background:#fff;font-size:1.3rem;font-weight:800}
+.cnt.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.names{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:.8rem}
+.names label{display:flex;align-items:center;gap:.4rem;font-size:1.5rem}
+.names input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.4rem .7rem;border-radius:.8rem;border:.15rem solid #cdbb98}
+.opt-line{font-size:1rem;margin:.4rem 0 1rem;display:flex;gap:.5rem;justify-content:center;align-items:center}
+.opt-line input{width:1.2rem;height:1.2rem}
+/* ---------- menu ---------- */
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.next-up{font-size:1.1rem;font-weight:700;background:#fff;border-radius:1rem;padding:.4rem 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.rcard{position:relative;border:0;border-radius:1.4rem;padding:1rem;text-align:left;background:color-mix(in srgb,var(--c) 14%,#fff);border-bottom:.35rem solid var(--c);box-shadow:0 .3rem .8rem #0002;transition:.15s;display:flex;flex-direction:column;gap:.15rem}
+.rcard:hover{transform:translateY(-.25rem) rotate(-.6deg);box-shadow:0 .6rem 1.2rem #0003}
+.rcard .ri{font-size:2.6rem;line-height:1}
+.rcard .rt{font-weight:800;font-size:1.15rem}
+.rcard .rd{font-size:.8rem;opacity:.8}
+.rcard .rn{font-size:.7rem;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.05rem}
+.rcard .tick{position:absolute;top:.5rem;right:.7rem;font-size:1.5rem;display:none}
+.rcard.done .tick{display:block}
+.menu-foot{display:flex;gap:1rem;justify-content:center;margin-top:auto;padding-top:.4rem}
+/* ---------- play ---------- */
+.playbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.pill{background:#fff;border-radius:2rem;padding:.3rem 1rem;font-weight:800;font-size:1rem;box-shadow:0 .1rem .4rem #0002}
+#turn{margin-left:auto;font-size:1.2rem;font-weight:900;padding:.35rem 1.2rem;border-radius:2rem;color:#fff;background:var(--c,#999)}
+#timerWrap{height:.7rem;background:#0001;border-radius:1rem;margin:.6rem 0;overflow:hidden}
+#timerBar{height:100%;width:100%;background:var(--green);border-radius:1rem;transition:width .1s linear,background .3s}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.qcard{background:#fff;border-radius:1.8rem;padding:1.2rem 2rem;box-shadow:0 .4rem 1.2rem #0002;display:flex;flex-direction:column;gap:.8rem;align-items:center;text-align:center;animation:pop .35s}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.qprompt{font-size:1.5rem;font-weight:800}
+.bigemoji{font-size:4.2rem;line-height:1}
+.src{font-size:2rem;font-weight:900;color:var(--purple);background:#f1e8ff;border-radius:1rem;padding:.3rem 1.2rem}
+.sentence{font-size:2.1rem;font-weight:800}
+.blank{display:inline-block;min-width:4.5ch;border-bottom:.25rem solid var(--pink);color:var(--pink);transition:.2s}
+.blank.ok{color:var(--green);border-color:var(--green)}
+.versus{display:flex;gap:1.6rem;align-items:center;justify-content:center}
+.vcard{background:#f6f9ff;border:.18rem solid #dbe3f0;border-radius:1.2rem;padding:.4rem 1.4rem;min-width:9rem}
+.vcard .e{font-size:3.4rem;line-height:1.1}
+.vcard .n{font-weight:800}
+.vcard .v{font-size:1.1rem;font-weight:800;color:var(--blue)}
+.vs{font-size:1.6rem;font-weight:900;opacity:.5}
+.opts{display:grid;gap:.7rem;width:100%;max-width:60rem}
+.opts.row{grid-template-columns:repeat(3,1fr);max-width:44rem}
+.opt{display:flex;align-items:center;gap:.8rem;text-align:left;font-size:1.35rem;font-weight:700;padding:.65rem 1.2rem;border-radius:1.1rem;border:.18rem solid #dbe3f0;background:#fff;box-shadow:0 .25rem 0 #cfd8e8;transition:.12s}
+.opts.row .opt{justify-content:center;font-size:1.9rem;font-weight:900}
+.opt:hover:not(:disabled){transform:translateY(-.12rem);border-color:var(--blue);background:#f0f9ff}
+.opt .lt{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--yellow);font-weight:900;font-size:1rem;flex:none}
+.opt.ok{background:#c9f7e3!important;border-color:var(--green)!important}
+.opt.bad{background:#ffd6de!important;border-color:var(--pink)!important;animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-.5rem)}75%{transform:translateX(.5rem)}}
+.shake{animation:shake .4s}
+.bigspeak{border:0;width:5rem;height:5rem;border-radius:50%;font-size:2.4rem;background:var(--blue);color:#fff;box-shadow:0 .3rem 0 #0a5d79}
+.bigspeak:active{transform:translateY(.2rem)}
+.hide{visibility:hidden}
+#txt{font-size:1.4rem;font-style:italic;color:var(--purple);font-weight:800;min-height:1.8rem}
+/* order */
+.slots,.bank{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;width:100%;max-width:60rem}
+.slots{min-height:4.4rem;border-radius:1.1rem;background:#f6f9ff;border:.18rem dashed #b9c6de;padding:.5rem;align-items:center}
+.slots.ok{background:#c9f7e3;border-color:var(--green)}
+.slots.bad{background:#ffd6de;border-color:var(--pink)}
+.chip{font-size:1.5rem;font-weight:800;padding:.4rem 1rem;border-radius:.9rem;border:0;background:var(--yellow);box-shadow:0 .2rem 0 #c79a1d}
+.chip:hover{transform:translateY(-.1rem)}
+.chip.used{visibility:hidden}
+.row-btns{display:flex;gap:.8rem}
+/* match */
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 2.5rem;width:100%;max-width:62rem}
+.mcol{display:flex;flex-direction:column;gap:.55rem}
+.mcol h4{margin:0;font-size:.9rem;opacity:.7;text-transform:uppercase;letter-spacing:.06rem}
+.mbtn{font-size:1.2rem;font-weight:700;padding:.6rem 1rem;border-radius:1rem;border:.18rem solid #dbe3f0;background:#fff;box-shadow:0 .2rem 0 #cfd8e8;text-align:left}
+.mbtn:hover:not(:disabled){border-color:var(--blue)}
+.mbtn.sel{background:var(--yellow);border-color:#c79a1d}
+.mbtn.ok{background:#c9f7e3;border-color:var(--green);opacity:.85}
+.mbtn.bad{background:#ffd6de;border-color:var(--pink);animation:shake .4s}
+/* mistake */
+.words{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.wbtn{font-size:2rem;font-weight:800;border:0;border-radius:.9rem;padding:.25rem .8rem;background:#f1f5ff;border-bottom:.2rem solid #b9c6de}
+.wbtn:hover:not(:disabled){background:#dfe9ff}
+.wbtn.ok{background:#c9f7e3;border-color:var(--green)}
+.wbtn.bad{background:#ffd6de;border-color:var(--pink);animation:shake .4s}
+.fixed{font-size:1.5rem;font-weight:800;color:var(--green)}
+/* say */
+.model{font-size:2rem;font-weight:900;color:var(--purple);background:#f1e8ff;border-radius:1.1rem;padding:.4rem 1.4rem;line-height:1.4}
+.saytools,.judge{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.saytools .ghost{font-size:1.2rem}
+.j{border:0;font-weight:900;font-size:1.25rem;padding:.6rem 1.4rem;border-radius:1.1rem;color:#fff}
+.j.good{background:var(--green);box-shadow:0 .25rem 0 #04785a}
+.j.mid{background:var(--orange);box-shadow:0 .25rem 0 #b8650b}
+.j.bad{background:var(--pink);box-shadow:0 .25rem 0 #b3254b}
+#heard{min-height:1.5rem;font-size:1.1rem;font-style:italic}
+.hint{font-size:1rem;opacity:.7}
+/* feedback */
+#feedback{display:none;align-items:center;gap:1.2rem;padding:.7rem 1.5rem;border-radius:1.4rem;margin-top:.8rem;animation:pop .3s}
+#feedback.fb{display:flex}
+.fb.good{background:#c9f7e3;border:.2rem solid var(--green)}
+.fb.mid{background:#ffe9c4;border:.2rem solid var(--orange)}
+.fb.bad{background:#ffd6de;border:.2rem solid var(--pink)}
+.fbicon{font-size:2.6rem}
+.fbtxt{flex:1;font-size:1.25rem}
+.fbtxt b{font-size:1.5rem}
+.fbans{font-size:1.2rem;margin-top:.1rem}
+.fbans strong{color:var(--purple)}
+/* result / final */
+.rows{display:flex;flex-direction:column;gap:.6rem;margin:1rem 0;width:100%;max-width:34rem}
+.rrow{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:1.2rem;padding:.5rem 1.2rem;font-size:1.4rem;font-weight:800;box-shadow:0 .2rem .6rem #0002}
+.rrow .g{margin-left:auto;color:var(--green)}
+.rrow .t{opacity:.6;font-size:1rem;width:6rem;text-align:right}
+.trophy{font-size:6rem;animation:bob 2s ease-in-out infinite}
+.podium{display:flex;align-items:flex-end;gap:1rem;justify-content:center;margin:1rem 0}
+.pod{width:9rem;border-radius:1.2rem 1.2rem 0 0;background:color-mix(in srgb,var(--c) 70%,#fff);display:flex;flex-direction:column;align-items:center;padding:.5rem;font-weight:900;color:#fff}
+.pod .av{font-size:2.6rem}.pod .nm{font-size:1rem}.pod .sc{font-size:1.8rem}
+.btnrow{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.6rem}
+/* modal */
+#modal{display:none;position:fixed;inset:0;background:#000a;z-index:50;align-items:center;justify-content:center;padding:1rem}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:1.6rem;padding:1.2rem 2rem;max-width:68rem;max-height:92vh;overflow:auto;position:relative}
+.mbox h3{margin:.6rem 0 .3rem;font-size:1.3rem;color:var(--blue)}
+.mbox .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.mbox ul{margin:.2rem 0;padding-left:1.2rem;font-size:1rem;line-height:1.6}
+.mbox .rule{background:#fff6e5;border-radius:.8rem;padding:.4rem .8rem;margin:.4rem 0;font-size:1rem}
+.mbox .rule b{color:var(--pink)}
+.mbox .x{position:absolute;top:.6rem;right:.8rem;border:0;background:#f1e7d3;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.1rem;font-weight:900}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (max-width:800px){.mbox .cols,.names{grid-template-columns:1fr}.opts.row{grid-template-columns:1fr}}
+</style>
+<meta name="robots" content="noindex,nofollow"><style>button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #e99626;outline-offset:3px}</style>
+<style id="gmorning-game-return-style">
+#gmorning-game-return{position:static;flex:0 0 auto;clear:both;box-sizing:border-box;width:100%;margin:0;padding:4px 12px;border-top:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;text-align:center;font:600 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;}
+#gmorning-game-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;border-radius:8px;color:inherit;text-decoration:underline;text-underline-offset:.2em;}
+#gmorning-game-return a:hover{text-decoration-thickness:2px;}
+#gmorning-game-return a:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+@media print{#gmorning-game-return{display:none;}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="logo">🛍️ Fluffy's Mall<small>Shop &amp; Compare · English · Class 6</small></div>
+  <div id="teams"></div>
+  <div class="tools">
+    <button id="btnHelp" title="Help – useful language">📖</button>
+    <button id="btnSound" title="Sound on/off">🔊</button>
+    <button id="btnFs" title="Fullscreen">⛶</button>
+    <button id="btnHome" title="Menu">🏠</button>
+  </div>
+</header>
+
+<main>
+  <!-- SETUP -->
+  <section id="setup" class="screen active center">
+    <div class="setup-card">
+      <div class="mascots">🐹 🐱 🐠</div>
+      <h1>Fluffy's Mall</h1>
+      <p class="sub">Shopping for clothes &nbsp;•&nbsp; too · not … enough · (not) as … as</p>
+      <b>How many teams?</b>
+      <div class="cnts" id="cnts"></div>
+      <div class="names" id="names"></div>
+      <div class="opt-line"><input type="checkbox" id="chkTimer"><label for="chkTimer">⏱ Timer (20 s for quick questions)</label></div>
+      <button class="primary" id="start">Let's shop! ▶</button>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="screen">
+    <div class="menu-head">
+      <h2>Choose a mission 🎯</h2>
+      <div class="next-up" id="nextUp"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="menu-foot">
+      <button class="ghost" id="btnHelp2">📖 Useful language</button>
+      <button class="primary" id="btnFinish" style="font-size:1.1rem;padding:.5rem 1.4rem">🏁 Finish game</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="screen">
+    <div class="playbar">
+      <span class="pill" id="roundTitle"></span>
+      <span class="pill" id="qCount"></span>
+      <span id="turn"></span>
+    </div>
+    <div id="timerWrap"><div id="timerBar"></div></div>
+    <div id="stage"></div>
+    <div id="feedback"></div>
+  </section>
+
+  <!-- ROUND RESULT -->
+  <section id="result" class="screen center">
+    <div class="trophy">🎉</div>
+    <h1 id="resTitle">Round complete!</h1>
+    <div class="rows" id="resRows"></div>
+    <div class="btnrow">
+      <button class="ghost" id="btnAgain" style="font-size:1.2rem">↺ Play again</button>
+      <button class="primary" id="btnToMenu">Back to menu ▶</button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="final" class="screen center">
+    <div class="trophy">🏆</div>
+    <h1 id="winTitle"></h1>
+    <div class="podium" id="podium"></div>
+    <div class="btnrow">
+      <button class="ghost" id="btnBack" style="font-size:1.2rem">◀ Back to missions</button>
+      <button class="primary" id="btnNew">New game</button>
+    </div>
+  </section>
+</main>
+
+<div id="modal"><div class="mbox">
+  <button class="x" id="modalX">✕</button>
+  <h2>📖 Useful language</h2>
+  <div class="cols">
+    <div>
+      <h3>🛍️ Speaking – Shopping for clothes</h3>
+      <b>Shop assistant</b>
+      <ul>
+        <li>Can I help you?</li><li>What size are you?</li>
+        <li>Yes, we do. Here you are. / Sorry, we don't.</li>
+        <li>The changing rooms are over there.</li>
+      </ul>
+      <b>Customer</b>
+      <ul>
+        <li>I'm looking for new jeans. / No, thanks. I'm just looking.</li>
+        <li>I'm a size 10 / a small / a medium / a large.</li>
+        <li>Do you have <i>this/these</i> in grey?</li>
+        <li>Do you have <i>this/these</i> in a size 10 / a small?</li>
+        <li>Can I try <i>it/them</i> on?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>✏️ Grammar – too, not … enough, (not) as … as</h3>
+      <div class="rule"><b>too</b> + adjective<br>These apples are <b>too</b> small.</div>
+      <div class="rule">not + adjective + <b>enough</b><br>This list isn't clear <b>enough</b>.</div>
+      <div class="rule">(not) <b>as</b> + adjective + <b>as</b><br>These books are <b>as</b> interesting <b>as</b> those books.<br>Nice Hair isn't <b>as</b> expensive <b>as</b> Great Hair.</div>
+      <div class="rule">🐠 Fish are too boring.<br>🐹 They aren't interesting enough.<br>🐱 They aren't as clever as hamsters!</div>
+    </div>
+  </div>
+</div></div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+"use strict";
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const PRAISE = ["Great job!", "Excellent!", "Well done!", "Perfect!", "Super!", "Fantastic!"];
+const OOPS = ["Not this time!", "Oops!", "Nice try!", "Almost!"];
+
+const S = { teams: [], turn: 0, timer: false, done: new Set(), round: null, qs: [], qi: 0, cur: null, muted: false };
+const TEAM_STYLE = [["🦊", "#ef476f"], ["🐼", "#118ab2"], ["🐸", "#06a77d"], ["🦁", "#f4a300"]];
+
+/* =====================================================================
+   SOUND + SPEECH
+   ===================================================================== */
+let ac;
+function tone(f, t0, d, type = "sine", v = .15) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(v, ac.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t0 + d);
+  o.connect(g); g.connect(ac.destination);
+  o.start(ac.currentTime + t0); o.stop(ac.currentTime + t0 + d);
+}
+function sfx(k) {
+  if (S.muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (k === "ok") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .3, "triangle"));
+    else if (k === "bad") { tone(220, 0, .25, "sawtooth", .1); tone(165, .18, .35, "sawtooth", .1); }
+    else if (k === "click") tone(660, 0, .08, "square", .06);
+    else if (k === "win") [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .12, .35, "triangle"));
+  } catch (e) {}
+}
+let voices = [];
+if ("speechSynthesis" in window) {
+  const lv = () => voices = speechSynthesis.getVoices();
+  lv(); speechSynthesis.onvoiceschanged = lv;
+}
+function say(text, queue = false) {
+  if (S.muted || !("speechSynthesis" in window)) return;
+  if (!queue) speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/£/g, " pounds "));
+  u.lang = "en-GB";
+  const v = voices.find(v => /en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+  if (v) u.voice = v;
+  u.rate = .85;
+  speechSynthesis.speak(u);
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+/* =====================================================================
+   CONFETTI
+   ===================================================================== */
+const cv = $("#confetti"), cx = cv.getContext("2d");
+let parts = [], raf = 0;
+function resizeCv() { cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", resizeCv); resizeCv();
+function confetti(n = 120) {
+  for (let i = 0; i < n; i++) parts.push({
+    x: innerWidth / 2 + (Math.random() - .5) * 300, y: innerHeight * .65,
+    vx: (Math.random() - .5) * 18, vy: -Math.random() * 20 - 6, g: .45,
+    s: 8 + Math.random() * 10, c: `hsl(${Math.random() * 360} 90% 60%)`,
+    r: Math.random() * 6, vr: (Math.random() - .5) * .4, life: 110 + Math.random() * 60
+  });
+  if (!raf) loop();
+}
+function loop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 50);
+  parts.forEach(p => {
+    p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr; p.life--;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+    cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); cx.restore();
+  });
+  raf = parts.length ? requestAnimationFrame(loop) : 0;
+  if (!raf) cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+/* =====================================================================
+   CONTENT  (all based on the textbook pages)
+   ===================================================================== */
+const POOL = {
+  /* 1. LISTEN & CHOOSE */
+  listen: [
+    { type: "choice", kind: "listen", audio: "Can I help you?", prompt: "You are the customer. Listen and choose your answer.", ok: "Yes, please. I'm looking for new jeans.", bad: ["I'm a size 10.", "Here you are."] },
+    { type: "choice", kind: "listen", audio: "What size are you?", prompt: "You are the customer. Listen and choose your answer.", ok: "I'm a size 10.", bad: ["No, thanks. I'm just looking.", "The changing rooms are over there."] },
+    { type: "choice", kind: "listen", audio: "Do you have these in grey?", prompt: "You are the shop assistant. Listen and answer.", ok: "Yes, we do. Here you are.", bad: ["I'm a small.", "I'm looking for new jeans."] },
+    { type: "choice", kind: "listen", audio: "Can I try it on?", prompt: "You are the shop assistant. Listen and answer.", ok: "Yes, of course. The changing rooms are over there.", bad: ["I'm a large.", "I'm just looking."] },
+    { type: "choice", kind: "listen", audio: "The changing rooms are over there.", prompt: "You are the customer. Listen and answer.", ok: "Thank you!", bad: ["I'm a medium.", "What size are you?"] },
+    { type: "choice", kind: "listen", audio: "Can I help you?", prompt: "You only want to look. Listen and answer.", ok: "No, thanks. I'm just looking.", bad: ["The changing rooms are over there.", "I'm a medium."] },
+  ],
+  /* 2. SENTENCE BUILDER */
+  order: [
+    "I'm looking for new jeans.", "Do you have these in grey?", "What size are you?", "Can I try it on?",
+    "The changing rooms are over there.", "I'm just looking.", "Fish are too boring.", "The list isn't clear enough.",
+    "Cats aren't as clever as hamsters.", "These books are as interesting as those books."
+  ].map(s => ({ type: "order", s })),
+  /* 3. SHOP SCENE */
+  scene: [
+    { type: "choice", kind: "scene", emoji: "👖", prompt: "You are the customer. You want new jeans. What do you say?", ok: "I'm looking for new jeans.", bad: ["Can I try them on?", "The changing rooms are over there."] },
+    { type: "choice", kind: "scene", emoji: "📏", prompt: "The assistant asks your size. You are size L. What do you say?", ok: "I'm a large.", bad: ["I'm a small.", "I'm a medium."] },
+    { type: "choice", kind: "scene", emoji: "🧥", prompt: "You like this jacket. You want to wear it in the changing room.", ok: "Can I try it on?", bad: ["Can I help you?", "I'm just looking."] },
+    { type: "choice", kind: "scene", emoji: "👟👟", prompt: "You hold two trainers. You want them in grey. What do you ask?", ok: "Do you have these in grey?", bad: ["Do you have this in grey?", "Can I help you?"] },
+    { type: "choice", kind: "scene", emoji: "👕", prompt: "You hold ONE T-shirt. You want a small size. What do you ask?", ok: "Do you have this in a small?", bad: ["Do you have these in a small?", "What size are you?"] },
+    { type: "choice", kind: "scene", emoji: "👀", prompt: "You don't need help. You only want to look.", ok: "No, thanks. I'm just looking.", bad: ["I'm looking for new jeans.", "Yes, we do."] },
+    { type: "choice", kind: "scene", emoji: "🚪", prompt: "You are the assistant. A customer wants to try on a dress. Where do you point?", ok: "The changing rooms are over there.", bad: ["Here you are.", "Sorry, we don't."] },
+    { type: "choice", kind: "scene", emoji: "🙁", prompt: "You are the assistant. You haven't got the shoes in grey.", ok: "Sorry, we don't.", bad: ["Yes, we do. Here you are.", "I'm a size 10."] },
+  ],
+  /* 4. DIALOGUE MATCH */
+  match: [
+    { type: "match", pairs: [["Can I help you?", "I'm looking for new jeans."], ["What size are you?", "I'm a size 10."], ["Do you have these in grey?", "Yes, we do. Here you are."], ["Can I try them on?", "The changing rooms are over there."]] },
+    { type: "match", pairs: [["Can I help you?", "No, thanks. I'm just looking."], ["What size are you?", "I'm a medium."], ["Can I try it on?", "Yes. The changing rooms are over there."], ["Do you have these in black?", "Sorry, we don't."]] },
+  ],
+  /* 5. TOO / ENOUGH / AS */
+  gap: [
+    ["👖", "These jeans are ___ small. I'm a large.", "too"],
+    ["👕", "This T-shirt isn't big ___ for me.", "enough"],
+    ["🐱", "Cats aren't ___ clever as hamsters.", "as"],
+    ["🧢", "The cap is ___ expensive. I only have £5.", "too"],
+    ["🧥", "This jacket isn't warm ___. I'm cold.", "enough"],
+    ["🐠", "Fish are ___ boring! They don't do anything.", "too"],
+    ["👟", "These trainers are ___ comfortable as my old ones.", "as"],
+    ["🚪", "The changing room is ___ dark. I can't see!", "too"],
+    ["🐹", "The hamster isn't fast ___ to catch the cat.", "enough"],
+  ].map(([emoji, s, ok]) => ({ type: "choice", kind: "gap", emoji, s, ok, options: ["too", "enough", "as"], prompt: "Choose: too, enough or as?" })),
+  /* 6. COMPARE (as ... as) */
+  compare: [
+    { A: { e: "🧢", n: "cap", v: "£10" }, B: { e: "🧣", n: "scarf", v: "£10" }, ok: "The cap is as expensive as the scarf.", bad: ["The cap isn't as expensive as the scarf.", "The cap is too expensive."] },
+    { A: { e: "👕", n: "T-shirt", v: "£15" }, B: { e: "👖", n: "jeans", v: "£40" }, ok: "The T-shirt isn't as expensive as the jeans.", bad: ["The T-shirt is as expensive as the jeans.", "The jeans aren't as expensive as the T-shirt."] },
+    { A: { e: "🐭", n: "mouse", v: "20 g" }, B: { e: "🐘", n: "elephant", v: "5,000 kg" }, ok: "The mouse isn't as big as the elephant.", bad: ["The mouse is as big as the elephant.", "The elephant isn't as big as the mouse."] },
+    { A: { e: "🐢", n: "turtle", v: "0.3 km/h" }, B: { e: "🐇", n: "rabbit", v: "50 km/h" }, ok: "The turtle isn't as fast as the rabbit.", bad: ["The turtle is as fast as the rabbit.", "The rabbit isn't as fast as the turtle."] },
+    { A: { e: "🐠", n: "fish", v: "clever ⭐⭐⭐" }, B: { e: "🐹", n: "hamster", v: "clever ⭐⭐⭐" }, ok: "The fish is as clever as the hamster.", bad: ["The fish isn't as clever as the hamster.", "The fish is too clever."] },
+    { A: { e: "🎒", n: "backpack", v: "5 kg" }, B: { e: "🧳", n: "suitcase", v: "5 kg" }, ok: "The backpack is as heavy as the suitcase.", bad: ["The backpack isn't as heavy as the suitcase.", "The backpack is too heavy."] },
+  ].map(o => ({ type: "choice", kind: "compare", prompt: "Look at the pictures. Choose the correct sentence.", ...o })),
+  /* 7. SAME MEANING */
+  rewrite: [
+    ["Fish are too boring.", "Fish aren't interesting enough.", ["Fish are interesting enough.", "Fish aren't as boring as hamsters."]],
+    ["The jeans are too small.", "The jeans aren't big enough.", ["The jeans are big enough.", "The jeans aren't small enough."]],
+    ["The shorts are too short.", "The shorts aren't long enough.", ["The shorts are long enough.", "The shorts aren't short enough."]],
+    ["The coat is too thin.", "The coat isn't thick enough.", ["The coat is thick enough.", "The coat isn't thin enough."]],
+    ["The bag is too heavy.", "The bag isn't light enough.", ["The bag is light enough.", "The bag isn't heavy enough."]],
+    ["The hamster is cleverer than the fish.", "The fish isn't as clever as the hamster.", ["The fish is as clever as the hamster.", "The hamster isn't as clever as the fish."]],
+    ["Great Hair is more expensive than Nice Hair.", "Nice Hair isn't as expensive as Great Hair.", ["Nice Hair is as expensive as Great Hair.", "Great Hair isn't as expensive as Nice Hair."]],
+    ["The T-shirt is too big.", "The T-shirt isn't small enough.", ["The T-shirt is small enough.", "The T-shirt isn't big enough."]],
+  ].map(([src, ok, bad]) => ({ type: "choice", kind: "rewrite", src, ok, bad, prompt: "Choose the sentence with the SAME meaning." })),
+  /* 8. MISTAKE DETECTIVE */
+  mistake: [
+    ["The jeans aren't enough big.", [3, 4], "The jeans aren't big enough."],
+    ["The cat isn't as clever than the hamster.", [5], "The cat isn't as clever as the hamster."],
+    ["This T-shirt is as expensive that the jeans.", [5], "This T-shirt is as expensive as the jeans."],
+    ["The coat is enough warm.", [3, 4], "The coat is warm enough."],
+    ["Do you have this jeans in grey?", [3], "Do you have these jeans in grey?"],
+    ["I'm looking to new jeans.", [2], "I'm looking for new jeans."],
+    ["Can I try they on?", [3], "Can I try them on?"],
+    ["What size you are?", [2, 3], "What size are you?"],
+  ].map(([s, bad, fix]) => ({ type: "mistake", s, bad, fix })),
+  /* 9. SAY IT */
+  say: [
+    ["👖", "You are the customer. Say that you want new jeans.", ["I'm looking for new jeans."]],
+    ["👚", "Ask if they have THIS T-shirt in grey.", ["Do you have this in grey?"], ["Do you have this T-shirt in grey?"]],
+    ["📏", "Say your size. (I'm a … / I'm a size …)", ["I'm a medium."], ["I'm a size 10.", "I'm a small.", "I'm a large."]],
+    ["🧥", "You like the jacket. Ask to try it on.", ["Can I try it on?"]],
+    ["🙋", "You are the shop assistant. Offer help to a customer.", ["Can I help you?"]],
+    ["🚪", "You are the assistant. Show where the changing rooms are.", ["The changing rooms are over there."]],
+    ["🐠", "Use TOO.  fish / boring", ["Fish are too boring."], ["The fish are too boring."]],
+    ["🐱", "Use NOT AS … AS.  cats / clever / hamsters", ["Cats aren't as clever as hamsters."], ["Cats are not as clever as hamsters."]],
+    ["👟", "Use NOT … ENOUGH.  the trainers / big", ["The trainers aren't big enough."], ["The trainers are not big enough."]],
+    ["🐹", "Use AS … AS.  hamsters / clever / cats", ["Hamsters are as clever as cats."]],
+    ["🎭", "PAIR CHALLENGE! Act out a shop dialogue with a partner.", ["Can I help you?", "Yes, I'm looking for new jeans.", "What size are you?", "I'm a size 10."], null, true],
+  ].map(([emoji, prompt, say, alt, noMic]) => ({ type: "say", emoji, prompt, say, alt, noMic })),
+};
+
+const ROUNDS = [
+  { id: "listen", icon: "🎧", title: "Shop Talk Radio", desc: "Listen and choose the best reply.", pool: "listen", n: 5, c: "#118ab2" },
+  { id: "order", icon: "🧩", title: "Sentence Builder", desc: "Put the words in the right order.", pool: "order", n: 5, c: "#7b2ff7" },
+  { id: "scene", icon: "🛍️", title: "Shop Scene", desc: "Look at the situation. What do you say?", pool: "scene", n: 5, c: "#ef476f" },
+  { id: "match", icon: "🔗", title: "Dialogue Match", desc: "Match questions with replies.", pool: "match", n: 2, c: "#06a77d" },
+  { id: "gap", icon: "✏️", title: "Too or Enough?", desc: "too · enough · as … as", pool: "gap", n: 6, c: "#f78c1f" },
+  { id: "compare", icon: "⚖️", title: "Fluffy's Comparisons", desc: "Look at the pictures: as … as.", pool: "compare", n: 5, c: "#e0559a" },
+  { id: "rewrite", icon: "🔄", title: "Same Meaning", desc: "Too = not enough. Find the twin sentence.", pool: "rewrite", n: 5, c: "#3a86ff" },
+  { id: "mistake", icon: "🕵️", title: "Mistake Detective", desc: "Tap the wrong word.", pool: "mistake", n: 5, c: "#8338ec" },
+  { id: "say", icon: "🎤", title: "Say It!", desc: "Speak English! Teacher or microphone judges.", pool: "say", n: 5, c: "#d62828" },
+  { id: "mega", icon: "🏆", title: "Mega Challenge", desc: "A mix of everything. 8 questions!", pool: "mega", n: 8, c: "#b8860b" },
+];
+function buildQuestions(r) {
+  if (r.id === "mega") {
+    const mix = ["listen", "order", "scene", "gap", "compare", "rewrite", "mistake"].flatMap(k => POOL[k]);
+    return shuffle([...pick(mix, 6), ...pick(POOL.say, 2)]);
+  }
+  return pick(POOL[r.pool], r.n);
+}
+
+/* =====================================================================
+   SCREENS / BOARD
+   ===================================================================== */
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  $("#teams").style.visibility = S.teams.length ? "visible" : "hidden";
+}
+function renderBoard() {
+  const box = $("#teams"); box.innerHTML = "";
+  S.teams.forEach((t, i) => {
+    const d = document.createElement("div");
+    d.className = "team" + (i === S.turn ? " active" : "");
+    d.style.setProperty("--c", t.color);
+    d.innerHTML = `<span class="av">${t.av}</span><span class="nm"></span><span class="sc">${t.score}</span>
+      <span class="adj"><button title="+5">＋</button><button title="-5">－</button></span>`;
+    d.querySelector(".nm").textContent = t.name;
+    const [p, m] = d.querySelectorAll(".adj button");
+    p.onclick = () => { t.score += 5; renderBoard(); };
+    m.onclick = () => { t.score -= 5; renderBoard(); };
+    box.appendChild(d);
+  });
+}
+
+/* ---------- setup ---------- */
+let nTeams = 2;
+function renderSetup() {
+  const c = $("#cnts"); c.innerHTML = "";
+  [1, 2, 3, 4].forEach(n => {
+    const b = document.createElement("button"); b.className = "cnt" + (n === nTeams ? " on" : ""); b.textContent = n;
+    b.onclick = () => { nTeams = n; renderSetup(); sfx("click"); };
+    c.appendChild(b);
+  });
+  const old = [...document.querySelectorAll("#names input")].map(i => i.value);
+  const nm = $("#names"); nm.innerHTML = "";
+  for (let i = 0; i < nTeams; i++) {
+    const l = document.createElement("label");
+    l.innerHTML = `<span>${TEAM_STYLE[i][0]}</span><input maxlength="14">`;
+    l.querySelector("input").value = old[i] || (nTeams === 1 ? "Class" : "Team " + (i + 1));
+    nm.appendChild(l);
+  }
+  nm.style.gridTemplateColumns = nTeams === 1 ? "1fr" : "";
+}
+$("#start").onclick = () => {
+  const ins = [...document.querySelectorAll("#names input")];
+  S.teams = ins.map((inp, i) => ({ name: inp.value.trim() || "Team " + (i + 1), av: TEAM_STYLE[i][0], color: TEAM_STYLE[i][1], score: 0, rs: 0 }));
+  S.timer = $("#chkTimer").checked; S.turn = 0; S.done.clear();
+  sfx("ok"); renderBoard(); goMenu();
+};
+
+/* ---------- menu ---------- */
+function goMenu() {
+  stopTimer(); if ("speechSynthesis" in window) speechSynthesis.cancel();
+  renderBoard();
+  const g = $("#grid"); g.innerHTML = "";
+  ROUNDS.forEach(r => {
+    const b = document.createElement("button");
+    b.className = "rcard" + (S.done.has(r.id) ? " done" : "");
+    b.style.setProperty("--c", r.c);
+    b.innerHTML = `<span class="tick">✅</span><div class="ri">${r.icon}</div><div class="rt">${r.title}</div><div class="rd">${r.desc}</div><div class="rn">${r.n} ${r.id === "match" ? "sets" : "questions"}</div>`;
+    b.onclick = () => { sfx("click"); startRound(r); };
+    g.appendChild(b);
+  });
+  const t = S.teams[S.turn];
+  $("#nextUp").innerHTML = S.teams.length > 1 ? `Next up: ${t.av} <b></b>` : "";
+  if (S.teams.length > 1) $("#nextUp").querySelector("b").textContent = t.name;
+  show("menu");
+}
+
+/* ---------- round flow ---------- */
+function startRound(r) {
+  S.round = r; S.qs = buildQuestions(r); S.qi = 0;
+  S.teams.forEach(t => t.rs = 0);
+  show("play"); renderQ();
+}
+function renderQ() {
+  const q = S.cur = S.qs[S.qi]; q.done = false; q.reveal = null;
+  const t = S.teams[S.turn];
+  $("#feedback").className = ""; $("#feedback").innerHTML = "";
+  $("#roundTitle").textContent = S.round.icon + " " + S.round.title;
+  $("#qCount").textContent = `Question ${S.qi + 1} / ${S.qs.length}`;
+  const tn = $("#turn"); tn.style.setProperty("--c", t.color);
+  tn.textContent = S.teams.length > 1 ? `${t.av} ${t.name}, your turn!` : `${t.av} Your turn!`;
+  renderBoard();
+  const st = $("#stage"); st.innerHTML = "";
+  ({ choice: renderChoice, order: renderOrder, match: renderMatch, mistake: renderMistake, say: renderSay })[q.type](q, st);
+  const secs = q.type === "choice" ? 20 : (q.type === "order" || q.type === "mistake") ? 30 : 0;
+  if (S.timer && secs) startTimer(secs, () => { if (q.reveal) q.reveal(); finish(0, { msg: "Time's up! ⏰", answer: answerText(q) }); });
+  else $("#timerWrap").style.visibility = "hidden";
+}
+function answerText(q) {
+  if (q.type === "choice") return `Correct answer: <strong>${q.kind === "gap" ? q.s.replace("___", q.ok) : q.ok}</strong>`;
+  if (q.type === "order") return `Correct answer: <strong>${q.s}</strong>`;
+  if (q.type === "mistake") return `Correct sentence: <strong>${q.fix}</strong>`;
+  return "";
+}
+function next() {
+  sfx("click");
+  S.qi++; S.turn = (S.turn + 1) % S.teams.length;
+  if (S.qi >= S.qs.length) endRound(); else renderQ();
+}
+function endRound() {
+  stopTimer(); S.done.add(S.round.id); renderBoard();
+  $("#resTitle").textContent = `${S.round.icon} ${S.round.title} – complete!`;
+  const rows = $("#resRows"); rows.innerHTML = "";
+  S.teams.forEach(t => {
+    const d = document.createElement("div"); d.className = "rrow";
+    d.innerHTML = `<span>${t.av}</span><span class="n"></span><span class="g">+${t.rs}</span><span class="t">Total: ${t.score}</span>`;
+    d.querySelector(".n").textContent = t.name; rows.appendChild(d);
+  });
+  sfx("win"); confetti(160); show("result");
+}
+$("#btnToMenu").onclick = goMenu;
+$("#btnAgain").onclick = () => startRound(S.round);
+
+/* ---------- finish a question ---------- */
+function finish(pts, o = {}) {
+  const q = S.cur; if (q.done) return; q.done = true; stopTimer();
+  const t = S.teams[S.turn]; t.score += pts; t.rs += pts; renderBoard();
+  const good = pts >= 8, mid = !good && pts > 0;
+  const fb = $("#feedback"); fb.className = "fb " + (good ? "good" : mid ? "mid" : "bad");
+  const last = S.qi >= S.qs.length - 1;
+  const title = o.msg || (good ? PRAISE : OOPS)[Math.random() * (good ? PRAISE.length : OOPS.length) | 0];
+  fb.innerHTML = `<div class="fbicon">${good ? "🎉" : mid ? "👍" : "😮"}</div>
+    <div class="fbtxt"><b>${title}</b> ${pts > 0 ? `<span style="color:var(--green);font-weight:900">+${pts}</span>` : ""}
+    ${o.answer ? `<div class="fbans">${o.answer}</div>` : ""}
+    ${o.speak ? `<div class="fbans">🔊 Listen and repeat!</div>` : ""}</div>
+    <button class="primary" id="bNext">${last ? "Finish round 🏁" : "Next ▶"}</button>`;
+  $("#bNext").onclick = next;
+  sfx(good ? "ok" : mid ? "click" : "bad");
+  if (good) confetti(70);
+  if (o.speak) setTimeout(() => say(o.speak), 500);
+}
+
+/* ---------- timer ---------- */
+let tmr = 0;
+function startTimer(sec, onEnd) {
+  stopTimer(); const w = $("#timerWrap"), bar = $("#timerBar");
+  w.style.visibility = "visible"; const t0 = Date.now();
+  tmr = setInterval(() => {
+    const f = 1 - (Date.now() - t0) / (sec * 1000);
+    bar.style.width = Math.max(0, f * 100) + "%";
+    bar.style.background = f < .25 ? "var(--pink)" : f < .5 ? "var(--orange)" : "var(--green)";
+    if (f <= 0) { stopTimer(); onEnd(); }
+  }, 100);
+}
+function stopTimer() { clearInterval(tmr); tmr = 0; }
+
+/* =====================================================================
+   QUESTION RENDERERS
+   ===================================================================== */
+function renderChoice(q, st) {
+  const options = q.options || shuffle([q.ok, ...q.bad]);
+  let html = `<div class="qcard"><div class="qprompt">${q.prompt}</div>`;
+  if (q.audio) html += `<button class="bigspeak" id="spk" title="Play">🔊</button><button class="ghost" id="showTxt">👁 Show text</button><div id="txt" class="hide">“${q.audio}”</div>`;
+  if (q.emoji) html += `<div class="bigemoji">${q.emoji}</div>`;
+  if (q.src) html += `<div class="src">${q.src}</div>`;
+  if (q.s) html += `<div class="sentence">${q.s.replace("___", '<span class="blank" id="blank">____</span>')}</div>`;
+  if (q.A) html += `<div class="versus">
+      <div class="vcard"><div class="e">${q.A.e}</div><div class="n">${q.A.n}</div><div class="v">${q.A.v}</div></div><div class="vs">vs</div>
+      <div class="vcard"><div class="e">${q.B.e}</div><div class="n">${q.B.n}</div><div class="v">${q.B.v}</div></div></div>`;
+  html += `<div class="opts${q.kind === "gap" ? " row" : ""}" id="opts"></div></div>`;
+  st.innerHTML = html;
+  const box = $("#opts"), btns = [];
+  options.forEach((o, i) => {
+    const b = document.createElement("button"); b.className = "opt";
+    b.innerHTML = q.kind === "gap" ? "" : `<span class="lt">${"ABC"[i]}</span>`;
+    b.appendChild(document.createTextNode(o));
+    b.onclick = () => {
+      if (q.done) return;
+      const good = o === q.ok;
+      btns.forEach(x => x.disabled = true);
+      q.reveal();
+      if (!good) b.classList.add("bad");
+      const full = q.kind === "gap" ? q.s.replace("___", q.ok) : q.ok;
+      finish(good ? 10 : 0, { answer: good ? "" : answerText(q), speak: (good || q.kind === "gap") ? full : null });
+    };
+    box.appendChild(b); btns.push(b);
+  });
+  q.reveal = () => {
+    btns.forEach(x => { x.disabled = true; if (x.textContent.replace(/^[ABC]/, "") === q.ok) x.classList.add("ok"); });
+    const bl = $("#blank"); if (bl) { bl.textContent = q.ok; bl.classList.add("ok"); }
+  };
+  if (q.audio) {
+    $("#spk").onclick = () => say(q.audio);
+    $("#showTxt").onclick = () => { $("#txt").classList.remove("hide"); };
+    setTimeout(() => say(q.audio), 350);
+  }
+}
+
+function renderOrder(q, st) {
+  const words = q.s.split(" ");
+  let bank;
+  do { bank = shuffle(words.map((w, i) => ({ w, i }))); } while (words.length > 2 && bank.map(b => b.w).join(" ") === q.s);
+  let ans = [];
+  st.innerHTML = `<div class="qcard"><div class="qprompt">🧩 Tap the words to build the sentence.</div>
+    <div class="slots" id="ansArea"></div><div class="bank" id="bank"></div>
+    <div class="row-btns"><button class="ghost" id="bReset">↺ Reset</button><button class="primary" id="bCheck" style="font-size:1.2rem;padding:.5rem 1.6rem">✔ Check</button></div></div>`;
+  const draw = () => {
+    const A = $("#ansArea"), B = $("#bank"); A.innerHTML = ""; B.innerHTML = "";
+    ans.forEach(x => { const b = document.createElement("button"); b.className = "chip"; b.textContent = x.w; b.onclick = () => { if (q.done) return; ans = ans.filter(y => y !== x); sfx("click"); draw(); }; A.appendChild(b); });
+    bank.forEach(x => { const b = document.createElement("button"); b.className = "chip" + (ans.includes(x) ? " used" : ""); b.textContent = x.w; b.onclick = () => { if (q.done) return; ans.push(x); sfx("click"); say(x.w); draw(); }; B.appendChild(b); });
+  };
+  draw();
+  $("#bReset").onclick = () => { if (!q.done) { ans = []; draw(); } };
+  $("#bCheck").onclick = () => {
+    if (q.done) return;
+    if (ans.length < words.length) { $("#ansArea").classList.add("shake"); setTimeout(() => $("#ansArea").classList.remove("shake"), 450); return; }
+    const good = ans.map(x => x.w).join(" ") === q.s;
+    $("#ansArea").classList.add(good ? "ok" : "bad");
+    finish(good ? 10 : 0, { answer: good ? "" : answerText(q), speak: q.s });
+  };
+  q.reveal = () => { };
+}
+
+function renderMatch(q, st) {
+  const n = q.pairs.length;
+  const L = q.pairs.map((p, i) => ({ t: p[0], i })), R = shuffle(q.pairs.map((p, i) => ({ t: p[1], i })));
+  st.innerHTML = `<div class="qcard"><div class="qprompt">🔗 Match the question with the best reply. (Tap left, then right.)</div>
+    <div class="mcols"><div class="mcol"><h4>Question</h4></div><div class="mcol"><h4>Reply</h4></div></div></div>`;
+  const [cl, cr] = st.querySelectorAll(".mcol");
+  let sel = null, matched = 0, mistakes = 0;
+  const lb = [], rb = [];
+  L.forEach(x => {
+    const b = document.createElement("button"); b.className = "mbtn"; b.textContent = x.t;
+    b.onclick = () => { if (b.classList.contains("ok")) return; lb.forEach(y => y.classList.remove("sel")); b.classList.add("sel"); sel = x; say(x.t); };
+    cl.appendChild(b); lb.push(b);
+  });
+  R.forEach(x => {
+    const b = document.createElement("button"); b.className = "mbtn"; b.textContent = x.t;
+    b.onclick = () => {
+      if (!sel || b.classList.contains("ok")) return;
+      if (sel.i === x.i) {
+        b.classList.add("ok"); lb[sel.i].classList.remove("sel"); lb[sel.i].classList.add("ok");
+        say(sel.t); say(x.t, true); sfx("ok"); matched++; sel = null;
+        if (matched === n) {
+          const pts = Math.max(0, 10 - mistakes * 3);
+          setTimeout(() => finish(pts, { msg: mistakes === 0 ? "Perfect match!" : `${mistakes} mistake${mistakes > 1 ? "s" : ""}` }), 900);
+        }
+      } else {
+        mistakes++; b.classList.add("bad"); sfx("bad"); setTimeout(() => b.classList.remove("bad"), 500);
+      }
+    };
+    cr.appendChild(b); rb.push(b);
+  });
+  q.reveal = () => { };
+}
+
+function renderMistake(q, st) {
+  const words = q.s.split(" ");
+  st.innerHTML = `<div class="qcard"><div class="qprompt">🕵️ There is a mistake! Tap the wrong word.</div><div class="words" id="words"></div><div class="fixed" id="fixed"></div></div>`;
+  const box = $("#words"), btns = [];
+  words.forEach((w, i) => {
+    const b = document.createElement("button"); b.className = "wbtn"; b.textContent = w;
+    b.onclick = () => {
+      if (q.done) return;
+      const good = q.bad.includes(i);
+      btns.forEach(x => x.disabled = true);
+      q.reveal(); if (!good) b.classList.add("bad");
+      finish(good ? 10 : 0, { answer: answerText(q), speak: q.fix });
+    };
+    box.appendChild(b); btns.push(b);
+  });
+  q.reveal = () => { btns.forEach((x, i) => { x.disabled = true; if (q.bad.includes(i)) x.classList.add("ok"); }); $("#fixed").textContent = "✔ " + q.fix; };
+}
+
+/* ---------- speaking ---------- */
+const nrm = s => s.toLowerCase().replace(/i'm/g, "i am").replace(/n't/g, " not").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+function sim(a, b) {
+  const A = nrm(a), B = nrm(b); if (!A.length || !B.length) return 0;
+  const pool = [...B]; let m = 0;
+  A.forEach(w => { const k = pool.indexOf(w); if (k > -1) { m++; pool.splice(k, 1); } });
+  return m / Math.max(A.length, B.length);
+}
+function renderSay(q, st) {
+  const text = q.say.join(" "), show = q.say.join("<br>");
+  st.innerHTML = `<div class="qcard"><div class="qprompt">${q.prompt}</div><div class="bigemoji">${q.emoji}</div>
+    <div class="model hide" id="model">${show}</div>
+    <div class="saytools">
+      <button class="ghost" id="bHear">🔊 Hear model</button>
+      ${SR && !q.noMic ? '<button class="ghost" id="bMic">🎤 Speak</button>' : ""}
+      <button class="ghost" id="bShow">👀 Show model</button>
+    </div>
+    <div id="heard"></div>
+    <div class="hint">Teacher decides ⬇</div>
+    <div class="judge">
+      <button class="j good" data-p="10">✔ Great! +10</button>
+      <button class="j mid" data-p="5">~ Almost +5</button>
+      <button class="j bad" data-p="0">✘ Try again 0</button>
+    </div></div>`;
+  $("#bHear").onclick = () => say(text);
+  $("#bShow").onclick = () => $("#model").classList.remove("hide");
+  st.querySelectorAll(".j").forEach(b => b.onclick = () => {
+    if (q.done) return;
+    $("#model").classList.remove("hide");
+    finish(+b.dataset.p, { answer: `Model: <strong>${show}</strong>` });
+  });
+  const mic = $("#bMic");
+  if (mic) mic.onclick = () => {
+    if (q.done) return;
+    try {
+      const r = new SR(); r.lang = "en-GB"; r.maxAlternatives = 3; r.interimResults = false;
+      mic.textContent = "🎤 Listening…"; $("#heard").textContent = "";
+      r.onresult = e => {
+        const heard = [...e.results[0]].map(a => a.transcript);
+        const targets = [text, ...(q.alt || [])];
+        const best = Math.max(...heard.flatMap(h => targets.map(t => sim(h, t))));
+        $("#heard").innerHTML = `I heard: “${heard[0]}”`;
+        if (best >= .85) { $("#model").classList.remove("hide"); finish(10, { msg: "Great pronunciation!", answer: `Model: <strong>${show}</strong>` }); }
+        else $("#heard").innerHTML += ` – not exactly. Try again or ask the teacher!`;
+      };
+      r.onerror = () => { $("#heard").textContent = "Microphone problem – the teacher decides."; };
+      r.onend = () => { mic.textContent = "🎤 Speak"; };
+      r.start();
+    } catch (e) { $("#heard").textContent = "Microphone problem – the teacher decides."; }
+  };
+  q.reveal = () => { };
+}
+
+/* =====================================================================
+   FINAL / MISC UI
+   ===================================================================== */
+$("#btnFinish").onclick = () => {
+  const ts = [...S.teams].sort((a, b) => b.score - a.score);
+  const top = ts[0], tie = ts.length > 1 && ts[1].score === top.score;
+  $("#winTitle").textContent = S.teams.length === 1 ? `Final score: ${top.score} points!` : tie ? "It's a draw! 🤝" : `${top.av} ${top.name} wins!`;
+  const p = $("#podium"); p.innerHTML = "";
+  ts.forEach((t, i) => {
+    const d = document.createElement("div"); d.className = "pod"; d.style.setProperty("--c", t.color);
+    d.style.height = (6 + (ts.length - i) * 2.2) + "rem";
+    d.innerHTML = `<span class="av">${t.av}</span><span class="nm"></span><span class="sc">${t.score}</span>`;
+    d.querySelector(".nm").textContent = t.name; p.appendChild(d);
+  });
+  sfx("win"); confetti(250); setTimeout(() => confetti(150), 500); show("final");
+};
+$("#btnBack").onclick = goMenu;
+$("#btnNew").onclick = () => { S.teams = []; stopTimer(); renderBoard(); renderSetup(); show("setup"); };
+$("#btnHome").onclick = () => { if (S.teams.length) goMenu(); };
+$("#btnSound").onclick = e => { S.muted = !S.muted; e.target.textContent = S.muted ? "🔇" : "🔊"; if (S.muted && "speechSynthesis" in window) speechSynthesis.cancel(); };
+$("#btnFs").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); };
+const openHelp = () => $("#modal").classList.add("on");
+$("#btnHelp").onclick = openHelp; $("#btnHelp2").onclick = openHelp;
+$("#modalX").onclick = () => $("#modal").classList.remove("on");
+$("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.remove("on"); };
+
+renderSetup(); renderBoard(); show("setup");
+</script>
+
+<footer id="gmorning-game-return" lang="pl">
+  <a href="../#gry">← Wróć do gier · GMorning!English</a>
+</footer>
+</body>
+</html>

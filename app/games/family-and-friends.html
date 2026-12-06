@@ -1,0 +1,130 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family &amp; Friends Quiz · GMorning!English</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e7;color:#152e32;font:clamp(16px,2vw,24px)/1.4 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,48px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.7em;font-weight:800;letter-spacing:.08em}h1{font-size:clamp(2rem,6vw,4.4rem);line-height:1;margin:.35em 0}h2{font-size:clamp(1.45rem,3.8vw,3rem);line-height:1.15;margin:.35em 0 .65em}p{margin:.5em 0}section{background:white;border-radius:26px;padding:clamp(20px,4vw,42px);box-shadow:0 12px 30px #182f3214;margin-top:18px}button{font:inherit;font-weight:700;cursor:pointer;border:2px solid transparent;border-radius:14px;padding:.65em 1em;color:inherit;background:#dceee9}button:hover:not(:disabled){border-color:#183c3d}button:focus-visible{outline:3px solid #aa5700;outline-offset:3px}.primary{background:#173e40;color:white}.choices,.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choices button{text-align:left;min-height:3em}.scores div{background:#e2eee9;border:2px solid transparent;border-radius:14px;padding:.55em .85em}.scores div:nth-child(2){background:#f9ddad}.scores .active{border-color:#173e40}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.77em;font-weight:750;color:#36595b}.choices .correct{background:#c9efce;border-color:#207535}.choices .wrong{background:#fbd9d0;border-color:#a13c2a}button:disabled{cursor:default}#feedback{margin:1em 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}[hidden]{display:none!important}@media(max-width:550px){.choices{grid-template-columns:1fr}}
+
+/* Return to the Toolbox without covering game controls. */
+.gm-toolbox-return{max-width:1280px;margin:0 auto;padding:10px clamp(16px,3vw,32px);font:700 14px/1.35 system-ui,sans-serif;text-align:left}
+.gm-toolbox-return a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #cbd6d6;border-radius:12px;background:#fff;color:#173e40;text-decoration:none}
+.gm-toolbox-return a:hover{text-decoration:underline;text-underline-offset:3px;background:#eef5f2}
+.gm-toolbox-return a:focus-visible{outline:3px solid #aa5700;outline-offset:3px}
+</style>
+
+<div class="gm-toolbox-return" role="navigation" aria-label="Powrót do katalogu gier"><a href="../#gry" lang="pl">← Wróć do gier · GMorning!English</a></div>
+<main><header><span>GMorning!English</span><button id="full">Pełny ekran</button></header><h1 lang="en">Family &amp; Friends</h1><p>Together 4 · Unit 4 · Quiz drużynowy</p>
+<section id="start"><h2>Gotowi do gry?</h2><p>Podzielcie klasę na dwie drużyny. Odpowiadajcie na zmianę. Każda poprawna odpowiedź daje 1 punkt.</p><p>18 pytań · ok. 10–15 minut</p><div class="actions"><button id="play" class="primary">Zagraj</button></div></section>
+<div id="game" hidden><div class="scores" id="scores"></div><section><div class="meta"><span id="category"></span><span id="progress"></span></div><p id="turn"></p><h2 id="prompt" lang="en" tabindex="-1"></h2><div class="choices" id="choices" lang="en"></div><p id="feedback" role="status"></p><button class="primary" id="next" hidden>Dalej</button></section></div>
+<section id="end" hidden><h2 id="result" tabindex="-1"></h2><p id="total"></p><h3>Bonus speaking</h3><p>W parach wymyślcie zabawnego członka rodziny. Jedna osoba opisuje wygląd postaci, druga zgaduje, kim ona jest.</p><p lang="en">“He’s got short, spiky hair.” “Is it your uncle?”</p><button class="primary" id="again">Zagraj ponownie</button></section>
+</main><script>
+const rounds = [
+['Wygląd', [
+['What is “nos” in English?', ['nose','mouth','ear','eye']],
+['What is “zęby” in English?', ['teeth','eyes','ears','hands']],
+['What is “falowane włosy” in English?', ['wavy hair','straight hair','dark hair','spiky hair']],
+['Which word describes how long someone’s hair is?', ['short','red','curly','blonde']],
+['Which word describes hair colour?', ['dark','long','straight','wavy']],
+['Her hair isn’t straight or wavy. It’s full of curls. What’s her hair like?', ['curly','spiky','short','blonde']]
+]],
+['Rodzina', [
+['My mum’s sister is my …', ['aunt','cousin','granny','sister']],
+['My dad’s brother is my …', ['uncle','grandad','brother','cousin']],
+['My aunt’s daughter is my …', ['cousin','mum','aunt','granny']],
+['My mum and my dad are my …', ['parents','grandparents','cousins','friends']],
+['I haven’t got any brothers or sisters. I’m an …', ['only child','uncle','aunt','older brother']],
+['My dad’s mum is my …', ['granny','grandad','cousin','aunt']]
+]],
+['Have got', [
+['My cousins ___ blue eyes.', ['have got','has got','is got','having']],
+['Lily ___ long, straight hair.', ['has got','have got','got has','is got']],
+['Ben’s hair is straight. He ___ curly hair.', ['hasn’t got','haven’t got','has got','have got']],
+['___ your aunt got red hair?', ['Has','Have','Is','Does']],
+['Has Sam got a sister? ✓', ['Yes, he has.','Yes, he have.','No, he hasn’t.','Yes, he is.']],
+['Have your cousins got a dog? ✗', ['No, they haven’t.','No, they hasn’t.','Yes, they have.','No, they aren’t.']]
+]]
+];
+const teams = ['Team Sunny','Team Mint'];
+const byId = id => document.getElementById(id);
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+let deck, position, points, answered;
+function updateScores() {
+  byId('scores').replaceChildren(...teams.map((team,i) => {
+    const score = document.createElement('div');
+    score.textContent = team + ' · ' + points[i] + ' pkt';
+    score.classList.toggle('active', position % 2 === i);
+    return score;
+  }));
+}
+function showQuestion() {
+  answered = false;
+  const {category, prompt, options} = deck[position];
+  byId('category').textContent = category;
+  byId('progress').textContent = (position + 1) + ' / ' + deck.length;
+  byId('turn').textContent = 'Kolej: ' + teams[position % 2];
+  byId('prompt').textContent = prompt;
+  byId('feedback').textContent = '';
+  byId('next').textContent = position === deck.length - 1 ? 'Zobacz wynik' : 'Dalej';
+  byId('next').hidden = true;
+  byId('choices').replaceChildren(...shuffle(options).map(option => {
+    const button = document.createElement('button');
+    button.textContent = option;
+    button.onclick = () => checkAnswer(button, option, options[0]);
+    return button;
+  }));
+  updateScores();
+  byId('prompt').focus();
+}
+function checkAnswer(selected, option, correct) {
+  if (answered) return;
+  answered = true;
+  const isCorrect = option === correct;
+  if (isCorrect) points[position % 2]++;
+  for (const button of byId('choices').children) {
+    button.disabled = true;
+    button.classList.toggle('correct', button.textContent === correct);
+  }
+  if (!isCorrect) selected.classList.add('wrong');
+  byId('feedback').textContent = isCorrect ? 'Brawo! +1 punkt' : 'Poprawna odpowiedź: ' + correct;
+  updateScores();
+  byId('next').hidden = false;
+  byId('next').focus();
+}
+function begin() {
+  deck = rounds.flatMap(([category, questions]) => shuffle(questions).map(([prompt, options]) => ({category,prompt,options})));
+  position = 0;
+  points = [0,0];
+  byId('start').hidden = true;
+  byId('end').hidden = true;
+  byId('game').hidden = false;
+  showQuestion();
+}
+byId('next').onclick = () => {
+  if (!answered) return;
+  position++;
+  if (position < deck.length) return showQuestion();
+  byId('game').hidden = true;
+  byId('end').hidden = false;
+  byId('result').textContent = points[0] === points[1] ? 'Remis!' : 'Wygrywa ' + teams[points[0] > points[1] ? 0 : 1] + '!';
+  byId('total').textContent = teams.map((team,i) => team + ' · ' + points[i] + '/9').join('   |   ');
+  byId('result').focus();
+};
+byId('play').onclick = begin;
+byId('again').onclick = begin;
+byId('full').hidden = !document.fullscreenEnabled;
+byId('full').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    byId('full').textContent = 'Użyj F11';
+  }
+};
+document.addEventListener('fullscreenchange', () => {
+  byId('full').textContent = document.fullscreenElement ? 'Zamknij pełny ekran' : 'Pełny ekran';
+});
+</script></html>

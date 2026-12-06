@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3b7">
+<title>Klasyczne gry i szybkie zabawy · GMorning!English</title>
+<style>
+:root{color-scheme:light;--ink:#24324d;--muted:#59657c;--paper:#fffdf6;--yellow:#fff0ac;--blue:#dceeff;--purple:#ece3ff;--line:#d7dce5;--green:#def0df;--red:#fff0ee;--shadow:0 12px 35px #24324d0b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 "Trebuchet MS",system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,a,summary{-webkit-tap-highlight-color:transparent}button,select,summary{cursor:pointer}button{min-height:48px;padding:12px 19px;border:2px solid var(--ink);border-radius:16px;background:#fff;font-weight:700;line-height:1.25}button:hover:not(:disabled){background:var(--yellow)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{cursor:default;opacity:.62}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid #6b55b9;outline-offset:4px}[hidden]{display:none!important}.primary{background:var(--yellow)}.secondary{background:var(--blue)}.quiet{border-color:var(--line);font-size:.92rem}.wrap{max-width:1120px;margin:auto;padding:0 24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;text-decoration:none}.sun{display:grid;place-items:center;width:43px;height:43px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);font-size:27px}.back{font-size:.95rem;text-underline-offset:4px}.hero{padding:42px 0 28px;max-width:770px}.eyebrow{margin:0 0 13px;font-size:.8rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 20px;max-width:19ch}h1 span{display:inline;background:linear-gradient(transparent 62%,var(--yellow) 62%)}.lead{max-width:65ch;color:var(--muted);font-size:1.1rem;margin:0}.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:22px}.mode-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;min-height:202px;padding:23px;border:1px solid #cbd2df;border-radius:23px;background:#fff;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}.mode-card:nth-child(3n+1){background:var(--yellow)}.mode-card:nth-child(3n+2){background:var(--blue)}.mode-card:nth-child(3n){background:var(--purple)}.mode-card:hover:not(:disabled){transform:translateY(-3px);background:#fff;box-shadow:0 15px 35px #24324d16}.mode-icon{font-size:1.7rem;line-height:1}.mode-title{font-size:1.2rem}.mode-description{font-size:.92rem;line-height:1.45;font-weight:400}.mode-tag{margin-top:auto;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}.hub-note{color:var(--muted);margin:7px 0 32px}.game-top{display:flex;justify-content:space-between;gap:14px;align-items:center;padding-top:27px}.game-number{font-size:.85rem;color:var(--muted)}.game-heading{padding:22px 0}.game-heading h2{margin:0 0 8px;font-size:clamp(1.7rem,3.5vw,2.7rem);line-height:1.15;letter-spacing:-.025em}.game-heading p{margin:0;max-width:80ch;color:var(--muted)}.stage{position:relative;padding:28px;border:1px solid #d5dce7;border-radius:27px;background:#fff;box-shadow:var(--shadow);text-align:center}.round-info{margin:0 0 18px;font-size:.83rem;color:var(--muted)}.large-prompt{margin:12px auto 23px;font-size:clamp(2rem,6.6vw,4.4rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere;max-width:22ch}.prompt-label{margin:0;font-size:.83rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.hint{color:var(--muted);font-size:.95rem}.answer{margin:22px auto 0;padding:18px 22px;max-width:820px;border-radius:18px;background:var(--purple);font-size:clamp(1.25rem,3vw,2rem);font-weight:700;overflow-wrap:anywhere}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}.status{min-height:1.5em;margin:20px 0 0;font-weight:700}.status.good{color:#295e39}.status.bad{color:#974336}.lives{display:inline-block;margin:0 0 20px;padding:8px 17px;border-radius:30px;background:var(--blue);font-weight:700}.word-line{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:6px auto 24px}.word-group{display:inline-flex;gap:5px;max-width:100%;flex-wrap:wrap;justify-content:center}.letter{display:inline-grid;place-items:center;min-width:36px;height:51px;border-bottom:3px solid #8490a6;font-size:1.6rem;font-weight:800}.punctuation{min-width:16px}.keyboard{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:7px;max-width:830px;margin:auto}.key{min-height:48px;padding:9px 2px;border-color:#ccd3de;border-radius:11px;font-size:1.12rem}.key.hit{background:var(--green);opacity:1}.key.miss{background:#edf0f5;color:#68738a;opacity:.7}.word-tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px auto;max-width:880px}.word-tile{padding:10px 20px;background:var(--blue);border:1px solid #bfd4e9;border-radius:14px;font-size:clamp(1.3rem,3.8vw,2.2rem);font-weight:800;overflow-wrap:anywhere;max-width:100%}.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:23px 0 0}.form-card{padding:20px 12px;border-radius:17px;background:var(--purple);min-width:0}.form-card small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:8px}.form-card strong{display:block;font-size:clamp(1.2rem,3.2vw,2.2rem);overflow-wrap:anywhere}.pairs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:auto}.pair-column{display:flex;flex-direction:column;gap:10px;min-width:0}.pair-column h3{margin:0 0 5px;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em}.pair-button{min-height:64px;border-color:#cdd7e3;background:var(--blue);font-size:clamp(1rem,2.4vw,1.35rem);overflow-wrap:anywhere}.pair-column:last-child .pair-button{background:var(--purple)}.pair-button.selected{border-color:var(--ink);box-shadow:0 0 0 3px var(--yellow);background:var(--yellow)!important}.pair-button.matched{background:var(--green)!important;border-color:#83b493;opacity:.8}.pair-button.wrong{background:var(--red)!important;border-color:#ac665e}.scoreboard{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:23px 0 0;padding-top:23px;border-top:1px solid var(--line)}.team-score{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center}.team-score strong{font-size:1.8rem;min-width:36px;font-variant-numeric:tabular-nums}.team-score button{min-width:48px;padding:8px}.team-label{font-size:.9rem;font-weight:700}.score-note{width:100%;margin:0;color:var(--muted);font-size:.88rem}.score-reset{padding:8px 12px;min-height:44px}.secret-card{background:var(--blue);border-radius:22px;padding:24px 18px;min-height:190px;display:grid;place-content:center;gap:10px}.secret-card .large-prompt{margin:0 auto}.secret-card .hint{margin:0}.secret-symbol{font-size:2.1rem}.clock{display:inline-flex;justify-content:center;align-items:center;min-width:108px;min-height:91px;background:var(--yellow);border:2px solid var(--ink);border-radius:24px;margin:8px auto 0;font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums}.clock.finished{background:var(--purple)}.editor{margin:23px 0 0;border:1px solid var(--line);border-radius:19px;background:#fff}.editor summary{padding:18px 22px;font-weight:700;min-height:56px}.editor-inner{padding:0 22px 22px}.editor label{display:block;font-weight:700;margin:14px 0 8px}.editor select,.editor textarea{width:100%;padding:12px;border:1px solid #aeb8c9;border-radius:12px;background:#fff;max-width:100%}.editor textarea{min-height:180px;resize:vertical;line-height:1.6}.editor-help{margin:0 0 14px;color:var(--muted);font-size:.94rem}.editor .controls{justify-content:flex-start}.error{padding:12px 15px;border:1px solid #bc796e;border-radius:12px;background:var(--red);font-weight:700}.footer{padding:30px 0;margin-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:.86rem}.footer a{text-underline-offset:4px}noscript{display:block;margin:25px;padding:20px;background:var(--yellow);border-radius:15px}
+@media(max-width:900px){.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.keyboard{grid-template-columns:repeat(10,minmax(0,1fr))}.mode-card{min-height:195px}}
+@media(max-width:640px){.wrap{padding:0 16px}.topbar{padding:16px 0;gap:10px;align-items:flex-start}.brand{font-size:.9rem;gap:8px}.sun{width:33px;height:33px;font-size:21px;flex:none}.back{font-size:.8rem;max-width:110px;text-align:right}.hero{padding:29px 0 23px}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.mode-card{min-height:194px;padding:17px;gap:9px;border-radius:19px}.mode-title{font-size:1.08rem}.mode-description{font-size:.84rem}.mode-tag{font-size:.67rem}.stage{padding:22px 14px;border-radius:21px}.game-top{align-items:flex-start}.game-number{max-width:90px;text-align:right}.keyboard{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.letter{min-width:27px;height:42px;font-size:1.35rem}.word-group{gap:4px}.pairs-grid{gap:10px}.pair-button{padding:12px 8px;min-height:66px}.forms{grid-template-columns:1fr}.form-card{padding:13px}.form-card small{margin-bottom:3px}.controls{gap:9px}.controls button{flex:1 1 155px}.scoreboard{gap:20px}.team-score{gap:7px}.team-score .team-label{width:100%}.editor-inner{padding:0 15px 18px}.editor summary{padding:17px 15px}.footer{flex-direction:column;gap:8px}.score-reset{flex:none!important}}
+@media(max-width:360px){.mode-grid{grid-template-columns:1fr}.mode-card{min-height:150px}.keyboard{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="topbar"><a class="brand" href="../#gry"><span class="sun" aria-hidden="true">☀</span>GMorning!English</a><a class="back" href="../#gry">← Wróć do gier w Toolboxie</a></header>
+ <main>
+  <section id="hub" aria-labelledby="hubTitle"><div class="hero"><p class="eyebrow">7 pomysłów na wspólną lekcję</p><h1 id="hubTitle" tabindex="-1">Klasyczne gry<br>i <span>szybkie zabawy</span></h1><p class="lead">Wybierz zabawę, zaproś uczniów do tablicy i zacznijcie. Gotowe hasła czekają — możesz też wpisać własne.</p></div><div class="mode-grid" id="modeGrid"></div><p class="hub-note">Duże przyciski, krótkie rundy i angielski na głos. Dla par, drużyn lub całej klasy.</p></section>
+  <section id="play" hidden aria-labelledby="gameTitle"><div class="game-top"><a href="#" class="back">← Wybierz inną zabawę</a><span id="gameNumber" class="game-number"></span></div><div class="game-heading"><h2 id="gameTitle" tabindex="-1"></h2><p id="instructions"></p></div><div id="stage" class="stage"></div><details id="editor" class="editor"><summary>Własne hasła i ustawienia banku</summary><div class="editor-inner"><p id="editorHelp" class="editor-help"></p><div id="presetWrap" hidden><label for="pairPreset">Wczytaj przykładowy zestaw</label><select id="pairPreset"><option value="">Wybierz temat…</option></select></div><form id="bankForm"><label for="bankInput">Treść banku</label><textarea id="bankInput" rows="7" maxlength="15000" spellcheck="false" aria-describedby="editorHelp bankError"></textarea><p id="bankError" class="error" role="alert" hidden></p><div class="controls"><button class="primary" type="submit">Zastosuj bank i zacznij</button><button type="button" class="quiet" id="restoreBank">Przywróć przykłady</button></div></form></div></details></section>
+ </main>
+ <footer class="footer"><span>GMorning!English · Mała zabawa. Dużo angielskiego.</span><a href="../#gry">Wszystkie gry w Toolboxie →</a></footer>
+</div>
+<noscript>Włącz JavaScript, aby rozpocząć grę. Cały zestaw działa w tym jednym pliku.</noscript>
+<script>
+'use strict';
+// Port of the author's classic Toolbox activities and the three games in GMorning.html.
+// No external resources, pupil data, persistent storage, or question-bank imports.
+const MODES=[
+ {id:'wisielec',title:'Wisielec',icon:'A…Z',tag:'Litery i słowa',description:'Odgadnij hasło, zanim skończy się sześć prób.',instruction:'Wybierajcie litery i odgadnijcie angielskie hasło. Każda nietrafiona litera zabiera jedną z sześciu prób.',help:'Wpisz angielskie słowa lub zwroty, po jednym w wierszu albo po przecinku. Maksymalnie 100 haseł, po 60 znaków. Podczas edycji hasła są widoczne na tablicy.'},
+ {id:'rozsypanki',title:'Rozsypanki wyrazowe',icon:'↔',tag:'Kolejność słów',description:'Ułóż całe zdanie z pomieszanych słów.',instruction:'Ułóżcie zdanie na głos z wszystkich widocznych słów. Potem odsłońcie zdanie i porównajcie odpowiedzi.',help:'Wpisz po jednym pełnym zdaniu w każdym wierszu. Gra miesza całe słowa, zachowując znaki interpunkcyjne. Maksymalnie 100 zdań, po 240 znaków.'},
+ {id:'czasowniki',title:'Czasowniki nieregularne',icon:'1·2·3',tag:'Trzy formy',description:'Podaj drugą i trzecią formę. Odsłoń i sprawdź.',instruction:'Podajcie formę Past Simple i Past Participle wylosowanego czasownika. Przycisk odsłoni wszystkie trzy formy.',help:'Każdy czasownik wpisz w osobnym wierszu: go / went / gone = iść, jechać. Znaczenie po znaku = jest opcjonalne. Maksymalnie 100 czasowników.'},
+ {id:'pary',title:'Połącz pary',icon:'EN↔PL',tag:'Słownictwo EN/PL',description:'Kliknij angielskie słowo i jego polskie znaczenie.',instruction:'Wybierzcie słowo po angielsku, a potem jego znaczenie po polsku. Znajdźcie wszystkie pary.',help:'Wpisz 2–12 par, po jednej w wierszu, np. cat = kot. Każde słowo i każde tłumaczenie powinno wystąpić tylko raz. Możesz wczytać jeden z sześciu gotowych tematów.'},
+ {id:'past-simple',title:'Past Simple challenge',icon:'⏳',tag:'Zdania w przeszłości',description:'Podaj formę przeszłą i ułóż własne zdanie.',instruction:'Pracujcie w parach lub dwóch drużynach. Podajcie formę Past Simple i ułóżcie z nią zdanie. Nauczyciel przyznaje punkty.',help:'Wpisz po jednej parze w każdym wierszu: go = went. Po odsłonięciu odpowiedzi gra pokaże formę po znaku =. Maksymalnie 100 czasowników.'},
+ {id:'show-me',title:'Show me!',icon:'✦',tag:'Ruch i zgadywanie',description:'Przeczytaj po cichu, pokaż gestem i daj się odgadnąć.',instruction:'Pozostałe osoby odwracają wzrok. Aktor odsłania hasło i czyta je po cichu. Zakryjcie hasło — klasa zgaduje czynność po angielsku.',help:'Wpisz po jednej czynności w wierszu, np. Ride a bike = jeździć na rowerze. Tłumaczenie po znaku = jest opcjonalne. Maksymalnie 100 czynności.'},
+ {id:'name-three',title:'Name three',icon:'3!',tag:'15 sekund',description:'Wymień trzy przykłady, zanim minie czas.',instruction:'Przeczytajcie kategorię i uruchomcie 15 sekund. Drużyna zdobywa punkt za trzy trafne przykłady po angielsku.',help:'Wpisz po jednej kategorii w wierszu, np. things you can recycle = rzeczy do recyklingu. Polska podpowiedź po znaku = jest opcjonalna. Maksymalnie 100 kategorii.'}
+];
+const PAIR_BANKS={
+ pets:{label:'Zwierzęta',text:'dog = pies\ncat = kot\nfish = ryba\nrabbit = królik\nparrot = papuga\nhamster = chomik'},
+ room:{label:'W pokoju',text:'desk = biurko\nwardrobe = szafa\nshelf = półka\nchair = krzesło\nbed = łóżko\nlamp = lampa'},
+ clothes:{label:'Ubrania',text:'coat = płaszcz\nhat = kapelusz\nshoes = buty\ndress = sukienka\nskirt = spódnica\nsocks = skarpetki'},
+ movement:{label:'Ruch',text:'swim = pływać\nrun = biegać\njump = skakać\ndance = tańczyć\nskate = jeździć na łyżwach\nride a bike = jeździć na rowerze'},
+ chores:{label:'Obowiązki domowe',text:'make the bed = ścielić łóżko\nwater the plants = podlewać rośliny\nvacuum = odkurzać\nwash up = zmywać\ntake out the rubbish = wynosić śmieci\ntidy up = sprzątać'},
+ holidays:{label:'Wakacje',text:'beach = plaża\nmountains = góry\ntent = namiot\nsuitcase = walizka\nvillage = wieś\nticket = bilet'}
+};
+const DEFAULTS={
+ wisielec:'school bag\npencil\nclassroom\nrabbit\nparrot\nhamster\nwardrobe\nyellow\nfootball\nswimming pool\nsnowman\nride a bike',
+ rozsypanki:'I often walk to school.\nMy brother can swim.\nShe has got a yellow pencil.\nThere is a lamp on the desk.\nWe play football after school.\nI went to the park yesterday.\nWhat are you wearing today?\nCan you ride a bike?',
+ czasowniki:`be / was, were / been = być
+begin / began / begun = zaczynać
+break / broke / broken = łamać
+bring / brought / brought = przynosić
+buy / bought / bought = kupować
+catch / caught / caught = łapać
+choose / chose / chosen = wybierać
+come / came / come = przychodzić
+do / did / done = robić
+drink / drank / drunk = pić
+drive / drove / driven = prowadzić
+eat / ate / eaten = jeść
+fall / fell / fallen = spadać
+feel / felt / felt = czuć
+find / found / found = znajdować
+fly / flew / flown = latać
+forget / forgot / forgotten = zapominać
+get / got / got = dostawać
+give / gave / given = dawać
+go / went / gone = iść, jechać
+have / had / had = mieć
+hear / heard / heard = słyszeć
+keep / kept / kept = trzymać
+know / knew / known = wiedzieć, znać
+leave / left / left = wychodzić, zostawiać
+lose / lost / lost = gubić
+make / made / made = robić, tworzyć
+meet / met / met = spotykać
+pay / paid / paid = płacić
+put / put / put = kłaść
+read / read / read = czytać
+ride / rode / ridden = jeździć
+run / ran / run = biegać
+say / said / said = mówić
+see / saw / seen = widzieć
+sell / sold / sold = sprzedawać
+send / sent / sent = wysyłać
+sing / sang / sung = śpiewać
+sit / sat / sat = siedzieć
+sleep / slept / slept = spać
+speak / spoke / spoken = mówić
+spend / spent / spent = spędzać, wydawać
+swim / swam / swum = pływać
+take / took / taken = brać
+teach / taught / taught = uczyć
+tell / told / told = opowiadać
+think / thought / thought = myśleć
+understand / understood / understood = rozumieć
+wear / wore / worn = nosić
+win / won / won = wygrywać
+write / wrote / written = pisać`,
+ pary:PAIR_BANKS.pets.text,
+ 'past-simple':'go = went\nbuy = bought\nsee = saw\ntake = took\neat = ate\nwrite = wrote\nmeet = met\nfind = found',
+ 'show-me':'Swim = pływać\nJump = skakać\nSleep = spać\nDance = tańczyć\nRide a bike = jeździć na rowerze\nEat an apple = jeść jabłko',
+ 'name-three':'things you can recycle = rzeczy, które można oddać do recyklingu\njobs outdoors = zawody wykonywane na zewnątrz\nways to save money = sposoby oszczędzania pieniędzy\nthings you might lose = rzeczy, które można zgubić\nreasons to learn English = powody, dla których warto uczyć się angielskiego'
+};
+const $=id=>document.getElementById(id);
+const saved={...DEFAULTS},scores={'past-simple':[0,0],'name-three':[0,0]};
+let state=null,pairDelay=null,clockInterval=null;
+function node(tag,text,className){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;}
+function button(text,action,className){const b=node('button',text,className);b.type='button';b.addEventListener('click',action);return b;}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function tidy(text){return text.trim().replace(/\s+/g,' ');}
+function splitMeaning(line){const i=line.indexOf('=');return i<0?[tidy(line),'']:[tidy(line.slice(0,i)),tidy(line.slice(i+1))];}
+function parseBank(id,text){
+ const lines=text.split(id==='wisielec'?/[\n,]+/:/\n/).map(tidy).filter(Boolean);
+ if(!lines.length)throw Error('Wpisz przynajmniej jedno hasło.');
+ if(lines.length>100)throw Error('W banku może być najwyżej 100 wpisów.');
+ const seen=new Set(),secondSeen=new Set(),items=[];
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i];let item;
+  if(line.length>240)throw Error('Wiersz '+(i+1)+' jest za długi. Skróć go do 240 znaków.');
+  if(id==='wisielec'){
+   if(line.length>60||!/[\p{L}]/u.test(line))throw Error('Hasło '+(i+1)+' musi zawierać litery i mieć najwyżej 60 znaków.');
+   item={text:line.toLocaleUpperCase('pl')};
+  }else if(id==='rozsypanki'){
+   const words=line.split(/\s+/);if(words.length<2||new Set(words).size<2)throw Error('Zdanie '+(i+1)+' powinno mieć co najmniej dwa różne słowa.');
+   item={text:line};
+  }else if(id==='czasowniki'){
+   const [forms,meaning]=splitMeaning(line),parts=forms.split('/').map(tidy);
+   if(parts.length!==3||parts.some(x=>!x))throw Error('Wiersz '+(i+1)+': wpisz trzy formy, np. go / went / gone = iść.');
+   item={text:parts[0],forms:parts,meaning};
+  }else{
+   const [left,right]=splitMeaning(line);
+   if(!left)throw Error('Wiersz '+(i+1)+': brakuje angielskiego hasła przed znakiem =.');
+   if((id==='pary'||id==='past-simple')&&!right)throw Error('Wiersz '+(i+1)+': wpisz obie części, np. '+(id==='pary'?'cat = kot.':'go = went.'));
+   if(id==='pary'&&(left.length>80||right.length>80))throw Error('Każda część pary może mieć najwyżej 80 znaków.');
+   item={text:left,meaning:right};
+  }
+  const key=item.text.toLocaleLowerCase('pl');
+  if(seen.has(key))throw Error('Powtórzony wpis: „'+item.text+'”. Usuń duplikat.');
+  seen.add(key);
+  if(id==='pary'){
+   const key2=item.meaning.toLocaleLowerCase('pl');
+   if(secondSeen.has(key2))throw Error('Tłumaczenie „'+item.meaning+'” występuje dwa razy. Użyj jednoznacznych par.');
+   secondSeen.add(key2);
+  }
+  items.push(item);
+ }
+ if(id==='pary'&&(items.length<2||items.length>12))throw Error('Do łączenia par przygotuj od 2 do 12 par.');
+ return items;
+}
+function stopTimers(){if(pairDelay!==null)clearTimeout(pairDelay);if(clockInterval!==null)clearInterval(clockInterval);pairDelay=null;clockInterval=null;}
+function setStatus(message,type=''){const p=$('status');if(p){p.textContent=message;p.className='status'+(type?' '+type:'');}}
+function addStatus(){const p=node('p','','status');p.id='status';p.setAttribute('role','status');$('stage').append(p);return p;}
+function addControls(){const c=node('div',undefined,'controls');$('stage').append(c);return c;}
+function addRoundInfo(){const p=node('p','Runda '+state.round+' · Liczba haseł w banku: '+state.items.length,'round-info');p.id='roundInfo';$('stage').append(p);}
+function nextItem(){
+ if(!state.deck.length){state.deck=shuffle(state.items.map((_,i)=>i));if(state.deck.length>1&&state.deck[0]===state.previous)[state.deck[0],state.deck[1]]=[state.deck[1],state.deck[0]];}
+ const i=state.deck.shift();state.previous=i;state.item=state.items[i];state.round++;
+}
+function renderRound(){
+ stopTimers();$('stage').replaceChildren();state.revealed=false;state.locked=false;
+ if(state.id==='pary'){state.round++;renderPairs();return;}
+ nextItem();addRoundInfo();
+ const renderers={wisielec:renderHangman,rozsypanki:renderScramble,czasowniki:renderVerbs,'past-simple':renderPast,'show-me':renderShow,'name-three':renderThree};
+ renderers[state.id]();
+}
+function renderHangman(){
+ state.used=new Set();state.wrong=0;state.finished=false;state.keyButtons=new Map();
+ const lives=node('p','','lives');lives.id='lives';$('stage').append(lives);
+ const word=node('div',undefined,'word-line');word.id='word';word.lang='en';$('stage').append(word);
+ const keys=node('div',undefined,'keyboard');keys.setAttribute('aria-label','Wybierz literę');
+ const alphabet=[...new Set([...('ABCDEFGHIJKLMNOPQRSTUVWXYZ'),...Array.from(state.item.text).filter(c=>/\p{L}/u.test(c))])];
+ for(const letter of alphabet){const b=button(letter,()=>guess(letter),'key');b.setAttribute('aria-label','Litera '+letter);state.keyButtons.set(letter,b);keys.append(b);}
+ $('stage').append(keys);addStatus();
+ const controls=addControls();controls.append(button('Nowe hasło',renderRound,'primary'),button('Pokaż hasło',()=>{state.finished=true;drawHangman(true);setStatus('Hasło odsłonięte. Przeczytajcie je razem.');},'quiet'));
+ drawHangman();
+}
+function drawHangman(force=false){
+ const all=Array.from(state.item.text).filter(c=>/\p{L}/u.test(c)),won=all.every(c=>state.used.has(c));
+ if(won||state.wrong>=6)state.finished=true;
+ $('lives').textContent='Pozostałe próby: '+(6-state.wrong)+' / 6';$('word').replaceChildren();
+ for(const part of state.item.text.split(/\s+/)){
+  const group=node('span',undefined,'word-group');
+  for(const c of part){const letter=/\p{L}/u.test(c),visible=force||state.wrong>=6||!letter||state.used.has(c);group.append(node('span',visible?c:'_','letter'+(!letter?' punctuation':'')));}
+  $('word').append(group);
+ }
+ for(const [letter,b] of state.keyButtons){b.disabled=state.finished||state.used.has(letter);b.classList.toggle('hit',state.used.has(letter)&&state.item.text.includes(letter));b.classList.toggle('miss',state.used.has(letter)&&!state.item.text.includes(letter));}
+ if(won)setStatus('Brawo! Całe hasło odgadnięte.','good');else if(state.wrong>=6)setStatus('Koniec prób. Poznajcie hasło i spróbujcie kolejnej rundy.');else if(!force)setStatus('Wybierz literę na ekranie lub klawiaturze.');
+}
+function guess(letter){
+ if(!state||state.id!=='wisielec'||state.finished||state.used.has(letter)||!state.keyButtons.has(letter))return;
+ state.used.add(letter);if(!state.item.text.includes(letter))state.wrong++;drawHangman();
+}
+function mixedWords(sentence){const words=sentence.split(/\s+/);let mixed=shuffle(words);if(mixed.join(' ')===sentence){for(let i=1;i<words.length;i++){mixed=words.slice(i).concat(words.slice(0,i));if(mixed.join(' ')!==sentence)break;}}return mixed;}
+function renderScramble(){
+ $('stage').append(node('p','Ułóż zdanie z tych słów','prompt-label'));
+ const tiles=node('div',undefined,'word-tiles');tiles.id='wordTiles';tiles.lang='en';$('stage').append(tiles);
+ const answer=node('p',state.item.text,'answer');answer.id='answer';answer.lang='en';answer.hidden=true;$('stage').append(answer);
+ function mix(){tiles.replaceChildren(...mixedWords(state.item.text).map(w=>node('span',w,'word-tile')));answer.hidden=true;$('revealSentence').disabled=false;}
+ const controls=addControls();const reveal=button('Pokaż zdanie',()=>{answer.hidden=false;reveal.disabled=true;},'primary');reveal.id='revealSentence';
+ controls.append(reveal,button('Pomieszaj ponownie',mix,'secondary'),button('Losuj zdanie',renderRound));mix();
+}
+function renderVerbs(){
+ $('stage').append(node('p','Podaj drugą i trzecią formę','prompt-label'));
+ const prompt=node('p',state.item.text,'large-prompt');prompt.lang='en';$('stage').append(prompt);
+ if(state.item.meaning)$('stage').append(node('p',state.item.meaning,'hint'));
+ const forms=node('div',undefined,'forms');forms.id='forms';forms.hidden=true;
+ ['I · forma podstawowa','II · Past Simple','III · Past Participle'].forEach((label,i)=>{const card=node('div',undefined,'form-card'),value=node('strong',state.item.forms[i]);value.lang='en';card.append(node('small',label),value);forms.append(card);});$('stage').append(forms);
+ const controls=addControls();const reveal=button('Pokaż trzy formy',()=>{forms.hidden=false;reveal.disabled=true;},'primary');controls.append(reveal,button('Losuj czasownik',renderRound));
+}
+function renderPairs(){
+ state.matched=0;state.selected=null;state.pairButtons=[];
+ const info=node('p','Połączone pary: 0 / '+state.items.length,'round-info');info.id='pairCount';$('stage').append(info);
+ const grid=node('div',undefined,'pairs-grid');
+ ['English','Polski'].forEach((title,side)=>{
+  const col=node('div',undefined,'pair-column');col.append(node('h3',title));
+  for(const index of shuffle(state.items.map((_,i)=>i))){
+   const item=state.items[index],b=button(side?item.meaning:item.text,()=>choosePair(index,side,b),'pair-button');b.lang=side?'pl':'en';b.dataset.pair=String(index);b.dataset.side=String(side);b.setAttribute('aria-pressed','false');state.pairButtons.push(b);col.append(b);
+  }grid.append(col);
+ });$('stage').append(grid);addStatus();setStatus('Wybierz słowo z jednej kolumny i jego parę z drugiej.');addControls().append(button('Zagraj ponownie',renderRound,'primary'));
+}
+function choosePair(index,side,b){
+ if(state.locked||b.disabled)return;
+ const first=state.selected;
+ if(!first||first.side===side){
+  if(first){first.button.classList.remove('selected');first.button.setAttribute('aria-pressed','false');}
+  if(first&&first.button===b){state.selected=null;return;}
+  state.selected={index,side,button:b};b.classList.add('selected');b.setAttribute('aria-pressed','true');setStatus('Znajdź parę do: '+b.textContent);return;
+ }
+ first.button.classList.remove('selected');first.button.setAttribute('aria-pressed','false');state.selected=null;
+ if(first.index===index){
+  first.button.disabled=b.disabled=true;first.button.classList.add('matched');b.classList.add('matched');state.matched++;
+  $('pairCount').textContent='Połączone pary: '+state.matched+' / '+state.items.length;
+  setStatus(state.matched===state.items.length?'Brawo! Wszystkie pary znalezione.':'Dobra para! Wybierz następne słowo.','good');
+ }else{
+  state.locked=true;first.button.classList.add('wrong');b.classList.add('wrong');setStatus('To jeszcze nie ta para. Spróbujcie ponownie.','bad');
+  const current=state;pairDelay=setTimeout(()=>{if(state!==current)return;first.button.classList.remove('wrong');b.classList.remove('wrong');state.locked=false;pairDelay=null;},700);
+ }
+}
+function addScores(note){
+ const box=node('div',undefined,'scoreboard');box.setAttribute('aria-label','Punkty drużyn');
+ for(let i=0;i<2;i++){
+  const team=node('div',undefined,'team-score'),value=node('strong',String(scores[state.id][i]));value.id='score'+i;value.setAttribute('aria-live','polite');
+  function change(delta){scores[state.id][i]=Math.max(0,scores[state.id][i]+delta);value.textContent=String(scores[state.id][i]);}
+  const minus=button('−',()=>change(-1),'quiet'),plus=button('+1',()=>change(1),'secondary');minus.setAttribute('aria-label','Odejmij punkt drużynie '+(i?'B':'A'));plus.setAttribute('aria-label','Dodaj punkt drużynie '+(i?'B':'A'));
+  team.append(node('span','Drużyna '+(i?'B':'A'),'team-label'),minus,value,plus);box.append(team);
+ }
+ box.append(button('Wyzeruj punkty',()=>{scores[state.id]=[0,0];$('score0').textContent='0';$('score1').textContent='0';},'quiet score-reset'),node('p',note,'score-note'));$('stage').append(box);
+}
+function renderPast(){
+ $('stage').append(node('p','Past Simple + twoje zdanie','prompt-label'));
+ const prompt=node('p',state.item.text,'large-prompt');prompt.lang='en';$('stage').append(prompt);
+ const answer=node('p',state.item.meaning,'answer');answer.id='answer';answer.lang='en';answer.hidden=true;$('stage').append(answer);
+ const controls=addControls();const reveal=button('Pokaż Past Simple',()=>{answer.hidden=false;reveal.disabled=true;},'primary');controls.append(reveal,button('Losuj czasownik',renderRound));
+ addScores('1 punkt za poprawną formę i 1 punkt za poprawne zdanie. Punkty przyznaje nauczyciel.');
+}
+function renderShow(){
+ const card=node('div',undefined,'secret-card');card.id='secretCard';$('stage').append(card);
+ function draw(){card.replaceChildren();if(state.revealed){const prompt=node('p',state.item.text,'large-prompt');prompt.lang='en';card.append(prompt);if(state.item.meaning)card.append(node('p',state.item.meaning,'hint'));}else{card.append(node('span','✦','secret-symbol'),node('p','Hasło jest zakryte','large-prompt'),node('p','Tylko aktor podgląda. Pozostali odwracają wzrok.','hint'));}}
+ const controls=addControls();const reveal=button('Pokaż hasło aktorowi',()=>{state.revealed=!state.revealed;draw();reveal.textContent=state.revealed?'Zakryj hasło':'Pokaż hasło aktorowi';},'primary');controls.append(reveal,button('Nowe hasło',renderRound));draw();
+}
+function renderThree(){
+ state.remaining=15000;state.running=false;state.endTime=0;
+ $('stage').append(node('p','Name three…','prompt-label'));
+ const prompt=node('p',state.item.text,'large-prompt');prompt.lang='en';$('stage').append(prompt);
+ const clock=node('div','15','clock');clock.id='clock';clock.setAttribute('role','timer');clock.setAttribute('aria-label','Pozostały czas: 15 sekund');$('stage').append(clock);
+ const hint=node('p',state.item.meaning,'hint');hint.id='translation';hint.hidden=true;$('stage').append(hint);addStatus();
+ const controls=addControls();const timer=button('Start · 15 s',toggleClock,'primary');timer.id='timerButton';controls.append(timer,button('Nowa kategoria',renderRound));
+ if(state.item.meaning){const translate=button('Podpowiedź po polsku',()=>{hint.hidden=!hint.hidden;translate.textContent=hint.hidden?'Podpowiedź po polsku':'Ukryj podpowiedź';},'quiet');controls.append(translate);}
+ addScores('1 punkt za trzy trafne przykłady. Odpowiedzi ocenia nauczyciel lub wspólnie cała klasa.');
+}
+function updateClock(){
+ if(!state||state.id!=='name-three'||!state.running)return;
+ state.remaining=Math.max(0,state.endTime-Date.now());const seconds=Math.ceil(state.remaining/1000);$('clock').textContent=String(seconds);$('clock').setAttribute('aria-label','Pozostały czas: '+seconds+' sekund');
+ if(!state.remaining){clearInterval(clockInterval);clockInterval=null;state.running=false;$('clock').classList.add('finished');$('timerButton').textContent='Jeszcze 15 s';setStatus('Czas minął! Sprawdźcie trzy przykłady i przyznajcie punkt.');}
+}
+function toggleClock(){
+ if(state.running){updateClock();if(!state.running)return;clearInterval(clockInterval);clockInterval=null;state.running=false;$('timerButton').textContent='Wznów';setStatus('Pauza. Możecie dokończyć po wznowieniu.');return;}
+ if(state.remaining<=0)state.remaining=15000;
+ state.running=true;state.endTime=Date.now()+state.remaining;$('clock').classList.remove('finished');$('timerButton').textContent='Pauza';setStatus('Czas na trzy przykłady!');updateClock();clockInterval=setInterval(updateClock,100);
+}
+function launch(id,moveFocus=true){
+ const mode=MODES.find(m=>m.id===id);if(!mode){showHub(moveFocus);return;}
+ stopTimers();state={id,items:parseBank(id,saved[id]),deck:[],round:0,previous:-1};
+ $('hub').hidden=true;$('play').hidden=false;$('gameTitle').textContent=mode.title;$('instructions').textContent=mode.instruction;$('gameNumber').textContent='Zabawa '+(MODES.indexOf(mode)+1)+' z 7';
+ $('editorHelp').textContent=mode.help;$('bankInput').value=saved[id];$('bankError').hidden=true;$('bankError').textContent='';$('editor').open=false;$('presetWrap').hidden=id!=='pary';$('pairPreset').value='';
+ renderRound();if(moveFocus){window.scrollTo(0,0);$('gameTitle').focus({preventScroll:true});}
+}
+function showHub(moveFocus=true){stopTimers();state=null;$('play').hidden=true;$('hub').hidden=false;if(moveFocus){window.scrollTo(0,0);$('hubTitle').focus({preventScroll:true});}}
+for(const mode of MODES){
+ const b=button('',()=>{location.hash=mode.id;},'mode-card'),icon=node('span',mode.icon,'mode-icon');icon.setAttribute('aria-hidden','true');b.append(icon,node('span',mode.title,'mode-title'),node('span',mode.description,'mode-description'),node('span',mode.tag,'mode-tag'));$('modeGrid').append(b);
+}
+for(const [id,preset] of Object.entries(PAIR_BANKS)){const option=node('option',preset.label);option.value=id;$('pairPreset').append(option);}
+$('pairPreset').addEventListener('change',()=>{const preset=PAIR_BANKS[$('pairPreset').value];if(preset){$('bankInput').value=preset.text;$('bankError').hidden=true;}});
+$('bankForm').addEventListener('submit',event=>{event.preventDefault();if(!state)return;try{const text=$('bankInput').value;parseBank(state.id,text);saved[state.id]=text;launch(state.id);}catch(error){$('bankError').textContent=error.message;$('bankError').hidden=false;}});
+$('restoreBank').addEventListener('click',()=>{if(!state)return;saved[state.id]=DEFAULTS[state.id];launch(state.id);});
+document.addEventListener('keydown',event=>{if(!state||state.id!=='wisielec'||event.ctrlKey||event.metaKey||event.altKey||event.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;const letter=event.key.toLocaleUpperCase('pl');if(Array.from(letter).length===1&&state.keyButtons.has(letter)){event.preventDefault();guess(letter);}});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);id?launch(id):showHub();});
+window.addEventListener('pagehide',()=>{if(state&&state.id==='name-three'&&state.running){updateClock();if(state.running){state.running=false;$('timerButton').textContent='Wznów';setStatus('Pauza. Możecie dokończyć po wznowieniu.');}}stopTimers();});
+location.hash?launch(location.hash.slice(1),false):showHub(false);
+</script>
+</body>
+</html>

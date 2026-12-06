@@ -122,6 +122,437 @@
       "url": "games/winter-talk.html",
       "source": "Gra GMorning!English przekazana przez autora",
       "assetBytes": 1534681
+    },
+    {
+      "id": "family-and-friends",
+      "title": "Family & Friends",
+      "description": "Quiz dla dwóch drużyn: rodzina, wygląd i have got / has got. 18 pytań i bonus speaking do Together 4, Unit 4.",
+      "grades": [
+        "4"
+      ],
+      "level": "A1",
+      "topics": [
+        "rodzina",
+        "family",
+        "friends",
+        "wygląd",
+        "appearance",
+        "have got",
+        "has got",
+        "Together 4",
+        "Unit 4",
+        "speaking",
+        "quiz",
+        "drużyny"
+      ],
+      "url": "games/family-and-friends.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 8607
+    },
+    {
+      "id": "the-missing-trophy",
+      "title": "The Missing Trophy",
+      "description": "Rozwiąż szkolną zagadkę w 12 zadaniach z Past Simple. Odkrywaj wskazówki, sprawdzaj objaśnienia i odnajdź zaginiony puchar.",
+      "grades": [
+        "5",
+        "6"
+      ],
+      "level": "A2",
+      "topics": [
+        "Past Simple",
+        "was were",
+        "did",
+        "szkoła",
+        "school",
+        "zagadka",
+        "czas przeszły",
+        "pytania",
+        "przeczenia",
+        "speaking"
+      ],
+      "url": "games/the-missing-trophy.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 18546
+    },
+    {
+      "id": "animal-parade",
+      "title": "Animal Parade!",
+      "description": "Pięć zabaw ze zwierzętami dla zerówki: słuchanie, łączenie cieni, powtarzanie, „Kto zniknął?” i zabawy ruchowe. Z nagraniami.",
+      "grades": [
+        "zero"
+      ],
+      "topics": [
+        "zwierzęta",
+        "animals",
+        "farm animals",
+        "pets",
+        "wild animals",
+        "zerówka",
+        "słuchanie",
+        "listening",
+        "ruch",
+        "cienie",
+        "memory"
+      ],
+      "url": "games/animal-parade.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 2145050
+    },
+    {
+      "id": "room-detectives",
+      "title": "Room Detectives",
+      "description": "Drużynowe śledztwo po pokoju: przedmioty domowe, przyimki miejsca, this/that/these/those i określanie właściciela. Wybierz 16 albo 40 zadań.",
+      "grades": [
+        "4"
+      ],
+      "level": "A1",
+      "topics": [
+        "dom",
+        "pokój",
+        "meble",
+        "furniture",
+        "home",
+        "przyimki miejsca",
+        "prepositions",
+        "this that these those",
+        "my your his her its our their",
+        "Whose",
+        "posiadanie",
+        "drużyny"
+      ],
+      "url": "games/room-detectives.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 247213
+    },
+    {
+      "id": "house-hero",
+      "title": "House Hero",
+      "description": "Obowiązki domowe i Present Continuous w zadaniach na tablicę.",
+      "grades": [
+        "5"
+      ],
+      "topics": [
+        "obowiązki domowe",
+        "housework",
+        "chores",
+        "Present Continuous",
+        "ing",
+        "gramatyka"
+      ],
+      "level": "A2",
+      "url": "games/house-hero.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 457716
+    },
+    {
+      "id": "job-detective",
+      "title": "Job Detective — praca w parach",
+      "description": "Odgadywanie zawodów i wywiady z wykorzystaniem Present Simple.",
+      "grades": [
+        "5"
+      ],
+      "topics": [
+        "zawody",
+        "jobs",
+        "praca",
+        "Present Simple",
+        "speaking",
+        "wywiad",
+        "praca w parach",
+        "pytania"
+      ],
+      "level": "A1+/A2",
+      "url": "games/job-detective.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 448731
+    },
+    {
+      "id": "supermarket-grammar-hero",
+      "title": "Supermarket Grammar Hero",
+      "description": "Zakupowy pojedynek: rzeczowniki policzalne i niepoliczalne oraz some i any.",
+      "grades": [
+        "5"
+      ],
+      "topics": [
+        "zakupy",
+        "supermarket",
+        "jedzenie",
+        "food",
+        "countable",
+        "uncountable",
+        "some any",
+        "a an",
+        "policzalne",
+        "niepoliczalne",
+        "drużyny"
+      ],
+      "level": "A2",
+      "url": "games/supermarket-grammar-hero.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 486994
+    },
+    {
+      "id": "friendship-speaking-a1",
+      "title": "Friends & Classmates",
+      "description": "Losowanie pytań i budowanie wypowiedzi o przyjaźni na poziomie A1.",
+      "grades": [
+        "4"
+      ],
+      "topics": [
+        "przyjaźń",
+        "friends",
+        "friendship",
+        "classmates",
+        "speaking",
+        "dialogi",
+        "pytania",
+        "Find Someone Who"
+      ],
+      "level": "A1",
+      "url": "games/friendship-speaking-a1.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 452323
+    },
+    {
+      "id": "time-titans",
+      "title": "Time Titans",
+      "description": "Gra na rozróżnianie Present Simple i Present Continuous na poziomie A2.",
+      "grades": [
+        "5",
+        "6"
+      ],
+      "topics": [
+        "Present Simple",
+        "Present Continuous",
+        "czasy",
+        "gramatyka",
+        "grammar",
+        "współpraca"
+      ],
+      "level": "A2",
+      "url": "games/time-titans.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 492112
+    },
+    {
+      "id": "to-be-superstars",
+      "title": "To Be Superstars!",
+      "description": "Budowanie zdań twierdzących i łączenie skróconych form czasownika to be.",
+      "grades": [
+        "4"
+      ],
+      "topics": [
+        "to be",
+        "am is are",
+        "zdania",
+        "skrócone formy",
+        "gramatyka",
+        "grammar"
+      ],
+      "level": "A1",
+      "url": "games/to-be-superstars.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 462049
+    },
+    {
+      "id": "globe-agent",
+      "title": "Globe Agent",
+      "description": "Paszport odkrywcy: kraje, narodowości i czasownik to be.",
+      "grades": [
+        "4"
+      ],
+      "topics": [
+        "kraje",
+        "countries",
+        "narodowości",
+        "nationalities",
+        "to be",
+        "paszport",
+        "lotnisko",
+        "airport"
+      ],
+      "level": "A1+",
+      "url": "games/globe-agent.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 466960
+    },
+    {
+      "id": "seasons-clothes",
+      "title": "Seasons & Clothes",
+      "description": "Pory roku, ubrania, ubieranie misia, memory i mówiący słowniczek dla dzieci w wieku 5–6 lat.",
+      "grades": [
+        "preschool",
+        "zero"
+      ],
+      "topics": [
+        "pory roku",
+        "seasons",
+        "ubrania",
+        "clothes",
+        "miś",
+        "słuchanie",
+        "listening",
+        "memory",
+        "zerówka",
+        "słownictwo"
+      ],
+      "url": "games/seasons-clothes.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 482547
+    },
+    {
+      "id": "job-detective-tablica",
+      "title": "Job Detective! — tablica",
+      "description": "16 zawodów oraz pytania o miejsca pracy i czynności.",
+      "grades": [
+        "5"
+      ],
+      "topics": [
+        "zawody",
+        "jobs",
+        "praca",
+        "speaking",
+        "hot seat",
+        "koło",
+        "podpowiedzi",
+        "wywiad",
+        "tablica"
+      ],
+      "level": "A2",
+      "url": "games/job-detective-tablica.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 463764
+    },
+    {
+      "id": "ubrania-to-be",
+      "title": "Fashion & To Be Master",
+      "description": "Ubrania, łączenie par i wybór is lub are z powtórką to be.",
+      "grades": [
+        "4"
+      ],
+      "topics": [
+        "ubrania",
+        "clothes",
+        "to be",
+        "is are",
+        "fiszki",
+        "flashcards",
+        "quiz",
+        "pary",
+        "drużyny"
+      ],
+      "level": "A1",
+      "url": "games/ubrania-to-be.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 451415
+    },
+    {
+      "id": "fluffys-mall",
+      "title": "Fluffy’s Mall",
+      "description": "Zakupy i porównania: too, enough oraz as…as dla klasy 6.",
+      "grades": [
+        "6"
+      ],
+      "topics": [
+        "zakupy",
+        "shopping",
+        "too",
+        "enough",
+        "as as",
+        "porównania",
+        "comparisons",
+        "speaking",
+        "gramatyka"
+      ],
+      "level": "A2",
+      "url": "games/fluffys-mall.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 51942
+    },
+    {
+      "id": "friendship-talk-a2",
+      "title": "Friendship Talk",
+      "description": "Pytania, wybory i wyzwania do rozmów o przyjaźni na poziomie A2.",
+      "grades": [
+        "5"
+      ],
+      "topics": [
+        "przyjaźń",
+        "friends",
+        "friendship",
+        "speaking",
+        "would you rather",
+        "koło",
+        "pytania",
+        "praca w parach"
+      ],
+      "level": "A2",
+      "url": "games/friendship-talk-a2.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 468985
+    },
+    {
+      "id": "classroom-game-hub",
+      "title": "Cztery gry na lekcję",
+      "description": "Word match, Grammar race, Animal clues i Speaking spinner. Słownictwo, gramatyka, zagadki o zwierzętach i krótkie wypowiedzi w jednym zestawie.",
+      "grades": [
+        "4",
+        "5",
+        "6"
+      ],
+      "level": "A1–A2",
+      "topics": [
+        "Word match",
+        "Grammar race",
+        "Animal clues",
+        "Speaking spinner",
+        "słownictwo",
+        "grammar",
+        "gramatyka",
+        "zwierzęta",
+        "animals",
+        "speaking",
+        "quiz",
+        "minigry"
+      ],
+      "url": "games/classroom-game-hub.html",
+      "source": "Zachowana gra GMorning!English",
+      "assetBytes": 6376
+    },
+    {
+      "id": "classic-language-games",
+      "title": "Klasyczne gry i szybkie zabawy",
+      "description": "Siedem aktywności: Wisielec, Rozsypanki wyrazowe, Czasowniki nieregularne, Połącz pary, Past Simple challenge, Show me! i Name three. Także z własnymi hasłami.",
+      "grades": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "topics": [
+        "wisielec",
+        "hangman",
+        "rozsypanki",
+        "zdania",
+        "czasowniki nieregularne",
+        "irregular verbs",
+        "połącz pary",
+        "matching",
+        "Past Simple challenge",
+        "Show me",
+        "kalambury",
+        "Name three",
+        "speaking",
+        "własne słowa",
+        "własne zdania"
+      ],
+      "url": "games/classic-language-games.html",
+      "source": "Dawne aktywności GMorning!English zebrane w jednym zestawie",
+      "assetBytes": 36866
     }
   ]
 }
