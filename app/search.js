@@ -54,7 +54,7 @@
     (units || []).forEach(u => {
       if (!u.id || !u.textbook) return;
       const grades = u.grades?.length ? u.grades : (u.grade ? [u.grade] : []);
-      addDoc({id:`lesson:${u.id}`,type:'lesson',title:`${u.textbook} · Unit ${u.unit}`,description:u.title || (u.topics || []).join(', '),meta:[gradesLabel(grades),'Zadanie na 5 minut lub zastępstwo'].filter(Boolean).join(' · '),route:'lekcja',event:'gmorning:open-unit',detail:{id:u.id,grade:Number(u.grade || grades[0]) || null},action:'Przygotuj zadanie z tego unitu'}, [u.topics,u.content,'podręcznik podręczniki unit lekcja zadanie ćwiczenie pięć minut 5 minut zastępstwo']);
+      addDoc({id:`lesson:${u.id}`,type:'lesson',title:u.curriculumBank?`${u.textbook} · ${u.title}`:`${u.textbook} · Unit ${u.unit}`,description:u.title || (u.topics || []).join(', '),meta:[gradesLabel(grades),'Zadanie na 5 minut lub zastępstwo'].filter(Boolean).join(' · '),route:'lekcja',event:'gmorning:open-unit',detail:{id:u.id,grade:Number(u.grade || grades[0]) || null},action:u.curriculumBank?'Przygotuj zadanie z tego tematu':'Przygotuj zadanie z tego unitu'}, [u.topics,u.content,'podręcznik podręczniki bank temat unit lekcja zadanie ćwiczenie pięć minut 5 minut zastępstwo']);
     });
   }
   function addGames(games) {
@@ -75,7 +75,7 @@
     {id:'calendar',title:'Mój tydzień',description:'Wpisz swój plan i zanotuj, co przygotować na następną lekcję danej klasy.',route:'kalendarz',keywords:'kalendarz plan tygodnia harmonogram kartkówka sprawdzian pytanie prezentacja następna lekcja'},
     {id:'groups',title:'Losowanie par',description:'Podziel klasę na pary lub grupy do wspólnego zadania.',route:'speaking',tabId:'tab-groups',keywords:'losowanie pary grupy drużyny uczniowie podział'},
     {id:'speaking',title:'Karty speaking',description:'Wybieraj pytania, rozmowy w parach i wyzwania dopasowane do klasy oraz tematu.',route:'speaking',tabId:'tab-speaking',keywords:'speaking mówienie rozmowa konwersacje pytania'},
-    {id:'quick-lesson',title:'Lekcja na szybko',description:'Wybierz klasę, podręcznik i unit, a następnie przygotuj krótkie zadanie na lekcję lub zastępstwo.',route:'lekcja',keywords:'zastępstwo ostatnie 5 pięć minut podręcznik unit generowanie zadania'},
+    {id:'quick-lesson',title:'Lekcja na szybko',description:'Wybierz klasę, podręcznik lub bank zadań i temat, a następnie przygotuj krótkie zadanie na lekcję lub zastępstwo.',route:'lekcja',keywords:'zastępstwo ostatnie 5 pięć minut podręcznik unit generowanie zadania'},
     {id:'free',title:'Darmowe materiały',description:'Przejrzyj bezpłatne materiały z odnośnikami do ZłotyNauczyciel.',route:'darmowe',keywords:'darmowe bezpłatne za darmo free materiały'}
   ];
   function addTools() {
