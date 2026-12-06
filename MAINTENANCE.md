@@ -9,6 +9,7 @@ Render workspace: `tea-dc9sqrnlk1mc738bv36g`. Service: `srv-dca3j48m7kps739tnufg
 ## Structure
 
 - `app/index.html`: sections and navigation, Polish interface, desktop and responsive layouts.
+- `app/theme.css`: shared yellow, sky-blue and lavender palette; loaded last with `media="screen"`. Keep semantic warning/error colours and user-selected whiteboard text colours. Printed materials use their existing styles.
 - `app/studio.js`: router, catalog and speaking cards. Scripts for other tools are independent modules.
 - `app/search.js`: public catalog, games, speaking, unit bank and tool index. It does not index personal teacher data.
 - `app/data/catalog.json`: validated external offers on ZlotyNauczyciel. Preserve exact offer URLs. Free status comes from the source snapshot; do not infer that a priced item is free.
@@ -34,3 +35,4 @@ Classes, calendar, whiteboard, saved worksheets, reward history and activity pla
 PDF export uses the browser print dialog (`Zapisz jako PDF`). Answer keys and teacher controls are omitted from learner printouts. Sound requires a prior user click; silent/muted devices cannot be overridden.
 
 The December 2026 initial content snapshot contains 98 catalog links (12 marked free), 104 speaking cards, 25 mapped units, 5 standalone games and 3 live worksheet templates. These counts will change as the owner adds material.
+
