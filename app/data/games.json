@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "games": [
     {
       "id": "verb-spin",
@@ -98,6 +98,30 @@
       "url": "games/whats-the-time.html",
       "source": "Zachowana gra GMorning!English",
       "assetBytes": 26289
+    },
+    {
+      "id": "winter-talk",
+      "title": "Winter Talk",
+      "description": "Zimowa gra speaking dla dwojga dzieci: opis obrazka, ukryte słowa, pytania i zagadki.",
+      "grades": [
+        "2"
+      ],
+      "level": "A1",
+      "topics": [
+        "zima",
+        "winter",
+        "zimowe zadania",
+        "speaking",
+        "mówienie",
+        "opis obrazka",
+        "ukryte słowa",
+        "pytania",
+        "zagadki",
+        "praca w parze"
+      ],
+      "url": "games/winter-talk.html",
+      "source": "Gra GMorning!English przekazana przez autora",
+      "assetBytes": 1534681
     }
   ]
 }
