@@ -9,7 +9,8 @@ Render workspace: `tea-dc9sqrnlk1mc738bv36g`. Service: `srv-dca3j48m7kps739tnufg
 ## Structure
 
 - `app/index.html`: sections and navigation, Polish interface, desktop and responsive layouts.
-- `app/theme.css`: shared yellow, sky-blue and lavender palette; loaded last with `media="screen"`. Keep semantic warning/error colours and user-selected whiteboard text colours. Printed materials use their existing styles.
+- `app/theme.css`: shared illustrated style from the owner’s HTML reference: navy type, white surfaces, yellow, sky-blue and lavender accents; loaded last with `media="screen"`. Keep semantic warning/error colours and user-selected whiteboard text colours. Printed materials use their existing styles.
+- `app/assets/brand/`: original illustrations extracted unchanged from the owner’s HTML reference. `hello.webp` is the hero, `sun.webp` the logo, `0.webp` preschool/zero, and `1.webp`–`8.webp` the respective grade illustrations.
 - `app/studio.js`: router, catalog and speaking cards. Scripts for other tools are independent modules.
 - `app/search.js`: public catalog, games, speaking, unit bank and tool index. It does not index personal teacher data.
 - `app/data/catalog.json`: validated external offers on ZlotyNauczyciel. Preserve exact offer URLs. Free status comes from the source snapshot; do not infer that a priced item is free.
