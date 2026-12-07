@@ -37,11 +37,12 @@
   }
   function addCatalog(products) {
     (products || []).forEach(p => {
-      const url = externalMaterialURL(p.url); if (!url || !p.title) return;
+      const download = p.free && /^downloads\/[A-Za-z0-9_-]+\.pdf$/.test(p.url);
+      const url = download ? p.url : externalMaterialURL(p.url); if (!url || !p.title) return;
       const grades = gradesLabel(p.grades?.length ? p.grades : p.primaryGrades);
       const textbook = textbookLabel(p.textbook);
       const categories = (p.categories || []).map(c => c === 'przedszkole' ? 'przedszkole' : c === 'zerowka' ? 'zerówka' : c.replace(/-/g,' '));
-      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,textbook].filter(Boolean).join(' · '), free:!!p.free, url, external:true, action:'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
+      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,textbook].filter(Boolean).join(' · '), free:!!p.free, url, download, external:!download, action:download ? 'Pobierz PDF ↓' : 'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
     });
   }
   function addSpeaking(cards) {
@@ -77,7 +78,7 @@
     {id:'groups',title:'Losowanie par',description:'Podziel klasę na pary lub grupy do wspólnego zadania.',route:'speaking',tabId:'tab-groups',keywords:'losowanie pary grupy drużyny uczniowie podział'},
     {id:'speaking',title:'Karty speaking',description:'Wybieraj pytania, rozmowy w parach i wyzwania dopasowane do klasy oraz tematu.',route:'speaking',tabId:'tab-speaking',keywords:'speaking mówienie rozmowa konwersacje pytania'},
     {id:'quick-lesson',title:'Lekcja na szybko',description:'Wybierz klasę, podręcznik lub bank zadań i temat, a następnie przygotuj krótkie zadanie na lekcję lub zastępstwo.',route:'lekcja',keywords:'zastępstwo ostatnie 5 pięć minut podręcznik unit generowanie zadania'},
-    {id:'free',title:'Darmowe materiały',description:'Przejrzyj bezpłatne materiały z odnośnikami do ZłotyNauczyciel.',route:'darmowe',keywords:'darmowe bezpłatne za darmo free materiały'}
+    {id:'free',title:'Darmowe materiały',description:'Pobierz darmowe pliki PDF i zobacz bezpłatne materiały na Złotym Nauczycielu.',route:'darmowe',keywords:'darmowe bezpłatne za darmo free materiały'}
   ];
   function addTools() {
     TOOLS.forEach(t => addDoc({id:`tool:${t.id}`,type:'tool',title:t.title,description:t.description,meta:'Narzędzie Lesson Studio',route:t.route,event:t.tabId?'gmorning:open-tool':null,detail:t.tabId?{tabId:t.tabId,route:t.route}:null,action:'Otwórz narzędzie'},t.keywords));
@@ -117,12 +118,13 @@
   function card(item) {
     const article=el('article','search-result');article.dataset.kind=item.type;
     const badges=el('div','search-result-badges'),badge=el('span','search-result-kind',TYPE_LABELS[item.type]);badge.dataset.kind=item.type;badges.append(badge);
-    if(item.free)badges.append(el('span','search-result-extra','Darmowy'));
+    if(item.free)badges.append(el('span','search-result-extra',item.download?'Freebie':'Darmowy'));
     article.append(badges,el('h2','',item.title));
     if(item.description)article.append(el('p','search-result-description',item.description));
     if(item.meta)article.append(el('p','search-result-meta',item.meta));
     const action=el('a','',item.action);action.href=item.url || `#${item.route}`;
     const arrow=el('span','',item.external?'↗':'→');arrow.setAttribute('aria-hidden','true');action.append(arrow);
+    if(item.download) action.download='';
     if(item.external){action.target='_blank';action.rel='noopener noreferrer';action.setAttribute('aria-label',`${item.action}: ${item.title} (nowa karta)`);}
     else if(item.event)action.addEventListener('click',e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openResult(item);}});
     article.append(action);return article;
