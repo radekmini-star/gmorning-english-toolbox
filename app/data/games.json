@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "games": [
+    {
+      "id": "weather-play",
+      "title": "Weather Play – What’s the weather like?",
+      "description": "Poznaj pogodę z liskiem! Wskaż obrazek, powiedz zdanie, dopasuj przedmiot i odkryj ukrytą scenkę. Gra na tablicę z angielskim odsłuchem.",
+      "grades": [
+        "preschool",
+        "zero"
+      ],
+      "level": "Pre-A1",
+      "topics": [
+        "pogoda",
+        "weather",
+        "sunny",
+        "rainy",
+        "cloudy",
+        "windy",
+        "snowy",
+        "speaking",
+        "słuchanie",
+        "dopasowywanie",
+        "odkryj obrazek",
+        "lisek"
+      ],
+      "url": "games/weather-play.html",
+      "source": "GMorning!English",
+      "assetBytes": 1364758
+    },
     {
       "id": "verb-spin",
       "title": "Verb Spin",
