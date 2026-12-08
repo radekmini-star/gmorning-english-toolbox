@@ -85,7 +85,7 @@
   function makeBox(b){
     const el=document.createElement('div');el.className='wb-textbox';el.dataset.wbId=b.id;
     const handle=document.createElement('button');handle.type='button';handle.className='wb-handle';handle.setAttribute('aria-label','Przesuń pole tekstowe '+(boxes.indexOf(b)+1)+'. Możesz użyć klawiszy strzałek.');handle.innerHTML='<span aria-hidden="true">⠿⠿</span><span>Przesuń</span>';
-    const editor=document.createElement('div');editor.className='wb-editor';editor.contentEditable='true';editor.setAttribute('role','textbox');editor.setAttribute('aria-multiline','true');editor.setAttribute('aria-label','Tekst pola '+(boxes.indexOf(b)+1));editor.dataset.placeholder='Kliknij i pisz…';editor.spellcheck=true;editor.textContent=b.text;
+    const editor=document.createElement('div');editor.className='wb-editor';editor.contentEditable='true';editor.setAttribute('role','textbox');editor.setAttribute('aria-multiline','true');editor.setAttribute('aria-label','Tekst pola '+(boxes.indexOf(b)+1));editor.dataset.placeholder='Kliknij i pisz…';editor.spellcheck=false;editor.textContent=b.text;
     const resizer=document.createElement('button');resizer.type='button';resizer.className='wb-resize-handle';resizer.setAttribute('aria-label','Zmień szerokość i wysokość pola tekstowego '+(boxes.indexOf(b)+1)+'. Przeciągnij róg albo użyj klawiszy strzałek.');resizer.title='Zmień rozmiar pola';resizer.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M11 17h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     el.append(handle,editor,resizer);board.append(el);elements.set(b.id,{box:el,editor,handle,resizer});
     let editCheckpoint=null;
