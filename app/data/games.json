@@ -369,32 +369,6 @@
       "thumbnailHeight": 858
     },
     {
-      "id": "job-detective",
-      "title": "Job Detective — praca w parach",
-      "description": "Odgadywanie zawodów i wywiady z wykorzystaniem Present Simple.",
-      "grades": [
-        "5"
-      ],
-      "topics": [
-        "zawody",
-        "jobs",
-        "praca",
-        "Present Simple",
-        "speaking",
-        "wywiad",
-        "praca w parach",
-        "pytania"
-      ],
-      "level": "A1+/A2",
-      "url": "games/job-detective.html",
-      "source": "Zachowana gra GMorning!English",
-      "assetBytes": 448731,
-      "thumbnail": "assets/game-previews/job-detective.jpg",
-      "thumbnailAlt": "Job Detective — pytania i karty zawodów",
-      "thumbnailWidth": 1280,
-      "thumbnailHeight": 800
-    },
-    {
       "id": "supermarket-grammar-hero",
       "title": "Supermarket Grammar Hero",
       "description": "Zakupowy pojedynek: rzeczowniki policzalne i niepoliczalne oraz some i any.",
@@ -551,33 +525,6 @@
       "thumbnailAlt": "Seasons & Clothes — ubieranie misia na pogodę",
       "thumbnailWidth": 1280,
       "thumbnailHeight": 842
-    },
-    {
-      "id": "job-detective-tablica",
-      "title": "Job Detective! — tablica",
-      "description": "16 zawodów oraz pytania o miejsca pracy i czynności.",
-      "grades": [
-        "5"
-      ],
-      "topics": [
-        "zawody",
-        "jobs",
-        "praca",
-        "speaking",
-        "hot seat",
-        "koło",
-        "podpowiedzi",
-        "wywiad",
-        "tablica"
-      ],
-      "level": "A2",
-      "url": "games/job-detective-tablica.html",
-      "source": "Zachowana gra GMorning!English",
-      "assetBytes": 463764,
-      "thumbnail": "assets/game-previews/job-detective-tablica.jpg",
-      "thumbnailAlt": "Job Detective — wskazówki i karty zawodów",
-      "thumbnailWidth": 1280,
-      "thumbnailHeight": 800
     },
     {
       "id": "ubrania-to-be",
