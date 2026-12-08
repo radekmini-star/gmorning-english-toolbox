@@ -62,7 +62,9 @@
   function addGames(games) {
     (games || []).forEach(g => {
       if (!g.title || !/^games\/[a-z0-9-]+\.html$/.test(g.url || '')) return;
-      addDoc({id:`game:${g.id}`,type:'game',title:g.title,description:g.description || '',meta:[gradesLabel(g.grades),g.level,'Otwiera się w nowej karcie'].filter(Boolean).join(' · '),url:g.url,external:true,action:'Otwórz grę'}, [g.topics,'gra gry game games zabawa']);
+      const thumbnail = /^assets\/game-previews\/[a-z0-9-]+\.(?:jpg|jpeg|webp|png)$/.test(g.thumbnail || '') ? g.thumbnail : null;
+      const dimension = (value, fallback) => Number.isInteger(value) && value > 0 && value <= 4096 ? value : fallback;
+      addDoc({id:`game:${g.id}`,type:'game',title:g.title,description:g.description || '',meta:[gradesLabel(g.grades),g.level,'Otwiera się w nowej karcie'].filter(Boolean).join(' · '),url:g.url,external:true,action:'Otwórz grę',thumbnail,thumbnailAlt:typeof g.thumbnailAlt === 'string' && g.thumbnailAlt.trim() ? g.thumbnailAlt : `Podgląd gry ${g.title}`,thumbnailWidth:dimension(g.thumbnailWidth,1280),thumbnailHeight:dimension(g.thumbnailHeight,800)}, [g.topics,'gra gry game games zabawa']);
     });
   }
   const TOOLS = [
@@ -115,8 +117,67 @@
       location.hash = hash;
     }
   }
+  let previewDialog, previewOpener;
+  function getPreviewDialog() {
+    if (previewDialog) return previewDialog;
+    const dialog = el('dialog','game-preview-dialog');
+    dialog.id = 'gamePreviewDialog';
+    dialog.setAttribute('aria-labelledby','gamePreviewTitle');
+    dialog.setAttribute('aria-describedby','gamePreviewNote');
+    const header = el('div','game-preview-header');
+    const heading = el('h2',''); heading.id = 'gamePreviewTitle';
+    const close = el('button','game-preview-close','Zamknij ×'); close.type = 'button';
+    close.setAttribute('aria-label','Zamknij podgląd gry');
+    close.addEventListener('click',()=>dialog.close());
+    header.append(heading,close);
+    const picture = el('img','game-preview-large'); picture.id = 'gamePreviewImage'; picture.decoding = 'async';
+    const failed = el('p','game-preview-unavailable','Podgląd jest chwilowo niedostępny. Możesz otworzyć grę poniżej.');
+    failed.id = 'gamePreviewUnavailable'; failed.hidden = true;
+    picture.addEventListener('error',()=>{picture.hidden=true;failed.hidden=false;});
+    const footer = el('div','game-preview-footer');
+    const note = el('p','','Rzeczywisty widok gry. Otwórz ją, aby rozpocząć zabawę.'); note.id = 'gamePreviewNote';
+    const open = el('a','game-preview-open','Otwórz grę'); open.id = 'gamePreviewOpen'; open.target = '_blank'; open.rel = 'noopener noreferrer';
+    footer.append(note,open); dialog.append(header,picture,failed,footer);
+    dialog.addEventListener('close',()=>{
+      document.body.classList.remove('game-preview-is-open');
+      if (previewOpener?.isConnected) previewOpener.focus({preventScroll:true});
+      previewOpener=null;
+    });
+    dialog.addEventListener('click',event=>{
+      if(event.target!==dialog)return;
+      const bounds=dialog.getBoundingClientRect();
+      if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+    });
+    document.body.append(dialog); previewDialog=dialog; return dialog;
+  }
+  function showGamePreview(item, opener) {
+    const dialog=getPreviewDialog();
+    if(typeof dialog.showModal!=='function'){window.open(item.url,'_blank','noopener,noreferrer');return;}
+    previewOpener=opener;
+    $('gamePreviewTitle').textContent=item.title;
+    const image=$('gamePreviewImage');image.hidden=false;image.alt=item.thumbnailAlt;image.width=item.thumbnailWidth;image.height=item.thumbnailHeight;
+    $('gamePreviewUnavailable').hidden=true;
+    const open=$('gamePreviewOpen');open.href=item.url;open.setAttribute('aria-label',`Otwórz grę ${item.title} (nowa karta)`);
+    image.src=item.thumbnail;
+    dialog.showModal();document.body.classList.add('game-preview-is-open');
+    dialog.querySelector('.game-preview-close').focus({preventScroll:true});
+  }
+  function gameThumbnail(item) {
+    const button=el('button','game-thumbnail');button.type='button';
+    button.setAttribute('aria-label',`Powiększ podgląd: ${item.title}`);button.setAttribute('aria-haspopup','dialog');
+    const image=el('img','');image.alt=item.thumbnailAlt;image.width=item.thumbnailWidth;image.height=item.thumbnailHeight;image.loading='lazy';image.decoding='async';
+    const label=el('span','game-thumbnail-label','Powiększ podgląd');
+    const unavailable=el('span','game-thumbnail-fallback');unavailable.hidden=true;
+    unavailable.append(el('strong','',item.title),el('span','','Podgląd chwilowo niedostępny'));
+    image.addEventListener('error',()=>{image.hidden=true;label.hidden=true;unavailable.hidden=false;button.disabled=true;button.classList.add('is-unavailable');button.setAttribute('aria-label',`Podgląd gry ${item.title} jest chwilowo niedostępny`);});
+    image.src=item.thumbnail;
+    button.append(image,label,unavailable);
+    button.addEventListener('click',()=>showGamePreview(item,button));
+    return button;
+  }
   function card(item) {
     const article=el('article','search-result');article.dataset.kind=item.type;
+    if(item.type==='game'&&item.thumbnail){article.classList.add('has-game-thumbnail');article.append(gameThumbnail(item));}
     const badges=el('div','search-result-badges'),badge=el('span','search-result-kind',TYPE_LABELS[item.type]);badge.dataset.kind=item.type;badges.append(badge);
     if(item.free)badges.append(el('span','search-result-extra',item.download?'Freebie':'Darmowy'));
     article.append(badges,el('h2','',item.title));
@@ -153,7 +214,7 @@
     const isGames=route==='gry';
     $('searchEyebrow').textContent=isGames?'CZAS NA WSPÓLNĄ ZABAWĘ':'JEDNO HASŁO, WIELE POMYSŁÓW';
     $('searchHeading').textContent=isGames?'Gry na dobrą lekcję.':'Szukaj w Lesson Studio.';
-    $('searchIntro').textContent=isGames?'Wybierz grę i otwórz ją w nowej karcie. Możesz szukać także po temacie lub klasie.':'Materiały, gry, speaking i narzędzia. Wpisz temat, podręcznik albo pomysł na lekcję.';
+    $('searchIntro').textContent=isGames?'Zobacz, jak wyglądają gry. Kliknij miniaturę, aby powiększyć podgląd, lub otwórz grę w nowej karcie. Szukaj po temacie lub klasie.':'Materiały, gry, speaking i narzędzia. Wpisz temat, podręcznik albo pomysł na lekcję.';
   }
   function syncFromHash() {
     const route=getRoute();if(!['szukaj','gry'].includes(route))return;
@@ -175,6 +236,7 @@
   $('searchMore').addEventListener('click',()=>{limit+=PAGE_SIZE;render();});
   window.addEventListener('gmorning:page',syncFromHash);
   window.addEventListener('hashchange',syncFromHash);
+  window.addEventListener('hashchange',()=>{if(previewDialog?.open)previewDialog.close();});
 
   addTools();syncFromHash();
   const sources=[

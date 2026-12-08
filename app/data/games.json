@@ -1,6 +1,55 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "games": [
+    {
+      "id": "e8-challenge",
+      "title": "E8 Challenge – egzaminacyjna gra drużynowa",
+      "description": "30 autorskich zadań dla klas 7–8: reakcje, czytanie, gramatyka i słownictwo, luki, transformacje, mediacja oraz pisanie. 2–3 drużyny, punktacja, wyjaśnienia, minutnik i zapis postępu. Bez słuchania.",
+      "grades": [
+        "7",
+        "8"
+      ],
+      "level": "A2 / A2+",
+      "topics": [
+        "E8",
+        "egzamin ósmoklasisty",
+        "egzaminacyjny",
+        "klasy 7–8",
+        "reakcje językowe",
+        "funkcje językowe",
+        "czytanie",
+        "reading",
+        "gramatyka",
+        "grammar",
+        "słownictwo",
+        "vocabulary",
+        "luki",
+        "transformacje",
+        "tłumaczenie",
+        "mediacja",
+        "pisanie",
+        "writing",
+        "e-mail",
+        "blog",
+        "Past Simple",
+        "Past Continuous",
+        "first conditional",
+        "going to",
+        "podróżowanie",
+        "travel",
+        "praca w drużynach",
+        "drużyny",
+        "punkty",
+        "bez słuchania"
+      ],
+      "url": "games/e8-challenge.html",
+      "source": "GMorning!English – autorskie zadania inspirowane zakresem banku units.json",
+      "assetBytes": 141657,
+      "thumbnail": "assets/game-previews/e8-challenge.jpg",
+      "thumbnailAlt": "E8 Challenge — zadanie egzaminacyjne i wyniki drużyn",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
+    },
     {
       "id": "weather-play",
       "title": "Weather Play – What’s the weather like?",
@@ -26,7 +75,11 @@
       ],
       "url": "games/weather-play.html",
       "source": "GMorning!English",
-      "assetBytes": 1364758
+      "assetBytes": 1364758,
+      "thumbnail": "assets/game-previews/weather-play.jpg",
+      "thumbnailAlt": "Weather Play — zadanie z ilustracjami pogody",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "verb-spin",
@@ -44,7 +97,11 @@
       ],
       "url": "games/verb-spin.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 6827
+      "assetBytes": 6827,
+      "thumbnail": "assets/game-previews/verb-spin.jpg",
+      "thumbnailAlt": "Verb Spin — koło czasowników i wylosowane zadanie",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "zoo-adventure",
@@ -65,7 +122,11 @@
       ],
       "url": "games/zoo-adventure.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 13814
+      "assetBytes": 13814,
+      "thumbnail": "assets/game-previews/zoo-adventure.jpg",
+      "thumbnailAlt": "Zoo Adventure — wybór zwierzęcia w quizie",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 1121
     },
     {
       "id": "teddys-playroom",
@@ -84,7 +145,11 @@
       ],
       "url": "games/teddys-playroom.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 17823
+      "assetBytes": 17823,
+      "thumbnail": "assets/game-previews/teddys-playroom.jpg",
+      "thumbnailAlt": "Teddy’s Playroom — układanie misia z części ciała",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 838
     },
     {
       "id": "school-objects",
@@ -103,7 +168,11 @@
       ],
       "url": "games/school-objects.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 57087
+      "assetBytes": 57087,
+      "thumbnail": "assets/game-previews/school-objects.jpg",
+      "thumbnailAlt": "School Objects Master — pakowanie plecaka i przybory szkolne",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 920
     },
     {
       "id": "whats-the-time",
@@ -124,7 +193,11 @@
       ],
       "url": "games/whats-the-time.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 26289
+      "assetBytes": 26289,
+      "thumbnail": "assets/game-previews/whats-the-time.jpg",
+      "thumbnailAlt": "What’s the time? — zegar i odpowiedzi w quizie",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "winter-talk",
@@ -148,7 +221,11 @@
       ],
       "url": "games/winter-talk.html",
       "source": "Gra GMorning!English przekazana przez autora",
-      "assetBytes": 1534681
+      "assetBytes": 1534681,
+      "thumbnail": "assets/game-previews/winter-talk.jpg",
+      "thumbnailAlt": "Winter Talk — zimowa ilustracja i pytanie do rozmowy",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 805
     },
     {
       "id": "family-and-friends",
@@ -174,7 +251,11 @@
       ],
       "url": "games/family-and-friends.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 8607
+      "assetBytes": 8607,
+      "thumbnail": "assets/game-previews/family-and-friends.jpg",
+      "thumbnailAlt": "Family & Friends — pytanie i tablica wyników drużyn",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 950
     },
     {
       "id": "the-missing-trophy",
@@ -199,7 +280,11 @@
       ],
       "url": "games/the-missing-trophy.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 18546
+      "assetBytes": 18546,
+      "thumbnail": "assets/game-previews/the-missing-trophy.jpg",
+      "thumbnailAlt": "The Missing Trophy — fragment śledztwa i zadanie",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 1007
     },
     {
       "id": "animal-parade",
@@ -223,7 +308,11 @@
       ],
       "url": "games/animal-parade.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 2145050
+      "assetBytes": 2145050,
+      "thumbnail": "assets/game-previews/animal-parade.jpg",
+      "thumbnailAlt": "Animal Parade — ilustracje zwierząt i wybór zabawy",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 846
     },
     {
       "id": "room-detectives",
@@ -249,7 +338,11 @@
       ],
       "url": "games/room-detectives.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 247213
+      "assetBytes": 247213,
+      "thumbnail": "assets/game-previews/room-detectives.jpg",
+      "thumbnailAlt": "Room Detectives — obrazki mebli i zadanie dla drużyn",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "house-hero",
@@ -269,7 +362,11 @@
       "level": "A2",
       "url": "games/house-hero.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 457716
+      "assetBytes": 457716,
+      "thumbnail": "assets/game-previews/house-hero.jpg",
+      "thumbnailAlt": "House Hero — quiz gramatyczny z odpowiedziami",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 858
     },
     {
       "id": "job-detective",
@@ -291,7 +388,11 @@
       "level": "A1+/A2",
       "url": "games/job-detective.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 448731
+      "assetBytes": 448731,
+      "thumbnail": "assets/game-previews/job-detective.jpg",
+      "thumbnailAlt": "Job Detective — pytania i karty zawodów",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "supermarket-grammar-hero",
@@ -316,7 +417,11 @@
       "level": "A2",
       "url": "games/supermarket-grammar-hero.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 486994
+      "assetBytes": 486994,
+      "thumbnail": "assets/game-previews/supermarket-grammar-hero.jpg",
+      "thumbnailAlt": "Supermarket Grammar Hero — sortowanie produktów",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 906
     },
     {
       "id": "friendship-speaking-a1",
@@ -338,7 +443,11 @@
       "level": "A1",
       "url": "games/friendship-speaking-a1.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 452323
+      "assetBytes": 452323,
+      "thumbnail": "assets/game-previews/friendship-speaking-a1.jpg",
+      "thumbnailAlt": "Friends & Classmates — karta do rozmowy o przyjaźni",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "time-titans",
@@ -359,7 +468,11 @@
       "level": "A2",
       "url": "games/time-titans.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 492112
+      "assetBytes": 492112,
+      "thumbnail": "assets/game-previews/time-titans.jpg",
+      "thumbnailAlt": "Time Titans — zadanie z czasami i wyniki drużyn",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "to-be-superstars",
@@ -379,7 +492,11 @@
       "level": "A1",
       "url": "games/to-be-superstars.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 462049
+      "assetBytes": 462049,
+      "thumbnail": "assets/game-previews/to-be-superstars.jpg",
+      "thumbnailAlt": "To Be Superstars — quiz z formami am, is, are",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 853
     },
     {
       "id": "globe-agent",
@@ -401,7 +518,11 @@
       "level": "A1+",
       "url": "games/globe-agent.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 466960
+      "assetBytes": 466960,
+      "thumbnail": "assets/game-previews/globe-agent.jpg",
+      "thumbnailAlt": "Globe Agent — dopasowywanie krajów do narodowości",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 844
     },
     {
       "id": "seasons-clothes",
@@ -425,7 +546,11 @@
       ],
       "url": "games/seasons-clothes.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 482547
+      "assetBytes": 482547,
+      "thumbnail": "assets/game-previews/seasons-clothes.jpg",
+      "thumbnailAlt": "Seasons & Clothes — ubieranie misia na pogodę",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 842
     },
     {
       "id": "job-detective-tablica",
@@ -448,7 +573,11 @@
       "level": "A2",
       "url": "games/job-detective-tablica.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 463764
+      "assetBytes": 463764,
+      "thumbnail": "assets/game-previews/job-detective-tablica.jpg",
+      "thumbnailAlt": "Job Detective — wskazówki i karty zawodów",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "ubrania-to-be",
@@ -471,7 +600,11 @@
       "level": "A1",
       "url": "games/ubrania-to-be.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 451415
+      "assetBytes": 451415,
+      "thumbnail": "assets/game-previews/ubrania-to-be.jpg",
+      "thumbnailAlt": "Fashion & To Be Master — kolorowe fiszki ubrań",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 917
     },
     {
       "id": "fluffys-mall",
@@ -494,7 +627,11 @@
       "level": "A2",
       "url": "games/fluffys-mall.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 51942
+      "assetBytes": 51942,
+      "thumbnail": "assets/game-previews/fluffys-mall.jpg",
+      "thumbnailAlt": "Fluffy’s Mall — wybór kolorowych misji językowych",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "friendship-talk-a2",
@@ -516,7 +653,11 @@
       "level": "A2",
       "url": "games/friendship-talk-a2.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 468985
+      "assetBytes": 468985,
+      "thumbnail": "assets/game-previews/friendship-talk-a2.jpg",
+      "thumbnailAlt": "Friendship Talk — koło i pytanie do rozmowy",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
     },
     {
       "id": "classroom-game-hub",
@@ -544,7 +685,11 @@
       ],
       "url": "games/classroom-game-hub.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 6376
+      "assetBytes": 6376,
+      "thumbnail": "assets/game-previews/classroom-game-hub.jpg",
+      "thumbnailAlt": "Cztery gry na lekcję — quiz Word match",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 864
     },
     {
       "id": "classic-language-games",
@@ -579,7 +724,11 @@
       ],
       "url": "games/classic-language-games.html",
       "source": "Dawne aktywności GMorning!English zebrane w jednym zestawie",
-      "assetBytes": 36866
+      "assetBytes": 36866,
+      "thumbnail": "assets/game-previews/classic-language-games.jpg",
+      "thumbnailAlt": "Klasyczne gry — menu siedmiu zabaw językowych",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 802
     }
   ]
 }

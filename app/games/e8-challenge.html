@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="pl" spellcheck="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34365e">
+  <meta name="description" content="E8 Challenge od GMorning!English: 30 autorskich zadań dla klas 7–8, gra drużynowa, wyjaśnienia i trening egzaminacyjny bez słuchania.">
+  <title>E8 Challenge · GMorning!English</title>
+  <style>/* GMorning!English · E8 Challenge · self-contained screen styles */
+:root {
+  color-scheme: light;
+  --navy: #34365e;
+  --navy-hover: #282a4d;
+  --ink: #202a43;
+  --muted: #555b70;
+  --paper: #fff;
+  --cream: #fcfbf7;
+  --sky: #e8f3fc;
+  --sage: #eef4ef;
+  --yellow: #fff2c7;
+  --lavender: #f0effc;
+  --line: #dedfe7;
+  --field-line: #959bb0;
+  --good: #285d48;
+  --warning: #795717;
+  --error: #943b3e;
+  --radius: 24px;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+html { min-width: 280px; scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-size: 1rem; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; }
+button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, textarea, summary { touch-action: manipulation; }
+button { min-height: 44px; padding: 10px 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--navy); font-weight: 700; line-height: 1.3; cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s, transform .15s; }
+button:hover { background: var(--lavender); border-color: #b6b8d0; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+button.primary, .primary { background: var(--navy); color: white; border-color: var(--navy); }
+button.primary:hover, .primary:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
+button.secondary, .secondary { background: white; border-color: #bfc2d2; color: var(--navy); }
+button.secondary:hover, .secondary:hover { background: var(--lavender); border-color: var(--navy); }
+button.quiet, .quiet { background: transparent; border-color: transparent; color: var(--navy); }
+button.quiet:hover, .quiet:hover { background: var(--lavender); }
+button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: white; }
+a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #536eaf; outline-offset: 4px; }
+input, textarea, select { min-width: 0; max-width: 100%; border: 1px solid var(--field-line); border-radius: 10px; background: white; color: var(--ink); accent-color: var(--navy); }
+input:not([type='checkbox']):not([type='radio']), select { width: 100%; min-height: 46px; padding: 10px 12px; }
+input[type='checkbox'], input[type='radio'] { width: 20px; height: 20px; flex: 0 0 20px; margin: 0; cursor: pointer; }
+textarea { display: block; width: 100%; padding: 15px; line-height: 1.6; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #71768a; opacity: 1; }
+input[readonly], textarea[readonly] { background: #f6f7fa; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { line-height: 1.15; }
+h2 { color: var(--navy); font-size: 1.75rem; letter-spacing: -.035em; }
+h3 { font-size: 1rem; }
+img { display: block; max-width: 100%; height: auto; }
+strong { font-weight: 700; }
+small, .small { font-size: .82rem; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+.skip-link { position: fixed; top: 10px; left: 16px; z-index: 20; padding: 12px 20px; border: 2px solid var(--navy); border-radius: 12px; background: white; clip-path: inset(50%); transform: translateY(-180%); font-weight: 700; }
+.skip-link:focus { transform: translateY(0); clip-path: none; }
+
+/* A small, recognisable masthead. */
+.site-header { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-sun { width: 46px; height: 46px; flex-shrink: 0; mix-blend-mode: multiply; }
+.brand-wordmark { display: flex; flex-direction: column; }
+.brand-wordmark > strong { color: var(--navy); font-size: 1.12rem; line-height: 1.25; letter-spacing: -.05em; }
+.brand-wordmark > strong > span { color: #866325; }
+.brand-wordmark > span { margin-top: 3px; color: var(--muted); font-size: .72rem; letter-spacing: .01em; }
+.header-actions { display: flex; gap: 6px; align-items: center; }
+.header-actions button { padding: 10px 14px; font-size: .85rem; }
+main { width: min(1192px, calc(100% - 48px)); margin: 12px auto 0; }
+main:focus:not(:focus-visible) { outline: none; }
+.notice { margin-bottom: 20px; padding: 15px 20px; border: 1px solid #cadced; border-radius: 14px; background: var(--sky); }
+.notice.is-error, .notice[data-error='true'] { border-color: #deb5b7; background: #fcf0ef; color: var(--error); }
+.empty-note { padding: 18px 22px; background: var(--yellow); border: 1px solid #e6d69d; border-radius: 14px; color: var(--ink); }
+.eyebrow { color: var(--navy); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; line-height: 1.5; }
+
+/* Welcome and teacher setup. */
+.setup-layout { display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); gap: 22px; align-items: stretch; }
+.hero-panel { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 39px 38px 31px; border: 1px solid #d6e5f1; border-radius: 28px; background: var(--sky); }
+.hero-panel::after { content: ''; position: absolute; z-index: 0; width: 180px; height: 180px; border: 1px solid #caddec; border-radius: 50%; left: -90px; top: 240px; pointer-events: none; }
+.hero-copy, .hero-bottom { position: relative; }
+.hero-title-wrap { position: relative; margin-top: 18px; }
+.hero-title-wrap h1 { position: relative; z-index: 1; color: var(--navy); letter-spacing: -.07em; font-weight: 900; }
+.hero-e8 { display: block; width: fit-content; font-size: clamp(5.5rem, 8.3vw, 7rem); line-height: .96; letter-spacing: -.075em; }
+.hero-challenge { display: block; margin-top: 3px; font-size: clamp(2.6rem, 4.65vw, 4rem); line-height: 1.05; letter-spacing: -.07em; }
+.title-dot { color: #aa7f31; }
+.hero-cap { position: absolute; width: 145px; top: -1px; right: 12px; mix-blend-mode: multiply; transform: rotate(7deg); }
+.hero-lead { margin-top: 26px; font-weight: 700; font-size: 1.15rem; color: var(--navy); }
+.hero-description { max-width: 360px; margin-top: 10px; color: #43536b; font-size: .99rem; line-height: 1.65; }
+.hero-pills { margin-top: 21px; display: flex; gap: 7px; flex-wrap: wrap; }
+.hero-pills > span { padding: 5px 10px; background: #fff9; border: 1px solid #cfdeec; border-radius: 20px; color: #3e526a; font-size: .7rem; font-weight: 700; }
+.hero-bottom { margin-top: 36px; }
+.hero-note { margin: 0 0 24px; font-size: .82rem; line-height: 1.6; color: #45566d; }
+.hero-note strong { color: var(--navy); }
+.hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 23px; border-top: 1px solid #c8dbea; }
+.hero-facts > div { display: flex; flex-direction: column; gap: 1px; padding-left: 17px; border-left: 1px solid #c8dbea; }
+.hero-facts > div:first-child { padding-left: 0; border-left: 0; }
+.hero-facts strong { color: var(--navy); font-size: 1.85rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.15; }
+.hero-facts span { margin-top: 3px; font-size: .73rem; color: #45566d; }
+.setup-card { padding: 29px 30px 22px; border: 1px solid var(--line); border-radius: 28px; background: white; box-shadow: 0 3px 0 #34365e04; }
+.setup-heading h2 { margin-top: 5px; font-size: 2rem; }
+.setup-heading > p:last-child { margin-top: 6px; font-size: .86rem; color: var(--muted); }
+#setup-form { margin-top: 22px; }
+.setup-section-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 13px; }
+.setup-section-title h3, .step-heading { display: flex; align-items: center; gap: 8px; color: var(--navy); font-size: .91rem; font-weight: 700; }
+.step-index { display: inline-flex; width: 25px; height: 25px; align-items: center; justify-content: center; border-radius: 50%; background: var(--lavender); color: var(--navy); font-size: .63rem; font-weight: 700; flex-shrink: 0; }
+.team-count-control { display: flex; align-items: center; gap: 8px; }
+.team-count-control label { color: var(--muted); font-size: .72rem; }
+.team-count-control select { min-height: 44px; width: auto; max-width: 140px; padding: 9px 26px 9px 10px; font-size: .79rem; border-color: #c7c9d6; }
+.team-fields, #team-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 12px; }
+.team-field { min-width: 0; }
+.team-field label { display: block; color: var(--muted); font-size: .72rem; margin-bottom: 5px; }
+label.team-field > span { display: block; color: var(--muted); font-size: .72rem; margin-bottom: 5px; }
+.team-field input { border-color: #b9bece; font-size: .86rem; }
+.session-fieldset { margin-top: 21px; }
+.session-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+.session-option { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 115px; padding: 15px 11px 12px; border: 1px solid #d5d8e2; border-radius: 14px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.session-option:hover { background: #faf9ff; border-color: #9298ba; }
+.session-option input { position: absolute; right: 11px; top: 12px; width: 16px; height: 16px; }
+.session-option:has(input:checked) { background: var(--lavender); border: 2px solid var(--navy); padding: 14px 10px 11px; }
+.session-option:has(input:checked) input { right: 10px; top: 11px; }
+.session-option:has(input:focus-visible) { outline: 3px solid #536eaf; outline-offset: 4px; }
+.session-number { display: flex; flex-direction: column; align-items: flex-start; font-size: 1.9rem; line-height: 1; color: var(--navy); font-weight: 700; letter-spacing: -.04em; }
+.session-number > span { font-size: .67rem; line-height: 1.4; font-weight: 400; letter-spacing: 0; margin-top: 3px; }
+.session-description { display: block; margin-top: 9px; max-width: 120px; color: #535b71; font-size: .74rem; line-height: 1.4; }
+.timer-setting { display: flex; align-items: center; gap: 11px; padding: 12px 13px; margin-top: 18px; border-radius: 12px; border: 1px solid #e0e6df; background: #f6f8f4; cursor: pointer; }
+.timer-setting > span:nth-child(2) { flex: 1; min-width: 0; }
+.timer-setting strong { display: block; color: var(--navy); font-size: .8rem; }
+.timer-setting small { display: block; font-size: .68rem; line-height: 1.4; color: #526154; margin-top: 3px; }
+.timer-setting .timer-mark { padding-left: 10px; border-left: 1px solid #ced8ca; text-align: center; color: #526154; font-size: .63rem; line-height: 1.4; }
+.start-button { display: flex; justify-content: center; align-items: center; gap: 20px; width: 100%; min-height: 52px; margin-top: 17px; border-radius: 13px; font-size: .98rem; }
+.start-button > span { font-size: 1.4rem; line-height: 1; }
+.setup-note { margin-top: 10px; text-align: center; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+.setup-note strong { color: #4a5067; }
+.rules { margin-top: 16px; padding-top: 12px; border-top: 1px solid #ebecf1; }
+.rules summary { min-height: 44px; display: list-item; padding: 8px 0; color: var(--navy); font-size: .79rem; font-weight: 700; cursor: pointer; }
+.rules summary::marker { color: #858baf; }
+.rules-body { margin-top: 8px; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+.rules-body ol { padding-left: 20px; margin: 0 0 12px; }
+.rules-body li + li { margin-top: 7px; }
+.rules-body p { padding: 12px; background: var(--yellow); border-radius: 10px; color: #68572e; font-size: .75rem; }
+.resume-panel { display: flex; align-items: center; gap: 14px; justify-content: space-between; padding: 14px; margin-top: 19px; border: 1px solid #dacb97; border-radius: 13px; background: #fff9e6; }
+.resume-panel > div { min-width: 0; }
+.resume-panel strong { color: #67562e; font-size: .86rem; }
+.resume-panel p { margin-top: 4px; color: #6a624f; font-size: .75rem; }
+.resume-panel button { flex-shrink: 0; padding: 10px 12px; font-size: .76rem; background: white; }
+
+/* Six quiet tiles, never buttons: the deck is selected in setup. */
+.categories-section { margin-top: 29px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
+.section-heading h2 { font-size: 1.2rem; letter-spacing: -.02em; }
+.section-heading p { color: var(--muted); font-size: .79rem; }
+.category-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.category-tile { min-width: 0; padding: 16px 16px 13px; display: flex; flex-direction: column; border: 1px solid #e1dfd2; border-radius: 17px; background: var(--yellow); }
+.category-tile:nth-child(3n + 2) { background: var(--sky); border-color: #d7e3ed; }
+.category-tile:nth-child(3n) { background: var(--lavender); border-color: #dfdced; }
+.category-tile:nth-child(4) { background: var(--sage); border-color: #dce5dc; }
+.category-number { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #5b6277; font-size: .65rem; font-weight: 700; }
+.category-number > span { font-size: .53rem; letter-spacing: .05em; font-weight: 400; }
+.category-tile h3 { margin-top: 13px; margin-bottom: 12px; min-height: 2.4em; font-size: .91rem; line-height: 1.2; color: var(--navy); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.category-tile p { margin-top: auto; color: var(--muted); font-size: .67rem; }
+
+/* Match view and current team. */
+#scoreboard { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+.team-score { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-width: 0; padding: 17px 22px; background: white; border: 1px solid var(--line); border-radius: 18px; }
+.team-score.is-active { background: var(--sky); border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.team-score:nth-child(2).is-active { background: var(--lavender); }
+.team-score:nth-child(3).is-active { background: var(--yellow); }
+.team-name { display: block; color: var(--navy); font-size: 1rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.team-points { grid-column: 2; grid-row: 1 / span 2; font-size: 2.2rem; line-height: 1; font-weight: 700; letter-spacing: -.05em; color: var(--navy); white-space: nowrap; }
+.team-points small { color: var(--muted); font-size: .75rem; font-weight: 400; letter-spacing: 0; }
+.team-turn { display: block; color: var(--muted); font-size: .7rem; line-height: 1.4; }
+.team-score.is-active .team-turn { color: var(--navy); font-weight: 700; }
+.game-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px 0; }
+.round-state { display: flex; flex: 1; flex-direction: column; gap: 7px; min-width: 120px; max-width: 270px; margin-right: auto; }
+#round-label { color: var(--muted); font-size: .8rem; font-weight: 700; }
+#round-progress { width: 100%; max-width: 270px; height: 6px; overflow: hidden; border: 0; border-radius: 5px; background: #e2e4ed; accent-color: var(--navy); }
+#round-progress::-webkit-progress-bar { background: #e2e4ed; border-radius: 5px; }
+#round-progress::-webkit-progress-value { background: var(--navy); border-radius: 5px; }
+#round-progress::-moz-progress-bar { background: var(--navy); border-radius: 5px; }
+#timer-box { display: flex; align-items: center; gap: 3px; padding: 2px 6px 2px 13px; border: 1px solid #d9deeb; border-radius: 13px; background: white; }
+#timer-display { min-width: 63px; color: var(--navy); font-size: 1.4rem; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.04em; font-weight: 700; }
+#timer-box button { padding: 9px 11px; font-size: .74rem; }
+#timer-box.is-expired, #timer-box.finished, #timer-box.time-up, #timer-box[data-expired='true'] { background: var(--yellow); border-color: #d2bf7b; }
+#timer-box.is-expired #timer-display, #timer-box.finished #timer-display, #timer-box.time-up #timer-display { color: var(--warning); }
+.toolbar-actions { display: flex; gap: 5px; align-items: center; }
+.toolbar-actions button { font-size: .76rem; padding: 10px 12px; }
+
+/* Large exam text with room to read and to answer. */
+#question-card { position: relative; padding: 30px 34px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: 0 4px 0 #34365e04; }
+.task-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; color: var(--muted); font-size: .75rem; font-weight: 700; }
+.task-heading > span:first-child, .category-pill, .task-pill { display: inline-block; padding: 6px 12px; border-radius: 20px; background: var(--lavender); color: var(--navy); font-size: .72rem; font-weight: 700; }
+.task-heading small { font-size: .75rem; font-weight: 400; }
+.task-title h2, h2.task-title { font-size: 1.75rem; letter-spacing: -.03em; line-height: 1.2; }
+.instruction { margin: 12px 0 22px; color: #515a70; font-size: .94rem; line-height: 1.6; white-space: pre-line; }
+.task-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.task-layout > * { min-width: 0; }
+.task-layout > :only-child { grid-column: 1 / -1; }
+.task-layout.single-column, .task-layout.no-source, .task-layout.no-context { grid-template-columns: minmax(0, 1fr); }
+.task-layout.no-context .response-panel { width: 100%; max-width: 860px; }
+.task-meta { color: #636a7c; font-size: .7rem; font-weight: 400; }
+.category-pill[data-category='reading'] { background: var(--sky); }
+.category-pill[data-category='language'] { background: var(--yellow); }
+.category-pill[data-category='gaps'] { background: var(--sage); }
+.category-pill[data-category='writing'] { background: #f7eeea; }
+.source-label { display: block; margin-bottom: 10px; color: #636b7b; font-size: .7rem; line-height: 1.5; text-transform: uppercase; font-weight: 700; letter-spacing: .1em; }
+.source-text { margin: 0; padding: 24px; border: 1px solid #e4dfcd; border-radius: 17px; background: #fffdf5; color: #2e374b; font-size: 1.08rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.source-text p + p { margin-top: 14px; }
+.source-text strong { color: var(--navy); }
+.prompt { margin: 0 0 17px; color: var(--ink); font-size: 1.12rem; font-weight: 700; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answers-form { display: flex; flex-direction: column; min-width: 0; }
+.choices { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.choice { list-style: none; min-width: 0; }
+.choice label, label.choice { display: grid; grid-template-columns: 19px 31px minmax(0, 1fr); align-items: center; gap: 11px; min-height: 62px; padding: 13px 15px; border: 1px solid #cbd0de; border-radius: 13px; background: white; color: var(--ink); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.choice label:hover, label.choice:hover { border-color: #8d95b7; background: #fafaff; }
+.choice label:has(input:checked), label.choice:has(input:checked) { background: var(--lavender); border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.choice label:has(input:focus-visible), label.choice:has(input:focus-visible) { outline: 3px solid #536eaf; outline-offset: 3px; }
+.choice input[type='radio'] { width: 18px; height: 18px; }
+.option-letter { display: flex; align-items: center; justify-content: center; width: 31px; height: 31px; border-radius: 8px; background: #f1f3f7; color: #555e78; font-size: .8rem; font-weight: 700; }
+.choice:has(input:checked) .option-letter { background: var(--navy); color: white; }
+.option-text { font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.field-list { display: grid; gap: 17px; }
+.answer-field { min-width: 0; }
+.answer-field label { display: block; margin-bottom: 7px; font-size: 1rem; font-weight: 700; line-height: 1.5; white-space: pre-wrap; }
+.answer-field input { min-height: 51px !important; font-size: 1.08rem; }
+.answer-field small { display: block; margin-top: 6px; color: var(--muted); font-size: .76rem; }
+.writing-input { min-width: 0; }
+.writing-input label { display: block; margin-bottom: 8px; color: var(--navy); font-size: .93rem; font-weight: 700; }
+label.writing-input > span { display: block; margin-bottom: 8px; color: var(--navy); font-size: .93rem; font-weight: 700; }
+.answers-form .empty-note { margin-top: 13px; padding: 12px 15px; font-size: .8rem; }
+.writing-input textarea, textarea.writing-input { min-height: 235px; font-size: 1.04rem; line-height: 1.7; }
+.word-count { margin-top: 7px; color: var(--muted); text-align: right; font-size: .76rem; }
+.word-count.is-valid, .word-count.in-range { color: var(--good); }
+.word-count.is-warning, .word-count.out-of-range { color: var(--warning); }
+.answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 23px; }
+.answer-actions .primary { min-height: 50px; padding: 13px 23px; font-size: .95rem; }
+.answer-actions .quiet { font-size: .85rem; }
+.answer-actions small { color: var(--muted); font-size: .75rem; }
+
+/* Revealed solution is separate from the learner's card. */
+#feedback-panel { margin-top: 20px; padding: 27px 32px; border: 1px solid #c7d7ca; border-top: 4px solid #89a591; border-radius: 20px; background: var(--sage); }
+.feedback-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+.feedback-top h2, .feedback-top h3 { font-size: 1.35rem; letter-spacing: -.02em; color: var(--navy); }
+.feedback-result { color: var(--good); font-weight: 700; font-size: .95rem; line-height: 1.55; }
+.feedback-result.is-wrong, .feedback-result.incorrect { color: var(--error); }
+.feedback-model { padding: 18px 20px; border: 1px solid #d4dfd5; border-radius: 13px; background: white; color: var(--ink); font-size: 1rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback-model h3, .feedback-explanation h3, .feedback-model h4, .feedback-explanation h4 { color: var(--navy); font-size: .86rem; line-height: 1.5; margin-bottom: 8px; }
+.feedback-model p + p { margin-top: 9px; }
+.feedback-explanation { margin-top: 15px; color: #365341; font-size: .93rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback-explanation ul, .feedback-model ul { margin: 7px 0; padding-left: 22px; }
+.teacher-note { margin-top: 18px; padding: 14px 17px; border: 1px solid #e2d9b8; border-radius: 12px; background: #fff9e7; color: #65532c; font-size: .82rem; line-height: 1.65; white-space: pre-wrap; }
+.score-picker { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.score-picker legend { width: 100%; margin-bottom: 10px; color: var(--navy); font-size: .88rem; font-weight: 700; }
+.score-option label, label.score-option { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 10px 18px; border: 1px solid #aebdae; border-radius: 11px; background: white; color: var(--navy); font-size: .9rem; font-weight: 700; cursor: pointer; }
+.score-option label:has(input:checked), label.score-option:has(input:checked) { background: var(--navy); color: white; border-color: var(--navy); }
+.score-option label:has(input:checked) input, label.score-option:has(input:checked) input { accent-color: white; }
+.score-option label:hover, label.score-option:hover { border-color: var(--navy); }
+.feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.feedback-actions .primary { min-height: 49px; }
+.feedback-actions small { color: var(--muted); font-size: .78rem; }
+.feedback-actions > p { flex: 1; min-width: 200px; color: #4e6254; font-size: .8rem; }
+.field-checks { display: flex; flex-wrap: wrap; gap: 7px 18px; margin: -2px 0 16px; padding: 0; list-style: none; color: #405e49; font-size: .8rem; line-height: 1.6; }
+.field-checks li { max-width: 100%; }
+.rubric { margin-top: 17px; color: #3a5543; font-size: .84rem; line-height: 1.7; }
+.rubric h4 { font-size: .87rem; color: var(--navy); margin-bottom: 7px; }
+.rubric ul { margin: 0; padding-left: 20px; }
+.rubric li + li { margin-top: 5px; }
+.score-help { margin-top: 18px; font-size: .8rem; color: #4e6254; line-height: 1.65; }
+
+/* Results, with a readable review of each task. */
+.summary-hero { padding: 36px; margin-bottom: 22px; text-align: center; background: var(--sky); border: 1px solid #d0e0ec; border-radius: var(--radius); }
+.summary-hero h1, .summary-hero h2 { color: var(--navy); margin: 9px 0 12px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.05em; overflow-wrap: anywhere; }
+.summary-hero p { color: #485a72; max-width: 650px; margin: 0 auto; }
+.summary-hero strong { color: var(--navy); }
+.result-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: white; text-align: left; font-size: .95rem; }
+.result-table th, .result-table td { padding: 15px 18px; border-bottom: 1px solid #e4e6ed; overflow-wrap: anywhere; }
+.result-table th { background: var(--lavender); color: var(--navy); font-size: .78rem; }
+.result-table tr:last-child td { border-bottom: 0; }
+.result-table td:last-child, .result-table th:last-child { text-align: right; }
+.result-table caption { padding: 0 0 12px; text-align: left; color: var(--navy); font-size: 1.1rem; font-weight: 700; }
+.result-table tbody th { background: white; font-size: .9rem; }
+.result-table tbody tr:last-child th { border-bottom: 0; }
+.table-wrap { max-width: 100%; overflow-x: auto; margin-bottom: 18px; border-radius: 15px; }
+#summary-content > h2 { font-size: 1.3rem; margin-top: 29px; margin-bottom: 17px; }
+#summary-content > .empty-note { font-size: .85rem; padding: 15px 19px; }
+.category-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 27px; }
+.category-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 16px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.category-result > span { color: var(--navy); font-size: .83rem; font-weight: 700; }
+.category-result > strong { color: var(--navy); font-size: 1.1rem; }
+.category-result progress { grid-column: 1 / -1; width: 100%; height: 7px; border: 0; border-radius: 6px; overflow: hidden; background: #e4e6ee; accent-color: var(--navy); }
+.category-result progress::-webkit-progress-bar { background: #e4e6ee; border-radius: 6px; }
+.category-result progress::-webkit-progress-value { background: var(--navy); border-radius: 6px; }
+.category-result progress::-moz-progress-bar { background: var(--navy); border-radius: 6px; }
+.summary-actions { display: flex; flex-wrap: wrap; gap: 11px; justify-content: center; margin: 26px 0; }
+.summary-actions button { min-width: 155px; min-height: 49px; }
+.review-list { margin-top: 27px; }
+.review-list > h2 { margin-bottom: 16px; font-size: 1.3rem; }
+.review-list > p { margin-bottom: 18px; color: var(--muted); font-size: .9rem; }
+.review-list details, details.review-entry { margin-top: 11px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+.review-list details > summary, details.review-entry > summary { padding: 16px 19px; color: var(--navy); font-size: .92rem; font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
+.review-list details > summary::marker { color: #8c92ad; }
+.review-list details[open] > summary, details.review-entry[open] > summary { border-bottom: 1px solid #e6e8f0; }
+.review-list details > :not(summary), details.review-entry > :not(summary) { margin: 15px 19px; }
+.review-entry p + p { margin-top: 9px; }
+.review-entry { overflow-wrap: anywhere; }
+.review-entry summary > strong { float: right; margin-left: 15px; white-space: nowrap; }
+.review-entry summary > span > small { color: #616b80; font-size: .78rem; font-weight: 400; }
+.review-body { color: var(--ink); font-size: .94rem; }
+.review-body > h4 { margin: 20px 0 9px; color: var(--navy); font-size: .87rem; }
+.review-body > .prompt { margin-top: 17px; }
+.review-body > .source-text { font-size: .96rem; }
+.progress-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.progress-dots > span { width: 8px; height: 8px; border-radius: 50%; background: #dce0e8; }
+.progress-dots > .done { background: var(--navy); }
+
+.site-footer { display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; width: min(1192px, calc(100% - 48px)); margin: 29px auto 0; padding: 17px 0 24px; border-top: 1px solid #e3e3e9; color: #656a7b; font-size: .7rem; }
+.site-footer a { min-height: 30px; color: #525974; font-weight: 700; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer p > span { margin: 0 5px; }
+dialog { width: min(460px, calc(100% - 32px)); padding: 28px; border: 1px solid #c8cbd8; border-radius: 22px; color: var(--ink); background: white; box-shadow: 0 20px 70px #171a3540; }
+dialog:not([open]) { display: none; }
+dialog::backdrop { background: #202a4380; backdrop-filter: blur(3px); }
+dialog h2 { font-size: 1.5rem; }
+dialog p { margin-top: 14px; line-height: 1.7; color: var(--muted); }
+.dialog-actions { margin-top: 24px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+/* Projector / interactive board mode: same layout, larger teaching text. */
+body.board-mode { font-size: 18px; }
+.board-mode main, .board-mode .site-footer { width: min(1380px, calc(100% - 44px)); }
+.board-mode .site-header { max-width: 1428px; }
+.board-mode .team-name { font-size: 1.15rem; }
+.board-mode .team-turn { font-size: .84rem; }
+.board-mode .team-points { font-size: 2.6rem; }
+.board-mode .instruction { font-size: 1.12rem; }
+.board-mode .task-title h2, .board-mode h2.task-title { font-size: 2rem; }
+.board-mode .source-text { font-size: 1.32rem; line-height: 1.7; }
+.board-mode .prompt { font-size: 1.3rem; }
+.board-mode .option-text { font-size: 1.25rem; }
+.board-mode .answer-field label, .board-mode .feedback-model { font-size: 1.18rem; }
+.board-mode .answer-field input, .board-mode .writing-input textarea, .board-mode textarea.writing-input { font-size: 1.3rem; }
+.board-mode .feedback-explanation { font-size: 1.1rem; }
+.board-mode .teacher-note { font-size: .95rem; }
+.board-mode .task-heading, .board-mode .task-heading > span:first-child { font-size: .85rem; }
+
+@media (min-width: 1360px) {
+  .hero-panel { padding-right: 40px; padding-left: 40px; }
+  .hero-challenge { font-size: 4.1rem; }
+}
+@media (max-width: 1050px) {
+  .hero-panel { padding: 33px 28px 27px; }
+  .hero-cap { width: 125px; right: -2px; top: 0; }
+  .hero-e8 { font-size: 5.8rem; }
+  .hero-challenge { font-size: 3.2rem; }
+  .setup-card { padding: 25px 24px 20px; }
+  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .category-tile { padding: 14px 18px; }
+  .category-tile h3 { min-height: 1.2em; }
+  .category-tile h3 br { display: none; }
+  .game-toolbar { gap: 10px; }
+  .round-state { min-width: 180px; max-width: none; }
+  .toolbar-actions { margin-left: auto; }
+  #question-card { padding: 26px; }
+  .task-layout { gap: 20px; }
+}
+@media (max-width: 800px) {
+  .site-header { padding: 15px 20px; gap: 10px; }
+  main { width: calc(100% - 40px); margin-top: 10px; }
+  .setup-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero-panel { padding: 30px; }
+  .hero-title-wrap { max-width: 450px; }
+  .hero-e8 { font-size: 5.9rem; }
+  .hero-challenge { font-size: 3.75rem; }
+  .hero-cap { width: 130px; right: 25px; }
+  .hero-description { max-width: 465px; }
+  .hero-bottom { margin-top: 25px; }
+  .hero-note { margin-bottom: 20px; }
+  .hero-facts { max-width: 430px; padding-top: 20px; }
+  .setup-card { padding: 27px 30px 20px; }
+  .session-option { min-height: 119px; padding: 16px; }
+  .session-option:has(input:checked) { padding: 15px; }
+  .session-description { font-size: .75rem; }
+  .timer-setting small { font-size: .75rem; }
+  .setup-note { font-size: .72rem; }
+  .rules summary { font-size: .8rem; min-height: 44px; }
+  .task-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .source-text { padding: 21px; }
+  .source-label { margin-bottom: 8px; }
+  #scoreboard { gap: 10px; }
+  .team-score { padding: 14px 16px; gap: 5px 10px; }
+  .team-name { font-size: .91rem; }
+  .team-points { font-size: 2rem; }
+  #feedback-panel { padding: 24px; }
+  .site-footer { width: calc(100% - 40px); }
+  .board-mode .task-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .site-header { padding: 13px 16px 10px; flex-wrap: wrap; align-items: center; row-gap: 12px; }
+  .brand { gap: 8px; }
+  .brand-sun { width: 39px; height: 39px; }
+  .brand-wordmark > strong { font-size: 1.08rem; }
+  .brand-wordmark > span { font-size: .64rem; }
+  .header-actions { gap: 5px; width: 100%; justify-content: flex-end; padding-top: 9px; border-top: 1px solid #e8e8ed; }
+  .header-actions button { font-size: .75rem; min-height: 44px; padding: 10px 13px; }
+  main { width: calc(100% - 28px); margin-top: 6px; }
+  .hero-panel { padding: 26px 24px 24px; border-radius: 23px; }
+  .eyebrow { font-size: .64rem; letter-spacing: .12em; }
+  .hero-title-wrap { margin-top: 19px; }
+  .hero-e8 { font-size: 5rem; }
+  .hero-challenge { font-size: clamp(2.5rem, 11vw, 3.65rem); }
+  .hero-cap { width: 109px; top: -3px; right: 12px; }
+  .hero-lead { margin-top: 24px; font-size: 1.05rem; }
+  .hero-description { font-size: .91rem; line-height: 1.65; }
+  .hero-pills { margin-top: 17px; gap: 6px; }
+  .hero-pills > span { padding: 4px 8px; font-size: .62rem; }
+  .hero-bottom { margin-top: 28px; }
+  .hero-note { font-size: .76rem; margin-bottom: 22px; }
+  .hero-facts { padding-top: 20px; }
+  .hero-facts > div { padding-left: 11px; }
+  .hero-facts strong { font-size: 1.65rem; }
+  .hero-facts span { font-size: .71rem; }
+  .setup-card { padding: 24px 19px 17px; border-radius: 23px; }
+  .setup-heading h2 { font-size: 1.8rem; }
+  .setup-heading > p:last-child { font-size: .82rem; }
+  .team-count-control label { display: none; }
+  .team-count-control select { max-width: 120px; font-size: .75rem; }
+  .team-fields, #team-fields { grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 9px; }
+  .team-field label { font-size: .7rem; }
+  .team-field input { padding: 10px !important; font-size: .81rem; }
+  .session-options { gap: 7px; }
+  .session-option { min-height: 131px; padding: 14px 9px 10px; }
+  .session-option:has(input:checked) { padding: 13px 8px 9px; }
+  .session-option input { top: 11px; right: 9px; width: 16px; height: 16px; }
+  .session-option:has(input:checked) input { top: 10px; right: 8px; }
+  .session-number { font-size: 1.7rem; }
+  .session-description { margin-top: 9px; font-size: .74rem; line-height: 1.4; }
+  .timer-setting { padding: 13px 11px; gap: 10px; }
+  .timer-setting small { font-size: .68rem; }
+  .timer-setting .timer-mark { display: none; }
+  .setup-note { font-size: .72rem; }
+  .rules summary { font-size: .79rem; }
+  .resume-panel { flex-wrap: wrap; }
+  .resume-panel button { width: 100%; }
+  .categories-section { margin-top: 26px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 5px; margin: 0 4px 14px; }
+  .section-heading h2 { font-size: 1.12rem; }
+  .section-heading p { font-size: .74rem; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .category-tile { padding: 14px 16px; min-height: 121px; border-radius: 15px; }
+  .category-tile h3 { margin-top: 12px; font-size: .91rem; }
+  .category-tile h3 br { display: initial; }
+  .category-number > span { font-size: .53rem; }
+  #scoreboard { gap: 7px; }
+  .team-score { padding: 12px 11px; gap: 7px; grid-template-columns: minmax(0, 1fr); border-radius: 13px; }
+  .team-name { font-size: .79rem; min-height: 2.6em; }
+  .team-points { grid-column: auto; grid-row: auto; font-size: 1.8rem; }
+  .team-turn { font-size: .63rem; min-height: 2.6em; }
+  .team-points small { font-size: .65rem; }
+  .game-toolbar { padding: 15px 0; gap: 10px; }
+  .round-state { min-width: 95px; max-width: 130px; }
+  #round-label { font-size: .7rem; }
+  #timer-box { padding: 2px 4px 2px 9px; }
+  #timer-display { font-size: 1.2rem; min-width: 51px; }
+  #timer-box button { padding: 8px; font-size: .65rem; min-width: 44px; }
+  .toolbar-actions { width: 100%; justify-content: flex-end; padding-top: 1px; gap: 8px; }
+  .toolbar-actions button { font-size: .73rem; }
+  #question-card { padding: 21px 19px 23px; border-radius: 20px; }
+  .task-heading { gap: 8px; font-size: .64rem; }
+  .task-heading > span:first-child, .category-pill, .task-pill { padding: 5px 9px; font-size: .64rem; }
+  .task-title h2, h2.task-title { font-size: 1.42rem; line-height: 1.25; }
+  .instruction { margin: 12px 0 18px; font-size: .87rem; }
+  .source-text { padding: 17px; border-radius: 12px; font-size: 1rem; line-height: 1.75; }
+  .source-label { font-size: .65rem; }
+  .prompt { font-size: 1.03rem; }
+  .choice label, label.choice { gap: 9px; grid-template-columns: 17px 27px minmax(0, 1fr); min-height: 60px; padding: 12px 11px; }
+  .choice input[type='radio'] { width: 17px; height: 17px; }
+  .option-letter { width: 27px; height: 29px; font-size: .75rem; }
+  .option-text { font-size: .95rem; }
+  .answer-actions { gap: 8px; margin-top: 20px; }
+  .answer-actions .primary { width: 100%; font-size: .91rem; padding: 12px 16px; }
+  .answer-actions .quiet { width: 100%; font-size: .77rem; }
+  .answer-field label { font-size: .95rem; }
+  .answer-field input { font-size: 1rem; }
+  .writing-input textarea, textarea.writing-input { min-height: 240px; font-size: 1rem; }
+  #feedback-panel { margin-top: 15px; padding: 22px 18px; border-radius: 18px; }
+  .feedback-top { gap: 9px; }
+  .feedback-top h2, .feedback-top h3 { font-size: 1.2rem; }
+  .feedback-result { font-size: .88rem; }
+  .feedback-model { padding: 15px; font-size: .95rem; }
+  .feedback-explanation { font-size: .87rem; }
+  .teacher-note { padding: 13px; font-size: .76rem; }
+  .score-picker { gap: 7px; }
+  .score-option { flex: 1; }
+  .score-option label, label.score-option { min-height: 48px; padding: 10px; gap: 6px; font-size: .78rem; }
+  .score-option input { width: 17px; height: 17px; flex-basis: 17px; }
+  .feedback-actions > button { width: 100%; }
+  .summary-hero { padding: 27px 20px; }
+  .summary-hero h1, .summary-hero h2 { font-size: 2rem; }
+  .summary-hero p { font-size: .87rem; }
+  .result-table { font-size: .85rem; }
+  .result-table th, .result-table td { padding: 12px 10px; }
+  .result-table th { font-size: .65rem; }
+  .result-table tbody th { font-size: .8rem; }
+  .category-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .category-result { padding: 13px; gap: 9px; }
+  .category-result > span { font-size: .72rem; }
+  .category-result > strong { font-size: .93rem; }
+  .review-list details > summary, details.review-entry > summary { padding: 14px 15px; font-size: .86rem; }
+  .review-list details > :not(summary), details.review-entry > :not(summary) { margin: 14px 15px; }
+  .summary-actions button { flex: 1; min-width: 135px; }
+  .site-footer { width: calc(100% - 36px); font-size: .62rem; gap: 7px; padding-top: 15px; margin-top: 25px; }
+  .site-footer p { width: 100%; }
+  .site-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+  .board-mode main { width: calc(100% - 24px); }
+  .board-mode .team-name { font-size: .88rem; }
+  .board-mode .team-turn { font-size: .68rem; }
+  .board-mode .team-points { font-size: 1.9rem; }
+  .board-mode .task-title h2, .board-mode h2.task-title { font-size: 1.6rem; }
+  .board-mode .source-text { font-size: 1.12rem; }
+  .board-mode .prompt { font-size: 1.14rem; }
+  .board-mode .option-text { font-size: 1.08rem; }
+  .board-mode .instruction { font-size: .95rem; }
+  .board-mode .teacher-note { font-size: .85rem; }
+}
+@media (max-width: 360px) {
+  .hero-panel { padding: 23px 20px; }
+  .hero-cap { width: 95px; right: 0; }
+  .hero-challenge { font-size: 2.68rem; }
+  .hero-pills { max-width: 240px; }
+  .setup-card { padding-right: 16px; padding-left: 16px; }
+  .session-description { font-size: .7rem; }
+  .session-number { font-size: 1.6rem; }
+  .session-option input { width: 14px; height: 14px; right: 7px; }
+  .round-state { max-width: 105px; min-width: 80px; }
+  #timer-box button { padding-left: 5px; padding-right: 5px; }
+  .score-option label, label.score-option { padding: 10px 7px; font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  button, .session-option, .choice label, label.choice, .team-score, .category-tile, .score-option label, label.score-option { border-color: ButtonText; }
+  .team-score.is-active, .session-option:has(input:checked), .choice label:has(input:checked), label.choice:has(input:checked) { outline: 2px solid Highlight; }
+  .option-letter { border: 1px solid ButtonText; }
+}
+@media print {
+  body { background: white; color: black; font-size: 11pt; }
+  .site-header, .site-footer, .header-actions, .game-toolbar, .answer-actions, .feedback-actions, .summary-actions, .skip-link, dialog { display: none !important; }
+  main { width: 100%; margin: 0; }
+  #question-card, #feedback-panel, .summary-hero { box-shadow: none; break-inside: avoid; border: 1px solid #aaa; }
+  .task-layout { grid-template-columns: minmax(0, 1fr); }
+  .source-text, .feedback-model { font-size: 11pt; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="brand" aria-label="GMorning!English, E8 Challenge">
+      <img class="brand-sun" src="data:image/webp;base64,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" alt="" width="48" height="48">
+      <div class="brand-wordmark"><strong>GMorning<span>!</span>English</strong><span>Małe kroki. Więcej pewności.</span></div>
+    </div>
+    <div class="header-actions" aria-label="Ustawienia widoku">
+      <button id="view-toggle" class="quiet" type="button" aria-pressed="false">Widok tablicy</button>
+      <button id="fullscreen-btn" class="secondary" type="button">Pełny ekran</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="notice" class="notice" role="status" hidden></div>
+    <noscript><p class="empty-note">Do uruchomienia gry potrzebny jest JavaScript. Otwórz ten plik w przeglądarce z włączoną obsługą JavaScript.</p></noscript>
+
+    <section id="setup-view" aria-labelledby="page-title">
+      <div class="setup-layout">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">GMorning!English · klasy 7–8</p>
+            <div class="hero-title-wrap">
+              <h1 id="page-title"><span class="hero-e8">E8</span><span class="hero-challenge">Challenge<span class="title-dot">.</span></span></h1>
+              <img class="hero-cap" src="data:image/webp;base64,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" width="160" height="160" alt="">
+            </div>
+            <p class="hero-lead">Angielski ćwiczymy razem.</p>
+            <p class="hero-description">30 autorskich zadań, wspólne decyzje i wyjaśnienia po każdej odpowiedzi. Zbierz drużyny i zamień powtórkę w wyzwanie.</p>
+            <div class="hero-pills"><span>Trening E8</span><span>Bez słuchania</span><span>Na tablicę i komputer</span></div>
+          </div>
+          <div class="hero-bottom">
+            <p class="hero-note"><strong>Najpierw pomyślcie. Potem sprawdźcie.</strong><br>Każda odpowiedź to okazja, żeby zrozumieć więcej.</p>
+            <div class="hero-facts" aria-label="Zawartość gry">
+              <div><strong>30</strong><span>autorskich kart</span></div>
+              <div><strong>6</strong><span>kategorii zadań</span></div>
+              <div><strong>2–3</strong><span>drużyny</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-heading"><p class="eyebrow">Wasza rozgrywka</p><h2>Zaczynamy?</h2><p>Wybierzcie drużyny i liczbę kart.</p></div>
+          <div id="resume-panel" class="resume-panel" hidden>
+            <div><strong>Wasza gra czeka.</strong><p id="resume-info"></p></div>
+            <button id="resume-btn" class="secondary" type="button">Wznów grę</button>
+          </div>
+
+          <form id="setup-form">
+            <div class="team-setup">
+              <div class="setup-section-title"><h3><span class="step-index" aria-hidden="true">01</span> Drużyny</h3><div class="team-count-control"><label for="team-count">Liczba</label><select id="team-count" name="team-count"><option value="2">2 drużyny</option><option value="3">3 drużyny</option></select></div></div>
+              <div id="team-fields" class="team-fields"></div>
+            </div>
+
+            <fieldset class="session-fieldset">
+              <legend class="step-heading"><span class="step-index" aria-hidden="true">02</span> Ile kart gramy?</legend>
+              <div class="session-options">
+                <label class="session-option"><input type="radio" name="session-length" value="12" checked><span class="session-number">12<span>kart</span></span><span class="session-description">Bez pełnego pisania</span></label>
+                <label class="session-option"><input type="radio" name="session-length" value="18"><span class="session-number">18<span>kart</span></span><span class="session-description">Z jedną dłuższą wypowiedzią</span></label>
+                <label class="session-option"><input type="radio" name="session-length" value="30"><span class="session-number">30<span>kart</span></span><span class="session-description">Cały bank zadań</span></label>
+              </div>
+            </fieldset>
+
+            <label class="timer-setting"><input id="timer-enabled" type="checkbox" checked><span><strong>Włącz minutnik</strong><small>Możesz go zatrzymać lub dodać 30 sekund.</small></span><span class="timer-mark" aria-hidden="true">czas na<br>naradę</span></label>
+            <button class="primary start-button" type="submit">Rozpocznij challenge <span aria-hidden="true">→</span></button>
+            <p class="setup-note"><strong>0–2 pkt za kartę</strong> · każda drużyna ma tyle samo tur.</p>
+          </form>
+
+          <details class="rules">
+            <summary>Jak gramy i przyznajemy punkty?</summary>
+            <div class="rules-body">
+              <ol>
+                <li>Drużyny odpowiadają na zmianę. Przed odpowiedzią mają czas na wspólną naradę.</li>
+                <li>Wybierzcie lub wpiszcie odpowiedź, a potem odkryjcie rozwiązanie i wyjaśnienie.</li>
+                <li>Nauczyciel zatwierdza ocenę: <strong>2 pkt</strong> za poprawne wykonanie, <strong>1 pkt</strong> za częściowe — jeśli karta to przewiduje, <strong>0 pkt</strong> za błędne lub brak odpowiedzi. Wskazówki są przy każdej karcie.</li>
+                <li>Wygrywa drużyna z największą liczbą punktów. Remis oznacza wspólne zwycięstwo.</li>
+              </ol>
+              <p>Punktacja gry jest niezależna od punktacji CKE. To autorski trening umiejętności egzaminacyjnych. Dłuższe pisanie wymaga dodatkowego czasu.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <section class="categories-section" aria-labelledby="categories-title">
+        <div class="section-heading"><h2 id="categories-title">Sześć sposobów na E8.</h2><p>Po 5 zadań w każdym dziale.</p></div>
+        <div class="category-grid">
+          <div class="category-tile"><span class="category-number">01 <span>REACT</span></span><h3>Reakcje</h3><p>5 zadań</p></div>
+          <div class="category-tile"><span class="category-number">02 <span>READ</span></span><h3>Czytanie</h3><p>5 zadań</p></div>
+          <div class="category-tile"><span class="category-number">03 <span>CHOOSE</span></span><h3>Gramatyka<br>i słowa</h3><p>5 zadań</p></div>
+          <div class="category-tile"><span class="category-number">04 <span>COMPLETE</span></span><h3>Luki</h3><p>5 zadań</p></div>
+          <div class="category-tile"><span class="category-number">05 <span>TRANSFORM</span></span><h3>Transformacje</h3><p>5 zadań</p></div>
+          <div class="category-tile"><span class="category-number">06 <span>WRITE</span></span><h3>Pisanie<br>i mediacja</h3><p>5 zadań</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="game-view" aria-label="Rozgrywka E8 Challenge" hidden>
+      <div id="scoreboard" aria-label="Drużyny i punktacja"></div>
+      <div class="game-toolbar">
+        <div class="round-state"><span id="round-label">Karta 1</span><progress id="round-progress" value="0" max="12" aria-label="Ukończone karty"></progress></div>
+        <div id="timer-box" aria-label="Minutnik"><span id="timer-display" aria-live="off" role="timer">01:00</span><button id="timer-toggle" class="quiet" type="button">Pauza</button><button id="timer-plus" class="quiet" type="button" aria-label="Dodaj 30 sekund">+30 s</button></div>
+        <div class="toolbar-actions"><button id="undo-btn" class="quiet" type="button">Cofnij ocenę</button><button id="home-btn" class="secondary" type="button">Zapisz i wróć</button></div>
+      </div>
+      <article id="question-card" tabindex="-1"></article>
+      <section id="feedback-panel" aria-label="Rozwiązanie, wyjaśnienie i ocena" hidden></section>
+      <div id="announcement" role="status" aria-live="polite" class="sr-only"></div>
+    </section>
+
+    <section id="summary-view" aria-label="Podsumowanie rozgrywki" hidden>
+      <div id="summary-content"></div>
+      <div class="summary-actions"><button id="export-btn" class="secondary" type="button">Zapisz wynik</button><button id="new-btn" class="primary" type="button">Nowa gra <span aria-hidden="true">→</span></button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>Autorski trening bez słuchania <span aria-hidden="true">·</span> GMorning!English</p><a href="https://gmorning-toolbox-app.onrender.com/#gry" target="_blank" rel="noopener noreferrer">Otwórz Toolbox <span aria-hidden="true">→</span><span class="sr-only"> w nowej karcie</span></a></footer>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title">Potwierdź działanie</h2><p id="confirm-text"></p>
+    <div class="dialog-actions"><button id="confirm-cancel" class="secondary" type="button">Anuluj</button><button id="confirm-ok" class="primary" type="button">Potwierdź</button></div>
+  </dialog>
+
+  <script id="task-bank" type="application/json">[{"id":"e8-01","category":"reactions","title":"Pytanie o drogę","format":"Wybór A–C","type":"choice","instruction":"Jesteś w nieznanym mieście. Chcesz zapytać przechodnia, jak dojść do centrum sportowego. Wybierz właściwą wypowiedź.","context":"","prompt":"What do you say?","options":["How long do you play at the sports centre?","Excuse me, how do I get to the sports centre?","What do you do at the sports centre?"],"correct":1,"model":"Excuse me, how do I get to the sports centre?","explanation":"Pytanie „How do I get to…?” służy do pytania o drogę. „How long…?” pyta o czas trwania, a „What do you do…?” o wykonywaną czynność.","teacherNote":"Oceniaj funkcję wypowiedzi: uczeń ma uzyskać wskazówki dotyczące drogi.","seconds":60,"fullWriting":false,"sourceUnitIds":["together-7-u3"],"sourceBankIds":[]},{"id":"e8-02","category":"reactions","title":"Zaproszenie i inny termin","format":"Wybór A–C","type":"choice","instruction":"Koleżanka proponuje wspólne wyjście. W piątek masz inne plany. Uprzejmie odmów i zaproponuj sobotę.","context":"Maya: Would you like to go to the cinema with us on Friday?","prompt":"What do you say?","options":["Yes, I went there last Friday.","You shouldn't go there on Saturday.","I'd love to, but I'm busy on Friday. How about Saturday?"],"correct":2,"model":"I'd love to, but I'm busy on Friday. How about Saturday?","explanation":"Poprawna odpowiedź zawiera uprzejmą odmowę z powodem oraz propozycję innego dnia. „How about…?” wprowadza propozycję.","teacherNote":"Wybór A dotyczy przeszłości i nie odpowiada na zaproszenie; B udziela rady zamiast proponować dogodny termin.","seconds":60,"fullWriting":false,"sourceUnitIds":["together-5-u3","gmorning-bank-g7"],"sourceBankIds":["gm-g7-v026"]},{"id":"e8-03","category":"reactions","title":"Jeszcze raz, proszę","format":"Wybór A–C","type":"choice","instruction":"Nie usłyszałeś całej instrukcji dotyczącej projektu. Poproś nauczyciela o powtórzenie.","context":"Your teacher has just explained the next step of the group project.","prompt":"What do you say?","options":["Could you say that again, please?","Could you check my finished project, please?","Could you tell me your favourite project?"],"correct":0,"model":"Could you say that again, please?","explanation":"„Could you say that again, please?” to uprzejma prośba o powtórzenie. Pozostałe wypowiedzi dotyczą sprawdzenia gotowego projektu albo preferencji.","teacherNote":"To zadanie z funkcji językowych; nie wymaga odtwarzania żadnego nagrania.","seconds":60,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g6"],"sourceBankIds":["gm-g6-v004"]},{"id":"e8-04","category":"reactions","title":"Pomoc z bagażem","format":"Wybór A–C","type":"choice","instruction":"Widzisz, że kolega ma problem z dwiema ciężkimi torbami. Zaproponuj, że poniesiesz jedną z nich.","context":"Noah: These bags are really heavy!","prompt":"What do you say?","options":["You carried my bag yesterday.","Shall I carry one of them for you?","How long have you had those bags?"],"correct":1,"model":"Shall I carry one of them for you?","explanation":"„Shall I…?” służy tu do zaoferowania pomocy. Wypowiedź wskazuje konkretną czynność, którą chcesz wykonać dla rozmówcy.","teacherNote":"W innych kontekstach naturalna byłaby również oferta „I'll carry one for you”, ale w tym zadaniu wybieramy z trzech podanych opcji.","seconds":60,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g7"],"sourceBankIds":["gm-g7-g13"]},{"id":"e8-05","category":"reactions","title":"Przy kasie","format":"Dialog z lukami","type":"fields","instruction":"Uzupełnij dialog przy kasie. W każdą lukę wpisz dokładnie jeden wyraz po angielsku.","context":"You are buying a ticket for a guided tour.","prompt":"A: How (1) ____ is a ticket for a student?\nB: Six pounds.\nA: Can I pay (2) ____ card?\nB: Yes, of course.","fields":[{"label":"Luka 1","answers":["much"],"maxWords":1,"language":"en"},{"label":"Luka 2","answers":["by"],"maxWords":1,"language":"en"}],"model":"1. much\n2. by","explanation":"„How much…?” pyta o cenę. W wyrażeniu „pay by card” używamy przyimka „by”. Zwrot „with a card” również istnieje, ale nie mieści się w limicie jednego wyrazu przed „card”.","teacherNote":"Przyznaj 1 punkt za każdą poprawną lukę. Wymagany jest jeden wyraz w każdej luce.","seconds":60,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g7","gmorning-bank-g8"],"sourceBankIds":["gm-g7-v048","gm-g8-v047"]},{"id":"e8-06","category":"reading","title":"Wiadomość o wystawie","format":"Czytanie · wybór A–C","type":"choice","instruction":"Przeczytaj wiadomość i wybierz jej główny cel.","context":"Hi Leo,\nOur class display about interesting places in town is nearly ready. We have maps and short descriptions, but we still need photographs. You took some great pictures of the old market last week. Could you send us two or three this evening? We want to print everything tomorrow morning. Your name will appear under your photos.\nThanks,\nRuby","prompt":"Why has Ruby written to Leo?","options":["To invite him to take photos tomorrow.","To ask him for material for a class display.","To explain how to use a camera."],"correct":1,"model":"B. To ask him for material for a class display.","explanation":"Ruby prosi o przesłanie dwóch lub trzech gotowych zdjęć na wystawę. Nie zaprasza Leo na robienie nowych zdjęć i nie wyjaśnia obsługi aparatu.","teacherNote":"Wskazówka w tekście: „Could you send us two or three this evening?”. Uczeń powinien wskazać intencję autora, a nie tylko temat wiadomości.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g6","gmorning-bank-g7"],"sourceBankIds":["gm-g6-v001","gm-g6-v007","gm-g7-s03"]},{"id":"e8-07","category":"reading","title":"Wycieczka z rezerwacją","format":"Czytanie · wybór A–C","type":"choice","instruction":"Przeczytaj ogłoszenie. Wybierz zdanie zgodne z jego treścią.","context":"SATURDAY CITY WALK\nExplore the old town with a local guide. The walk starts outside the library at 10.30 and lasts one hour. Students pay nothing, but everyone must reserve a place by 4 p.m. on Friday. Bring comfortable shoes and a bottle of water. The guide will provide maps. The walk will take place even if it rains.","prompt":"Which sentence is true?","options":["Students must book the walk before Saturday.","Participants must bring their own maps.","The walk is cancelled in rainy weather."],"correct":0,"model":"A. Students must book the walk before Saturday.","explanation":"Każdy musi zarezerwować miejsce do piątku do 16.00, także uczniowie korzystający z bezpłatnego udziału. Mapy zapewnia przewodnik, a deszcz nie odwołuje spaceru.","teacherNote":"Nie utożsamiaj bezpłatnego udziału z brakiem obowiązku rezerwacji. To dwa różne warunki.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g8","gmorning-bank-g7"],"sourceBankIds":["gm-g8-v047","gm-g7-v048"]},{"id":"e8-08","category":"reading","title":"Niespodziewany plan","format":"Czytanie · wybór A–C","type":"choice","instruction":"Przeczytaj tekst i wybierz najlepszą odpowiedź na pytanie.","context":"Ella was excited about her afternoon at the skatepark. However, heavy rain started just as she was leaving home. Her friend suggested a board-game session at the youth club instead. Ella agreed, although she expected it to be boring. Two hours later, she was still there, laughing and learning a new game. Before going home, she asked the organiser when the next session was.","prompt":"What can we learn about Ella?","options":["She was disappointed because the session ended early.","She wanted to organise a skating lesson.","She liked the session although she expected it to be boring."],"correct":2,"model":"C. She liked the session although she expected it to be boring.","explanation":"Ella początkowo oczekiwała nudy, lecz została na dwie godziny i zapytała o kolejne spotkanie. Te szczegóły pokazują, że zajęcia pozytywnie ją zaskoczyły.","teacherNote":"Odpowiedź wynika z połączenia kilku informacji. Tekst nie mówi o wcześniejszym zakończeniu spotkania ani o planie prowadzenia lekcji.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g7"],"sourceBankIds":["gm-g7-s19","gm-g7-s03"]},{"id":"e8-09","category":"reading","title":"Dwa doświadczenia","format":"Dobieranie nagłówków","type":"fields","instruction":"Dobierz nagłówek A–D do każdego akapitu. Wpisz po jednej literze. Dwa nagłówki nie pasują.","context":"PARAGRAPH 1\nAt first, everyone in our group tried to design the whole poster. We had too many ideas and very little time. Then we gave each person a different job: drawing, writing or checking facts. By lunchtime, everything was ready. We learnt that a clear plan can make a group task much easier.\n\nPARAGRAPH 2\nWe expected to cycle through the park to the lake, but a sign said the path was closed. We checked our map and took the road past the sports centre. It was a little longer, but we still arrived before the picnic started. Next time, we will check the park website before leaving.","prompt":"A. Sharing jobs to finish a task\nB. Finding a different way to a place\nC. Choosing the cheapest ticket\nD. Moving an event to a later date\n\nParagraph 1: (1) ____\nParagraph 2: (2) ____","fields":[{"label":"Nagłówek do akapitu 1","answers":["A"],"maxWords":1,"language":"en"},{"label":"Nagłówek do akapitu 2","answers":["B"],"maxWords":1,"language":"en"}],"model":"1. A — Sharing jobs to finish a task\n2. B — Finding a different way to a place","explanation":"Akapit 1 opisuje podział zadań, dzięki któremu grupa kończy plakat. Akapit 2 dotyczy wyboru innej trasy po zamknięciu ścieżki. Nie ma informacji o kupowaniu biletu ani zmianie daty wydarzenia.","teacherNote":"Przyznaj po 1 punkcie za prawidłowy nagłówek. W dopasowaniu liczy się główna myśl całego akapitu.","seconds":120,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g6","together-7-u3"],"sourceBankIds":["gm-g6-v007","gm-g6-v008","gm-g6-v009"]},{"id":"e8-10","category":"reading","title":"Przed warsztatami","format":"Czytanie · otwarte luki","type":"fields","instruction":"Przeczytaj wiadomość i uzupełnij notatkę po angielsku. W każdą lukę wpisz maksymalnie trzy wyrazy.","context":"Dear visitors,\nWe are looking forward to your model-making workshop on Tuesday. Please arrive ten minutes before the start. Large bags are not allowed in the workshop room, so leave them at the reception desk. The usual entrance is closed for repairs. Our instructor will meet your group at the side entrance, next to the garden. We will provide all the tools and materials you need.","prompt":"Before the workshop, we must leave our large bags at the (1) ____.\nOur group will meet the instructor at the (2) ____.","fields":[{"label":"Luka 1","answers":["reception desk"],"maxWords":3,"language":"en"},{"label":"Luka 2","answers":["side entrance"],"maxWords":3,"language":"en"}],"model":"1. reception desk\n2. side entrance","explanation":"Instrukcja wskazuje recepcję jako miejsce pozostawienia dużych toreb. Nauczyciel prowadzący warsztaty będzie czekał przy bocznym wejściu, a nie przy zwykłym, które jest zamknięte.","teacherNote":"Nie dopisuj „the” do odpowiedzi, ponieważ ten wyraz już występuje przed luką. Zaakceptuj równoważne określenie miejsca, jeżeli dokładnie oddaje treść i pasuje gramatycznie.","seconds":120,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g8","gmorning-bank-g6"],"sourceBankIds":["gm-g8-s19","gm-g6-v004"]},{"id":"e8-11","category":"language","title":"Test modelu","format":"Gramatyka w kontekście","type":"choice","instruction":"Wybierz formę, która poprawnie uzupełnia zdanie o czynności trwającej w przeszłości.","context":"The test started at 11.00. The headteacher entered at 11.05, while the test was still in progress.","prompt":"When the headteacher entered the room, we ____ our model bridge.","options":["were testing","are testing","test"],"correct":0,"model":"When the headteacher entered the room, we were testing our model bridge.","explanation":"Test trwał już przed wejściem dyrektora i nadal się odbywał. Czynność w toku w przeszłości wyrażamy przez Past Continuous: „were” + forma „-ing”.","teacherNote":"Kontekst rozstrzyga czas. „Are testing” i „test” odnoszą się do teraźniejszości i nie pasują do opisanego wydarzenia.","seconds":60,"fullWriting":false,"sourceUnitIds":["together-7-u3","gmorning-bank-g6"],"sourceBankIds":["gm-g6-v001"]},{"id":"e8-12","category":"language","title":"Czy wystarczy na bilet?","format":"Słownictwo w kontekście","type":"choice","instruction":"Wybierz wyraz, który poprawnie uzupełnia zdanie.","context":"The climbing session costs £12. I've only got £8.","prompt":"I haven't got ____ money for the climbing session.","options":["many","too","enough"],"correct":2,"model":"I haven't got enough money for the climbing session.","explanation":"„Enough money” oznacza wystarczająco dużo pieniędzy. Tutaj pieniędzy jest za mało. „Money” jest rzeczownikiem niepoliczalnym; nie łączymy go z „many”. Samo „too” również nie pasuje przed „money”.","teacherNote":"Zadanie rozwija motyw wyboru aktywności przy określonym budżecie. Nie jest deklaracją, że konstrukcja „enough” należy do konkretnego rozdziału podręcznika.","seconds":60,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g7","gmorning-bank-g8"],"sourceBankIds":["gm-g7-s10","gm-g8-s10"]},{"id":"e8-13","category":"language","title":"Miejsce na wycieczce","format":"Słownictwo w kontekście","type":"choice","instruction":"Wybierz przyimek, który poprawnie uzupełnia zdanie.","context":"Only six people can join the photography tour, so you need to reserve your place early.","prompt":"You must book the tour ____ advance.","options":["at","in","to"],"correct":1,"model":"You must book the tour in advance.","explanation":"Stałe połączenie „in advance” oznacza „z wyprzedzeniem”. W tym kontekście trzeba wcześniej zarezerwować udział.","teacherNote":"Poprawna jest cała fraza „book in advance”; pozostałe przyimki nie tworzą tu poprawnego wyrażenia.","seconds":60,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g8"],"sourceBankIds":["gm-g8-v047"]},{"id":"e8-14","category":"language","title":"Informacja na tablicy","format":"Luki z bankiem wyrazów","type":"fields","instruction":"Uzupełnij tekst wyrazami z ramki. Wpisz po jednym wyrazie bez zmiany formy. Dwa wyrazy nie pasują.","context":"WORD BANK: departure · arrival · delay · cancelled","prompt":"We are meeting our cousin at the station. Her train should arrive at 15.20, but the screen now shows an (1) ____ time of 15.45. There is a twenty-five-minute (2) ____.","fields":[{"label":"Luka 1","answers":["arrival"],"maxWords":1,"language":"en"},{"label":"Luka 2","answers":["delay"],"maxWords":1,"language":"en"}],"model":"1. arrival\n2. delay","explanation":"„Arrival time” to godzina przyjazdu. Różnica między 15.20 a 15.45 wynosi 25 minut, więc chodzi o „delay”, czyli opóźnienie. Pociąg nie został odwołany.","teacherNote":"W ramce „departure” oznacza odjazd, a „cancelled” odwołany. Każda poprawna luka daje 1 punkt.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g8"],"sourceBankIds":["gm-g8-v042","gm-g8-v043","gm-g8-v044","gm-g8-v045"]},{"id":"e8-15","category":"language","title":"Trzy sposoby dojazdu","format":"Tworzenie form wyrazów","type":"fields","instruction":"Uzupełnij zdania odpowiednimi formami przymiotników w nawiasach. W każdą lukę wpisz jeden wyraz.","context":"Getting to the sports centre:\nBike: £0, 25 minutes.\nBus: £2, 15 minutes.\nOn foot: £0, 45 minutes.","prompt":"Cycling is (1) ____ (cheap) than taking the bus.\nThe bus is the (2) ____ (fast) of the three options.","fields":[{"label":"Luka 1","answers":["cheaper"],"maxWords":1,"language":"en"},{"label":"Luka 2","answers":["fastest"],"maxWords":1,"language":"en"}],"model":"1. cheaper\n2. fastest","explanation":"Porównanie dwóch sposobów dojazdu z „than” wymaga stopnia wyższego: „cheaper”. Wybór najszybszego z trzech sposobów wymaga stopnia najwyższego: „the fastest”.","teacherNote":"Dane w tekście potwierdzają oba porównania. Rower i spacer są bezpłatne, ale porównanie cen w pierwszym zdaniu dotyczy roweru i autobusu.","seconds":90,"fullWriting":false,"sourceUnitIds":["together-5-u5","gmorning-bank-g8"],"sourceBankIds":["gm-g8-s10"]},{"id":"e8-16","category":"gaps","title":"Koncert i plan B","format":"Otwarte luki · warunek","type":"fields","instruction":"Uzupełnij zdanie formami czasowników z nawiasów. Opisz możliwą sytuację w przyszłości; w części głównej użyj „will”. Maksymalnie dwa wyrazy w każdej luce.","context":"We have two plans for tomorrow evening.","prompt":"If the organiser (1) ____ (cancel) the outdoor concert, we (2) ____ (watch) a film at home instead.","fields":[{"label":"Luka 1","answers":["cancels"],"maxWords":2,"language":"en"},{"label":"Luka 2","answers":["will watch","'ll watch"],"maxWords":2,"language":"en"}],"model":"If the organiser cancels the outdoor concert, we will watch a film at home instead.","explanation":"W pierwszym okresie warunkowym po „if” stosujemy Present Simple: „cancels”. W części opisującej skutek używamy „will watch”. Końcówka „-s” wynika z podmiotu „the organiser”.","teacherNote":"Polecenie celowo wymaga „will” w części głównej. W swobodnej wypowiedzi możliwe byłyby też inne sposoby opisania przyszłego skutku.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g7","gmorning-bank-g8"],"sourceBankIds":["gm-g7-g09","gm-g7-s19","gm-g8-g06"]},{"id":"e8-17","category":"gaps","title":"Spotkanie na ścieżce","format":"Otwarte luki · przeszłość","type":"fields","instruction":"Uzupełnij zdanie, używając Past Continuous dla czynności trwającej oraz Past Simple dla krótkiego wydarzenia. Maksymalnie dwa wyrazy w każdej luce.","context":"Olivia noticed a fox during her bike ride to school yesterday.","prompt":"While Olivia (1) ____ (cycle) to school, she (2) ____ (see) a fox beside the path.","fields":[{"label":"Luka 1","answers":["was cycling"],"maxWords":2,"language":"en"},{"label":"Luka 2","answers":["saw"],"maxWords":2,"language":"en"}],"model":"While Olivia was cycling to school, she saw a fox beside the path.","explanation":"Jazda rowerem stanowi tło wydarzenia, więc używamy „was cycling”. Zauważenie lisa jest krótkim zdarzeniem: „saw”, czyli nieregularna forma przeszła czasownika „see”.","teacherNote":"Rozróżniamy czynność w toku i zdarzenie, które nastąpiło podczas jej trwania. Za każdą poprawną formę przyznaj 1 punkt.","seconds":90,"fullWriting":false,"sourceUnitIds":["together-7-u3"],"sourceBankIds":[]},{"id":"e8-18","category":"gaps","title":"Ustalony plan wizyty","format":"Otwarte luki · ustalenia","type":"fields","instruction":"Uzupełnij zdania w Present Continuous, aby wyrazić ustalone plany na przyszłość. Maksymalnie trzy wyrazy w każdej luce.","context":"The visit is already booked, and everyone has received the plan.","prompt":"We (1) ____ (meet) our guide outside the castle at 9.30 on Friday.\nAri (2) ____ (not / come) with us because he has a school match that morning.","fields":[{"label":"Luka 1","answers":["are meeting"],"maxWords":3,"language":"en"},{"label":"Luka 2","answers":["is not coming","isn't coming"],"maxWords":3,"language":"en"}],"model":"1. are meeting\n2. is not coming / isn't coming","explanation":"Present Continuous może opisywać uzgodnione plany. Dla „we” używamy „are meeting”, a dla „Ari” przeczenia „is not coming” lub „isn't coming”.","teacherNote":"Inne konstrukcje przyszłe bywają możliwe w rozmowie, lecz to polecenie sprawdza konkretnie Present Continuous. W krótkiej formie zachowaj apostrof.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g8"],"sourceBankIds":["gm-g8-g13"]},{"id":"e8-19","category":"gaps","title":"Obowiązki i podcasty","format":"Otwarte luki · codzienność","type":"fields","instruction":"Uzupełnij tekst odpowiednimi formami czasowników z nawiasów. W każdą lukę wpisz jeden wyraz.","context":"Max has a regular job at home every Tuesday.","prompt":"He (1) ____ (take) out the rubbish after dinner. He enjoys (2) ____ (listen) to podcasts while he does it.","fields":[{"label":"Luka 1","answers":["takes"],"maxWords":1,"language":"en"},{"label":"Luka 2","answers":["listening"],"maxWords":1,"language":"en"}],"model":"1. takes\n2. listening","explanation":"Regularną czynność opisujemy w Present Simple; przy „he” dodajemy „-s”: „takes”. Po „enjoy” używamy formy „-ing”: „enjoys listening”.","teacherNote":"Po „enjoy” nie używamy bezokolicznika z „to”. Przy tworzeniu „listening” nie podwajamy „n”.","seconds":90,"fullWriting":false,"sourceUnitIds":["together-5-u3"],"sourceBankIds":[]},{"id":"e8-20","category":"gaps","title":"Dołączysz do nas?","format":"Otwarte luki · zaproszenie","type":"fields","instruction":"Uzupełnij dialog. W każdą lukę wpisz dokładnie jeden wyraz po angielsku.","context":"Two classmates are talking about a new after-school club.","prompt":"A: (1) ____ you like to join our film club on Wednesday?\nB: Yes, I'd love (2) ____. What time does it start?\nA: At four.","fields":[{"label":"Luka 1","answers":["Would"],"maxWords":1,"language":"en"},{"label":"Luka 2","answers":["to"],"maxWords":1,"language":"en"}],"model":"1. Would\n2. to","explanation":"„Would you like to…?” jest zaproszeniem. Naturalna odpowiedź to „I'd love to”. W odpowiedzi nie trzeba powtarzać całej czynności, ale „to” pozostaje.","teacherNote":"Samo „Do you like to…” pyta o zwyczaj lub upodobanie; nie realizuje tu funkcji zaproszenia na konkretną środę.","seconds":60,"fullWriting":false,"sourceUnitIds":["together-5-u3","gmorning-bank-g7"],"sourceBankIds":["gm-g7-s03"]},{"id":"e8-21","category":"transformations","title":"Tańsze wejście","format":"Transformacja · CHEAPER","type":"fields","instruction":"Uzupełnij drugie zdanie, aby zachować znaczenie pierwszego. Użyj wyrazu CHEAPER bez zmiany formy. Wpisz maksymalnie trzy wyrazy.","context":"The museum ticket costs less than the boat ticket.","prompt":"The museum ticket (1) ____ the boat ticket.","fields":[{"label":"Luka 1 · użyj CHEAPER","answers":["is cheaper than"],"maxWords":3,"language":"en"}],"model":"The museum ticket is cheaper than the boat ticket.","explanation":"„Costs less than” oznacza „kosztuje mniej niż”. To samo porównanie wyrażamy jako „is cheaper than”. Potrzebne są czasownik „is” i „than”.","teacherNote":"Jedna poprawna transformacja daje 2 punkty. Podany wyraz musi wystąpić bez zmiany formy, a całe zdanie zachować sens.","seconds":90,"fullWriting":false,"sourceUnitIds":["together-5-u5","gmorning-bank-g8"],"sourceBankIds":["gm-g8-s10"]},{"id":"e8-22","category":"transformations","title":"Mapa i dzwonek","format":"Transformacja · WAS","type":"fields","instruction":"Uzupełnij drugie zdanie, aby zachować znaczenie pierwszego. Użyj wyrazu WAS bez zmiany formy. Wpisz maksymalnie trzy wyrazy.","context":"Sam was in the middle of reading a map when he heard a bicycle bell.","prompt":"Sam heard a bicycle bell while he (1) ____ a map.","fields":[{"label":"Luka 1 · użyj WAS","answers":["was reading","was busy reading"],"maxWords":3,"language":"en"}],"model":"Sam heard a bicycle bell while he was reading a map.","explanation":"„Was in the middle of reading” informuje, że czytanie już trwało. Po zmianie kolejności części zdania zachowujemy Past Continuous: „was reading”.","teacherNote":"Jedna poprawna transformacja daje 2 punkty. Zaakceptuj także „was busy reading”, które mieści się w limicie trzech wyrazów. Samo „read” nie zawiera wymaganego słowa WAS i nie realizuje polecenia.","seconds":90,"fullWriting":false,"sourceUnitIds":["together-7-u3"],"sourceBankIds":[]},{"id":"e8-23","category":"transformations","title":"Pomoc pod warunkiem","format":"Transformacja · IF","type":"fields","instruction":"Połącz informacje, uzupełniając drugie zdanie. Użyj wyrazu IF bez zmiany formy. Zachowaj sens i wpisz maksymalnie trzy wyrazy.","context":"We may arrive early. In that case, we will help put up the posters.","prompt":"We will help put up the posters (1) ____ early.","fields":[{"label":"Luka 1 · użyj IF","answers":["if we arrive","if we come"],"maxWords":3,"language":"en"}],"model":"We will help put up the posters if we arrive early.","explanation":"Pomoc zależy od wcześniejszego przyjazdu. Po „if” używamy Present Simple, mimo że mowa o przyszłości: „if we arrive”, bez „will”.","teacherNote":"Jedna poprawna transformacja daje 2 punkty. Zaakceptuj także „if we come”. „If we get there” byłoby znaczeniowo poprawne, ale przekracza limit trzech wyrazów.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g8","gmorning-bank-g6"],"sourceBankIds":["gm-g8-g06","gm-g6-v007"]},{"id":"e8-24","category":"transformations","title":"Bez pamiątek","format":"Tłumaczenie fragmentu","type":"fields","instruction":"Przetłumacz fragment w nawiasie na język angielski. Wpisz maksymalnie trzy wyrazy, aby otrzymać poprawne zdanie.","context":"","prompt":"I (1) ____ (nie kupiłem) any souvenirs during yesterday's visit to the castle.","fields":[{"label":"Luka 1","answers":["did not buy","didn't buy"],"maxWords":3,"language":"en"}],"model":"I did not buy any souvenirs during yesterday's visit to the castle.","explanation":"Wczorajsza wizyta to zakończona przeszłość. Przeczenie tworzymy przez „did not” lub „didn't” i podstawową formę „buy”, a nie „bought”.","teacherNote":"Pełna i skrócona forma są poprawne. Cały poprawny fragment daje 2 punkty.","seconds":90,"fullWriting":false,"sourceUnitIds":["together-7-u3"],"sourceBankIds":[]},{"id":"e8-25","category":"transformations","title":"Plan na weekend","format":"Tłumaczenie fragmentu","type":"fields","instruction":"Przetłumacz fragment w nawiasie na język angielski. Wpisz maksymalnie trzy wyrazy, aby otrzymać poprawne zdanie.","context":"","prompt":"(1) ____ (Czy zamierzasz) to visit the science centre next weekend?","fields":[{"label":"Luka 1","answers":["Are you going","Do you intend","Do you plan","Are you planning"],"maxWords":3,"language":"en"}],"model":"Are you going to visit the science centre next weekend?","explanation":"Pytanie o zamiar można utworzyć jako „Are you going to…?”, „Do you intend to…?” lub „Do you plan to…?”. Poprawne jest również „Are you planning to…?”. Słowo „to” jest już podane po luce, dlatego nie wpisujemy go drugi raz.","teacherNote":"Cały poprawny fragment daje 2 punkty. Akceptuj równoważne pytanie o zamiar, które pasuje do zdania i mieści się w limicie. „Will you” nie pasuje do pozostawionego po luce „to visit”.","seconds":90,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g7"],"sourceBankIds":["gm-g7-g13","gm-g7-s10"]},{"id":"e8-26","category":"writing","title":"Przekaż zmianę planu","format":"Mediacja · EN → PL","type":"fields","instruction":"Przeczytaj ogłoszenie po angielsku. Uzupełnij polską wiadomość dla kolegi, przekazując potrzebne informacje. Maksymalnie cztery wyrazy w każdej luce.","context":"MUSEUM NOTICE\nOn Thursday, the museum will open at 11.00 instead of 9.00 because our team is preparing a new exhibition. The café will open at the usual time. Visitors under sixteen can enter free all day. Please use the main entrance; the garden entrance will remain closed. We apologise for the change.","prompt":"Cześć! W czwartek muzeum otworzy się dopiero o (1) ____. Przez cały dzień za wejście nie płacą osoby (2) ____.","fields":[{"label":"Luka 1 · po polsku","answers":["11.00","11:00","11","jedenastej","godzinie jedenastej"],"maxWords":4,"language":"pl"},{"label":"Luka 2 · po polsku","answers":["poniżej szesnastego roku życia","poniżej 16 roku życia","poniżej 16. roku życia","poniżej 16 lat","poniżej szesnastu lat","młodsze niż 16 lat","młodsze niż szesnaście lat"],"maxWords":4,"language":"pl"}],"model":"Cześć! W czwartek muzeum otworzy się dopiero o 11.00. Przez cały dzień za wejście nie płacą osoby poniżej szesnastego roku życia.","explanation":"Nowa godzina otwarcia muzeum to 11.00. „Under sixteen” oznacza osoby, które nie ukończyły 16 lat; nie obejmuje osób, które mają już 16 lat.","teacherNote":"Zaakceptuj każdą jasną polską parafrazę, która oddaje informację i pasuje do zdania. Automatyczny klucz nie obejmuje wszystkich możliwych sformułowań. Jedna przekazana informacja = 1 punkt. Nie akceptuj samego „uczniowie”, bo tekst podaje kryterium wieku.","seconds":120,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g8"],"sourceBankIds":["gm-g8-s19"]},{"id":"e8-27","category":"writing","title":"Wiadomość o warsztatach","format":"Mediacja · EN → PL","type":"fields","instruction":"Przeczytaj ogłoszenie. Uzupełnij polską notatkę dla koleżanki. Maksymalnie cztery wyrazy w każdej luce.","context":"MAKE YOUR OWN BOARD GAME\nJoin our Saturday workshop at the youth club. There is no charge for the session, and we provide cardboard, paints and dice. Please bring your own scissors. You don't need any experience: our volunteers will help you create a simple game. Book a place by sending a message to the club.","prompt":"Warsztaty tworzenia gier są (1) ____. Organizatorzy zapewniają różne materiały, ale trzeba przynieść własne (2) ____.","fields":[{"label":"Luka 1 · po polsku","answers":["bezpłatne","darmowe","za darmo","bez opłat"],"maxWords":4,"language":"pl"},{"label":"Luka 2 · po polsku","answers":["nożyczki"],"maxWords":4,"language":"pl"}],"model":"Warsztaty tworzenia gier są bezpłatne. Organizatorzy zapewniają różne materiały, ale trzeba przynieść własne nożyczki.","explanation":"„There is no charge” oznacza brak opłaty. „Scissors” to nożyczki i właśnie ten przedmiot trzeba mieć ze sobą; pozostałe wymienione materiały zapewnia klub.","teacherNote":"Nie wymagaj identycznej polskiej parafrazy. Sprawdź sens, gramatyczne dopasowanie i limit wyrazów. Każda poprawnie przekazana informacja daje 1 punkt.","seconds":120,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g6","gmorning-bank-g7"],"sourceBankIds":["gm-g6-v001","gm-g7-s03"]},{"id":"e8-28","category":"writing","title":"Nowy peron","format":"Mediacja · EN → PL","type":"fields","instruction":"Przeczytaj informację dla pasażerów. Uzupełnij polską wiadomość. Wpisz maksymalnie trzy wyrazy w każdą lukę.","context":"PASSENGER UPDATE\nThe 14.10 train to Northbridge is running twenty minutes late. It will depart from platform 6 today, not platform 4. Passengers do not need new tickets. Please wait behind the yellow line and check the information screens before boarding. The train from Northbridge is arriving on time at a different platform.","prompt":"Nasz pociąg DO Northbridge ma (1) ____ opóźnienia. Dziś odjedzie z peronu numer (2) ____; biletu nie trzeba wymieniać.","fields":[{"label":"Luka 1 · po polsku","answers":["20 minut","dwadzieścia minut"],"maxWords":3,"language":"pl"},{"label":"Luka 2 · po polsku","answers":["6","sześć"],"maxWords":3,"language":"pl"}],"model":"Nasz pociąg DO Northbridge ma 20 minut opóźnienia. Dziś odjedzie z peronu numer 6; biletu nie trzeba wymieniać.","explanation":"Pociąg do Northbridge ma opóźnienie 20 minut i odjeżdża dziś z peronu 6. Informacja o punktualnym przyjeździe dotyczy innego pociągu, jadącego z Northbridge.","teacherNote":"Zaakceptuj poprawny zapis cyframi lub słownie. Przyznaj po 1 punkcie za czas opóźnienia i numer peronu.","seconds":120,"fullWriting":false,"sourceUnitIds":["gmorning-bank-g7","gmorning-bank-g8"],"sourceBankIds":["gm-g7-v043","gm-g8-v042","gm-g8-v043","gm-g8-v044"]},{"id":"e8-29","category":"writing","title":"E-mail po wycieczce","format":"E-mail · 50–120 słów","type":"teacher","instruction":"Napisz po angielsku e-mail do kolegi Maxa o prawdziwej lub wymyślonej wycieczce klasowej. Rozwiń każdy z trzech podpunktów:\n• napisz, dokąd pojechaliście i co tam robiliście;\n• opisz problem podczas wycieczki i sposób jego rozwiązania;\n• zaproś Maxa na kolejne wspólne wyjście i zaproponuj konkretny plan.\nDopisz 50–120 słów. Podanego początku nie wliczaj do limitu.","context":"","prompt":"Hi Max,\nI've got some news about our class trip.","model":"Hi Max,\nI've got some news about our class trip.\nWe went to a science centre on Tuesday. My favourite part was building a small bridge and testing how much it could hold. Unfortunately, our coach broke down on the way home, so we had to wait outside. Our teacher called another driver, and a second coach arrived after half an hour. Luckily, everyone got home safely.\nWould you like to visit the centre with me next Saturday? We could try the robot workshop together and have lunch in the park afterwards.\nWrite back soon!\nAlex","explanation":"Przykład rozwija trzy punkty: podaje miejsce i aktywność, opisuje awarię oraz rozwiązanie, a następnie zaprasza kolegę i proponuje plan. Formy przeszłe służą relacji z wycieczki, a „Would you like…?” — zaproszeniu.","teacherNote":"To odpowiedź przykładowa, nie jedyna poprawna. Oceń samodzielny tekst drużyny, nie podobieństwo do modelu. Wynik 0–2 to uproszczona punktacja gry, nie oficjalna punktacja CKE. Drobne błędy nie muszą obniżać wyniku, jeśli tekst pozostaje zrozumiały. Podany początek nie jest częścią limitu.","rubric":["brak odpowiedzi, tekst niezrozumiały albo żaden z trzech punktów nie został przekazany w zrozumiały sposób.","co najmniej jeden punkt przekazano zrozumiale, ale nie wszystkie trzy są rozwinięte lub tekst nie mieści się w limicie 50–120 słów.","wszystkie trzy punkty są rozwinięte, tekst jest spójny i zrozumiały oraz zawiera 50–120 dopisanych słów."],"seconds":600,"fullWriting":true,"sourceUnitIds":["gmorning-bank-g8","together-7-u3","gmorning-bank-g7"],"sourceBankIds":["gm-g8-s05","gm-g7-s10"]},{"id":"e8-30","category":"writing","title":"Wpis o szkolnym projekcie","format":"Blog · 50–120 słów","type":"teacher","instruction":"Napisz po angielsku wpis na szkolny blog o prawdziwym lub wymyślonym projekcie. Rozwiń każdy z trzech podpunktów:\n• wyjaśnij, czego dotyczy projekt i dlaczego go wybraliście;\n• opisz swoje zadanie oraz zadanie innej osoby w grupie;\n• zachęć czytelników do udziału w kolejnym spotkaniu i napisz, co warto przynieść.\nDopisz 50–120 słów. Podanego początku nie wliczaj do limitu.","context":"","prompt":"Hi everyone,\nOur school has a new project!","model":"Hi everyone,\nOur school has a new project!\nWe are making a map of interesting places for teenagers in our town. We chose this topic because new students often don't know where to go after school. My job is to draw the map, and my friend Jamie is writing short descriptions of each place. We check the English together before adding the texts.\nCome to our next meeting in room 12 on Thursday at three! Bring a photo of your favourite place and a few ideas. You don't need to be good at drawing to help us.","explanation":"Wpis wyjaśnia temat i cel projektu, opisuje podział pracy oraz zaprasza na kolejne spotkanie z informacją, co przynieść. Używa prostych spójników, aby połączyć informacje.","teacherNote":"To jeden z możliwych tekstów. Akceptuj inne projekty, role i fikcyjne szczegóły. Wynik 0–2 jest uproszczoną punktacją gry, nie oficjalną oceną CKE. Liczy się wykonanie polecenia i komunikatywność, a nie kopiowanie modelu.","rubric":["brak odpowiedzi, tekst niezrozumiały albo żaden z trzech punktów nie został przekazany w zrozumiały sposób.","co najmniej jeden punkt przekazano zrozumiale, ale nie wszystkie trzy są rozwinięte lub tekst nie mieści się w limicie 50–120 słów.","wszystkie trzy punkty są rozwinięte, tekst jest spójny i zrozumiały oraz zawiera 50–120 dopisanych słów."],"seconds":600,"fullWriting":true,"sourceUnitIds":["gmorning-bank-g6","gmorning-bank-g7"],"sourceBankIds":["gm-g6-v001","gm-g6-v007","gm-g7-s03"]}]</script>
+  <script>/* GMorning!English E8 Challenge — original classroom game, offline by design. */
+(() => {
+  'use strict';
+  const BANK = JSON.parse(document.getElementById('task-bank').textContent);
+  const TASKS = new Map(BANK.map(task => [task.id, task]));
+  const CATEGORIES = {
+    reactions: 'Reakcje językowe', reading: 'Czytanie', language: 'Gramatyka i słowa',
+    gaps: 'Luki', transformations: 'Transformacje', writing: 'Pisanie i mediacja'
+  };
+  const STORAGE_KEY = 'gmorning.e8-challenge.v1';
+  const VERSION = '2026-12-08.1';
+  const $ = id => document.getElementById(id);
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const normalise = value => String(value ?? '').normalize('NFC').toLocaleLowerCase('en-GB').replace(/[‘’ʼ]/g, "'").trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
+  const wordCount = value => (String(value ?? '').match(/\d+(?:[.,:]\d+)*|[\p{L}\p{N}]+(?:['’ʼ-][\p{L}\p{N}]+)*/gu) || []).length;
+  const defaults = ['Team Sky', 'Team Sunny', 'Team Sage'];
+  let game = null;
+  let saved = null;
+  let screen = 'setup';
+  let storageWarning = false;
+  let setupNames = defaults.slice();
+  let confirmAction = null;
+
+  function message(text, isError = false) {
+    if (!text && storageWarning) { text = 'Przeglądarka nie pozwala zapisać postępu. Gra działa w tej karcie; przed jej zamknięciem zapisz wynik.'; isError = true; }
+    $('notice').textContent = text;
+    $('notice').hidden = !text;
+    $('notice').classList.toggle('is-error', isError);
+  }
+  function announce(text) { $('announcement').textContent = text; }
+  function showScreen(name) {
+    screen = name;
+    ['setup', 'game', 'summary'].forEach(key => { $(key + '-view').hidden = key !== name; });
+    message('');
+  }
+  function shuffle(items) {
+    const list = items.slice();
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
+  function makeDeck(size) {
+    const count = size / 6;
+    const selected = Object.keys(CATEGORIES).flatMap(category => {
+      const pool = BANK.filter(task => task.category === category);
+      if (category !== 'writing' || size === 30) return shuffle(pool).slice(0, count);
+      const short = shuffle(pool.filter(task => !task.fullWriting));
+      return size === 12 ? short.slice(0, 2) : [...short.slice(0, 2), ...shuffle(pool.filter(task => task.fullWriting)).slice(0, 1)];
+    });
+    return shuffle(selected).map(task => task.id);
+  }
+  function currentTask() { return TASKS.get(game.deck[game.history.length]); }
+  function currentTeam() { return game.history.length % game.config.teams.length; }
+  function emptyDraft(task) { return {choice: null, fields: (task.fields || []).map(() => ''), text: ''}; }
+  function getRemaining() {
+    if (!game) return 0;
+    return game.timer.running ? Math.max(0, game.timer.deadline - Date.now()) : game.timer.remaining;
+  }
+  function pauseTimer() {
+    if (!game) return;
+    game.timer.remaining = getRemaining();
+    game.timer.running = false;
+    game.timer.deadline = 0;
+  }
+  function resetRound(task, start = true) {
+    game.stage = 'question';
+    game.draft = emptyDraft(task);
+    game.feedback = null;
+    game.timer = {remaining: task.seconds * 1000, running: start && game.config.timer, deadline: start && game.config.timer ? Date.now() + task.seconds * 1000 : 0};
+  }
+  function serialisableGame() {
+    return {...game, timer: {remaining: getRemaining(), running: false, deadline: 0}};
+  }
+  function save() {
+    if (!game) return;
+    saved = serialisableGame();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); }
+    catch {
+      if (!storageWarning) {
+        storageWarning = true;
+        message('Przeglądarka nie pozwala zapisać postępu. Gra działa w tej karcie; przed jej zamknięciem zapisz wynik.', true);
+      }
+    }
+  }
+  function validDraft(draft, task) {
+    return draft && (draft.choice === null || (Number.isInteger(draft.choice) && draft.choice >= 0 && draft.choice < (task.options || []).length)) &&
+      Array.isArray(draft.fields) && draft.fields.length === (task.fields || []).length && draft.fields.every(v => typeof v === 'string' && v.length <= 200) &&
+      typeof draft.text === 'string' && draft.text.length <= 4000;
+  }
+  function validateSaved(value) {
+    if (!value || value.version !== VERSION || !value.config || ![12, 18, 30].includes(value.config.rounds)) return false;
+    const teams = value.config.teams;
+    if (!Array.isArray(teams) || ![2, 3].includes(teams.length) || !teams.every(v => typeof v === 'string' && v.trim() && v.length <= 28) || new Set(teams.map(normalise)).size !== teams.length || typeof value.config.timer !== 'boolean') return false;
+    if (!Array.isArray(value.deck) || value.deck.length !== value.config.rounds || new Set(value.deck).size !== value.deck.length || !value.deck.every(id => TASKS.has(id))) return false;
+    if (!Array.isArray(value.history) || value.history.length > value.deck.length || !value.history.every((item, index) => item && item.id === value.deck[index] && item.team === index % teams.length && [0, 1, 2].includes(item.score) && validDraft(item.draft, TASKS.get(item.id)))) return false;
+    if (!['question', 'feedback', 'finished'].includes(value.stage)) return false;
+    if (!value.timer || !Number.isFinite(value.timer.remaining) || value.timer.remaining < 0 || value.timer.remaining > 7200000) return false;
+    if (value.stage === 'finished') return value.history.length === value.deck.length;
+    if (value.history.length >= value.deck.length || !validDraft(value.draft, TASKS.get(value.deck[value.history.length]))) return false;
+    if (value.stage === 'feedback' && (!value.feedback || ![null, 0, 1, 2].includes(value.feedback.selected) || typeof value.feedback.paper !== 'boolean')) return false;
+    return true;
+  }
+  function readSave() {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      if (!value) return null;
+      const parsed = JSON.parse(value);
+      if (validateSaved(parsed)) return parsed;
+      message('Poprzedni zapis nie pasuje do tej wersji gry. Możesz rozpocząć nową sesję.');
+    } catch { message('Nie udało się odczytać poprzedniego zapisu. Możesz rozpocząć nową grę.'); }
+    return null;
+  }
+  function renderTeamFields() {
+    $('team-fields').querySelectorAll('input').forEach((input, i) => { setupNames[i] = input.value; });
+    const count = Number($('team-count').value);
+    $('team-fields').innerHTML = Array.from({length: count}, (_, i) => `<label class="team-field" for="team-${i}"><span>Drużyna ${i + 1}</span><input id="team-${i}" name="team-${i}" maxlength="28" value="${escape(setupNames[i] || defaults[i])}" autocomplete="off" spellcheck="false" required></label>`).join('');
+  }
+  function renderResume() {
+    $('resume-panel').hidden = !saved;
+    if (!saved) return;
+    $('resume-info').textContent = `${saved.config.teams.join(' · ')} — oceniono ${saved.history.length} z ${saved.deck.length} kart.`;
+    $('resume-btn').textContent = saved.stage === 'finished' ? 'Zobacz zapisany wynik' : 'Wznów grę';
+  }
+  function confirm(title, text, action, label = 'Potwierdź') {
+    confirmAction = action;
+    $('confirm-title').textContent = title;
+    $('confirm-text').textContent = text;
+    $('confirm-ok').textContent = label;
+    $('confirm-dialog').showModal();
+    $('confirm-cancel').focus();
+  }
+  function startGame(event) {
+    event.preventDefault();
+    const teams = [...$('team-fields').querySelectorAll('input')].map(input => input.value.trim().slice(0, 28));
+    if (teams.some(name => !name) || new Set(teams.map(normalise)).size !== teams.length) {
+      message('Wpisz różne, niepuste nazwy drużyn.', true);
+      $('team-0').focus(); return;
+    }
+    const config = {teams, rounds: Number(document.querySelector('[name="session-length"]:checked').value), timer: $('timer-enabled').checked};
+    const begin = () => {
+      game = {version: VERSION, config, deck: makeDeck(config.rounds), history: [], startedAt: new Date().toISOString()};
+      resetRound(TASKS.get(game.deck[0]));
+      save(); renderGame();
+    };
+    if (saved) confirm('Rozpocząć nową grę?', 'Nowa sesja zastąpi zapis tej gry w przeglądarce. Poprzedni wynik możesz wcześniej otworzyć i pobrać.', begin, 'Rozpocznij nową grę');
+    else begin();
+  }
+  function totals() {
+    return game.config.teams.map((name, team) => ({name, team, points: game.history.filter(item => item.team === team).reduce((sum, item) => sum + item.score, 0), turns: game.history.filter(item => item.team === team).length}));
+  }
+  function renderScoreboard() {
+    const active = currentTeam();
+    $('scoreboard').innerHTML = totals().map(team => `<div class="team-score ${team.team === active ? 'is-active' : ''}" data-team="${team.team}" ${team.team === active ? 'aria-current="true"' : ''}><div><span class="team-name">${escape(team.name)}</span><span class="team-turn">${team.team === active ? 'Teraz Wasza kolej' : `${team.turns} ocenionych kart`}</span></div><strong class="team-points">${team.points}<small> pkt</small></strong></div>`).join('');
+    $('round-label').textContent = `Karta ${game.history.length + 1} z ${game.deck.length}`;
+    $('round-progress').max = game.deck.length;
+    $('round-progress').value = game.history.length;
+    $('round-progress').setAttribute('aria-label', `Oceniono ${game.history.length} z ${game.deck.length} kart`);
+    $('undo-btn').disabled = game.history.length === 0;
+  }
+  function answerMarkup(task, readonly) {
+    const disabled = readonly ? 'disabled' : '';
+    if (task.type === 'choice') return `<fieldset class="choices" ${disabled}><legend class="sr-only">Wybierz jedną odpowiedź</legend>${task.options.map((option, i) => `<label class="choice"><input type="radio" name="choice" value="${i}" ${game.draft.choice === i ? 'checked' : ''}><span class="option-letter" aria-hidden="true">${'ABC'[i]}</span><span class="option-text" lang="en">${escape(option)}</span></label>`).join('')}</fieldset>`;
+    if (task.type === 'fields') return `<div class="field-list">${task.fields.map((field, i) => `<div class="answer-field"><label for="answer-${i}">${escape(field.label)}</label><input id="answer-${i}" name="answer-${i}" value="${escape(game.draft.fields[i])}" maxlength="200" lang="${field.language || 'en'}" aria-describedby="limit-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${disabled}><small id="limit-${i}">${task.fields.length === 1 ? '2 pkt' : '1 pkt'} · ${field.language === 'pl' ? 'Po polsku' : 'Po angielsku'} · maks. ${field.maxWords} ${field.maxWords === 1 ? 'wyraz' : field.maxWords <= 4 ? 'wyrazy' : 'wyrazów'}</small></div>`).join('')}</div>`;
+    return `<label class="writing-input" for="writing-answer"><span>Wasza wypowiedź po angielsku</span><textarea id="writing-answer" name="writing-answer" rows="9" maxlength="4000" lang="en" spellcheck="false" autocomplete="off" aria-describedby="word-count" ${disabled}>${escape(game.draft.text)}</textarea></label><p class="word-count" id="word-count">${wordCount(game.draft.text)} słów · cel: 50–120 słów, bez podanego początku</p><p class="empty-note">Możecie też pisać na kartce. Wypowiedź ocenia nauczyciel, a licznik słów jest pomocą.</p>`;
+  }
+  function renderQuestion() {
+    const task = currentTask();
+    const readonly = game.stage === 'feedback';
+    $('question-card').innerHTML = `<div class="task-heading"><span class="category-pill" data-category="${task.category}">${escape(CATEGORIES[task.category])}</span><span class="task-meta">${escape(task.format)} · maks. 2 pkt · ${escape(task.id.toUpperCase())}</span></div><h2 class="task-title">${escape(task.title)}</h2><p class="instruction">${escape(task.instruction)}</p><div class="task-layout ${task.context ? 'has-context' : 'no-context'}">${task.context ? `<section class="context-panel"><p class="source-label">Przeczytaj tekst</p><div class="source-text" lang="en">${escape(task.context)}</div></section>` : ''}<div class="response-panel"><p class="prompt" lang="${task.category === 'writing' && !task.fullWriting ? 'pl' : 'en'}">${escape(task.prompt)}</p><form class="answers-form" id="answer-form">${answerMarkup(task, readonly)}${readonly ? '' : '<div class="answer-actions"><button class="primary" type="submit">Sprawdź i pokaż wyjaśnienie <span aria-hidden="true">→</span></button><button class="quiet" id="paper-btn" type="button">Odpowiedź na kartce / pokaż klucz</button></div>'}</form></div></div>`;
+    if (readonly) return;
+    $('answer-form').addEventListener('submit', event => { event.preventDefault(); reveal(false); });
+    $('paper-btn').addEventListener('click', () => reveal(true));
+    $('answer-form').addEventListener('input', () => {
+      collectDraft();
+      if (task.type === 'teacher') $('word-count').textContent = `${wordCount(game.draft.text)} słów · cel: 50–120 słów, bez podanego początku`;
+      save();
+    });
+    $('answer-form').addEventListener('change', () => { collectDraft(); save(); });
+  }
+  function collectDraft() {
+    if (game.stage !== 'question') return;
+    const task = currentTask();
+    if (task.type === 'choice') {
+      const picked = document.querySelector('[name="choice"]:checked');
+      game.draft.choice = picked ? Number(picked.value) : null;
+    } else if (task.type === 'fields') game.draft.fields = task.fields.map((field, i) => $('answer-' + i).value.slice(0, 200));
+    else game.draft.text = $('writing-answer').value.slice(0, 4000);
+  }
+  function evaluate(task, draft) {
+    if (task.type === 'teacher') return {autoScore: null, results: []};
+    if (task.type === 'choice') return {autoScore: draft.choice === task.correct ? 2 : 0, results: []};
+    const results = task.fields.map((field, i) => ({
+      valid: wordCount(draft.fields[i]) <= field.maxWords && field.answers.some(answer => normalise(answer) === normalise(draft.fields[i])),
+      over: wordCount(draft.fields[i]) > field.maxWords
+    }));
+    return {autoScore: results.filter(result => result.valid).length * (task.fields.length === 1 ? 2 : 1), results};
+  }
+  function reveal(paper) {
+    if (game.stage !== 'question') return;
+    const task = currentTask();
+    collectDraft();
+    const missing = task.type === 'choice' ? game.draft.choice === null : task.type === 'fields' ? game.draft.fields.some(answer => !answer.trim()) : !game.draft.text.trim();
+    if (missing && !paper) {
+      message('Uzupełnij odpowiedź. Jeśli drużyna pracuje na kartce, wybierz „Odpowiedź na kartce / pokaż klucz”.', true);
+      return;
+    }
+    pauseTimer();
+    const result = evaluate(task, game.draft);
+    game.feedback = {...result, selected: paper ? null : result.autoScore, paper};
+    game.stage = 'feedback';
+    save(); renderGame(false);
+    $('feedback-panel').scrollIntoView({behavior: 'auto', block: 'start'});
+    $('feedback-heading').focus({preventScroll: true});
+    announce('Odkryto rozwiązanie i wyjaśnienie. Punkty zatwierdza nauczyciel.');
+  }
+  function feedbackMarkup(task) {
+    const data = game.feedback;
+    const evaluated = evaluate(task, game.draft);
+    const isManual = data.paper || task.type === 'teacher';
+    const status = isManual ? 'Czas na ocenę nauczyciela' : `${task.type === 'fields' ? 'Podpowiedź z klucza' : 'Wynik odpowiedzi'}: ${evaluated.autoScore}/2 pkt`;
+    const checks = !isManual && task.type === 'fields' ? `<ul class="field-checks">${evaluated.results.map((result, i) => `<li>${result.valid ? '✓' : '○'} Luka ${i + 1}: ${result.valid ? 'zgodna z kluczem' : result.over ? 'przekroczony limit wyrazów — sprawdź z nauczycielem' : 'do sprawdzenia z nauczycielem'}</li>`).join('')}</ul>` : '';
+    const rubric = task.rubric?.length ? `<div class="rubric"><h4>Kryteria tej karty</h4><ul>${task.rubric.map((line, i) => `<li><strong>${i} pkt:</strong> ${escape(line)}</li>`).join('')}</ul></div>` : `<p class="score-help">${task.type === 'choice' ? 'Wybór A–C: 2 pkt za poprawną odpowiedź, 0 pkt za błędną. W tym zadaniu nie przyznajemy punktu częściowego.' : task.fields.length === 2 ? 'Po 1 pkt za każdą poprawną lukę. Nauczyciel może uznać równoważny wariant odpowiedzi.' : '2 pkt za w pełni poprawne uzupełnienie, 0 pkt za błędne. W tej transformacji nie przyznajemy punktu częściowego.'}</p>`;
+    const allowed = task.type === 'choice' || (task.type === 'fields' && task.fields.length === 1) ? [0, 2] : [0, 1, 2];
+    return `<div class="feedback-top"><div><p class="source-label">ZATRZYMAJMY SIĘ NA CHWILĘ</p><h3 id="feedback-heading" tabindex="-1">${status}</h3></div><span class="feedback-result" aria-hidden="true">${isManual ? '✎' : evaluated.autoScore === 2 ? '✓' : '→'}</span></div>${checks}<div class="feedback-model"><h4>${task.type === 'teacher' ? 'Przykładowa wypowiedź' : 'Rozwiązanie'}</h4><p lang="${task.category === 'writing' && !task.fullWriting ? 'pl' : 'en'}">${escape(task.model)}</p></div><div class="feedback-explanation"><h4>Dlaczego tak?</h4><p>${escape(task.explanation)}</p></div><p class="teacher-note"><strong>Dla nauczyciela:</strong> ${escape(task.teacherNote)}</p>${rubric}<fieldset class="score-picker"><legend>Punkty dla ${escape(game.config.teams[currentTeam()])}</legend>${allowed.map(score => `<label class="score-option"><input type="radio" name="award" value="${score}" ${data.selected === score ? 'checked' : ''}><span>${score} pkt</span></label>`).join('')}</fieldset><div class="feedback-actions"><p>Punkty trafią na tablicę po zatwierdzeniu.</p><button class="primary" id="confirm-score" type="button" ${data.selected === null ? 'disabled' : ''}>${confirmScoreLabel()}</button></div>`;
+  }
+  function confirmScoreLabel() {
+    const score = game.feedback.selected;
+    if (score === null) return 'Najpierw wybierz punkty';
+    return `Zapisz ${score} pkt ${game.history.length + 1 === game.deck.length ? 'i pokaż wyniki' : 'i przejdź dalej'} →`;
+  }
+  function renderFeedback() {
+    $('feedback-panel').hidden = game.stage !== 'feedback';
+    if (game.stage !== 'feedback') { $('feedback-panel').replaceChildren(); return; }
+    $('feedback-panel').innerHTML = feedbackMarkup(currentTask());
+    $('feedback-panel').querySelectorAll('[name="award"]').forEach(input => input.addEventListener('change', () => {
+      game.feedback.selected = Number(input.value);
+      $('confirm-score').disabled = false;
+      $('confirm-score').textContent = confirmScoreLabel(); save();
+    }));
+    $('confirm-score').addEventListener('click', commitScore);
+  }
+  function commitScore() {
+    if (game.stage !== 'feedback' || ![0, 1, 2].includes(game.feedback.selected)) return;
+    const task = currentTask();
+    const score = game.feedback.selected;
+    const evaluated = evaluate(task, game.draft);
+    game.history.push({id: task.id, team: currentTeam(), score, draft: structuredClone(game.draft), autoScore: game.feedback.paper ? null : evaluated.autoScore, paper: game.feedback.paper});
+    if (game.history.length === game.deck.length) {
+      game.stage = 'finished'; game.finishedAt = new Date().toISOString();
+      save(); renderSummary();
+    } else {
+      resetRound(currentTask()); save(); renderGame();
+      announce(`Zapisano ${score} punktów. Teraz odpowiada ${game.config.teams[currentTeam()]}.`);
+    }
+  }
+  function renderTimer() {
+    if (!game || screen !== 'game') return;
+    $('timer-box').hidden = !game.config.timer;
+    const seconds = Math.ceil(getRemaining() / 1000);
+    $('timer-display').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+    $('timer-display').setAttribute('aria-label', seconds === 0 ? 'Minął czas orientacyjny' : `Pozostało ${Math.floor(seconds / 60)} minut ${seconds % 60} sekund`);
+    $('timer-box').classList.toggle('time-up', seconds === 0);
+    $('timer-toggle').textContent = game.timer.running ? 'Pauza' : seconds === 0 ? 'Od nowa' : 'Start czasu';
+    $('timer-toggle').disabled = game.stage !== 'question';
+    $('timer-plus').disabled = game.stage !== 'question' || getRemaining() >= 7170000;
+  }
+  function renderGame(focus = true) {
+    showScreen('game'); renderScoreboard(); renderQuestion(); renderFeedback(); renderTimer();
+    if (focus) { window.scrollTo({top: 0, behavior: 'auto'}); $('question-card').focus({preventScroll: true}); }
+  }
+  function draftText(task, draft, paper) {
+    if (paper) return 'Odpowiedź na kartce / ustalona przez drużynę.';
+    if (task.type === 'choice') return draft.choice === null ? 'Brak odpowiedzi.' : `${'ABC'[draft.choice]}. ${task.options[draft.choice]}`;
+    if (task.type === 'fields') return draft.fields.map((answer, i) => `${i + 1}. ${answer || '—'}`).join('\n');
+    return draft.text || 'Brak wpisanej wypowiedzi.';
+  }
+  function renderSummary() {
+    pauseTimer(); showScreen('summary');
+    const scores = totals();
+    const best = Math.max(...scores.map(team => team.points));
+    const winners = scores.filter(team => team.points === best);
+    const headline = winners.length === scores.length ? 'Dziś mamy remis!' : winners.length > 1 ? `Remis na pierwszym miejscu!` : `Brawo, ${winners[0].name}!`;
+    const categories = Object.entries(CATEGORIES).map(([id, name]) => {
+      const cards = game.history.filter(item => TASKS.get(item.id).category === id);
+      return {id, name, cards: cards.length, points: cards.reduce((sum, item) => sum + item.score, 0)};
+    });
+    $('summary-content').innerHTML = `<div class="summary-hero"><p class="source-label">CHALLENGE COMPLETED</p><h1 id="summary-heading" tabindex="-1">${escape(headline)}</h1><p>${game.history.length} kart za Wami. Każde wyjaśnienie to kolejny krok do pewniejszego angielskiego.</p>${winners.length > 1 && winners.length < scores.length ? `<p>Wspólne pierwsze miejsce: ${winners.map(team => escape(team.name)).join(' i ')}.</p>` : ''}</div><div class="table-wrap"><table class="result-table"><caption>Wyniki drużyn — punkty gry</caption><thead><tr><th scope="col">Drużyna</th><th scope="col">Punkty</th><th scope="col">Ocenione karty</th><th scope="col">Wykorzystane punkty</th></tr></thead><tbody>${scores.map(team => `<tr><th scope="row">${escape(team.name)}${team.points === best ? ' ★' : ''}</th><td><strong>${team.points} / ${team.turns * 2}</strong></td><td>${team.turns}</td><td>${Math.round(team.points / (team.turns * 2) * 100)}%</td></tr>`).join('')}</tbody></table></div><p class="empty-note">To wynik tej gry, a nie prognoza wyniku egzaminu. Punkty i kryteria są autorskie.</p><h2>Co już umiemy, do czego wrócimy?</h2><div class="category-results">${categories.map(category => `<div class="category-result"><span>${escape(category.name)}</span><strong>${category.points}/${category.cards * 2}</strong><progress value="${category.points}" max="${category.cards * 2}" aria-label="${escape(category.name)}: ${category.points} z ${category.cards * 2} punktów"></progress></div>`).join('')}</div><h2>Wasze odpowiedzi i wyjaśnienia</h2><p class="empty-note">Otwórz kartę, aby wrócić do rozwiązania. Kolejność odpowiada rozegranej sesji.</p><div class="review-list">${game.history.map((item, i) => {
+      const task = TASKS.get(item.id);
+      return `<details class="review-entry"><summary><span>${i + 1}. ${escape(task.title)} <small>· ${escape(game.config.teams[item.team])}</small></span><strong>${item.score}/2 pkt</strong></summary><div class="review-body"><p class="instruction">${escape(task.instruction)}</p>${task.context ? `<div class="source-text" lang="en">${escape(task.context)}</div>` : ''}<p class="prompt">${escape(task.prompt)}</p><h4>Wasza odpowiedź</h4><p class="source-text">${escape(draftText(task, item.draft, item.paper))}</p><h4>${task.type === 'teacher' ? 'Przykładowa wypowiedź' : 'Rozwiązanie'}</h4><p class="source-text">${escape(task.model)}</p><h4>Dlaczego tak?</h4><p>${escape(task.explanation)}</p><p class="teacher-note">${escape(task.teacherNote)}</p></div></details>`;
+    }).join('')}</div>`;
+    window.scrollTo({top: 0, behavior: 'auto'}); $('summary-heading').focus({preventScroll: true});
+  }
+  function undo() {
+    if (!game || !game.history.length) return;
+    pauseTimer(); renderTimer();
+    confirm('Cofnąć ostatnią ocenę?', 'Ostatnie punkty zostaną odjęte. Wrócisz do poprzedniej karty i ustalisz ocenę ponownie. Bieżące niewysłane odpowiedzi zostaną zastąpione.', () => {
+      const previous = game.history.pop();
+      resetRound(TASKS.get(previous.id), false);
+      game.draft = previous.draft;
+      game.stage = 'feedback';
+      game.feedback = {...evaluate(TASKS.get(previous.id), previous.draft), selected: previous.score, paper: !!previous.paper};
+      save(); renderGame();
+      announce('Cofnięto ostatnią ocenę. Ustal punkty ponownie.');
+    }, 'Cofnij ocenę');
+  }
+  function exportResults() {
+    if (!game || game.stage !== 'finished') return;
+    const lines = ['GMorning!English — E8 Challenge', 'Wynik gry; punktacja autorska, niezależna od oceny CKE.', `Rozegrane karty: ${game.history.length}`, '', ...totals().map(team => `${team.name}: ${team.points}/${team.turns * 2} pkt (${team.turns} kart)`), '', 'PRZEGLĄD ODPOWIEDZI', ...game.history.flatMap((item, i) => {
+      const task = TASKS.get(item.id);
+      return ['', `${i + 1}. ${task.title} [${task.id}] — ${game.config.teams[item.team]} — ${item.score}/2 pkt`, `Odpowiedź drużyny: ${draftText(task, item.draft, item.paper)}`, `Rozwiązanie / przykład: ${task.model}`, `Wyjaśnienie: ${task.explanation}`];
+    })];
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = 'E8_Challenge_wynik.txt';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    message('Przygotowano plik z wynikiem i wyjaśnieniami.');
+  }
+  function resume() {
+    if (!saved) return;
+    game = structuredClone(saved);
+    if (game.stage === 'finished') { renderSummary(); return; }
+    game.timer.running = false; game.timer.deadline = 0;
+    if (game.stage === 'feedback') game.feedback = {...evaluate(currentTask(), game.draft), selected: game.feedback.selected, paper: game.feedback.paper};
+    renderGame();
+    if (game.config.timer && game.stage === 'question') message('Wznowiono grę. Minutnik jest wstrzymany — uruchom go, kiedy drużyna będzie gotowa.');
+  }
+  $('setup-form').addEventListener('submit', startGame);
+  $('team-count').addEventListener('change', renderTeamFields);
+  $('resume-btn').addEventListener('click', resume);
+  $('home-btn').addEventListener('click', () => { pauseTimer(); save(); showScreen('setup'); renderResume(); window.scrollTo({top: 0}); $('resume-btn').focus(); });
+  $('undo-btn').addEventListener('click', undo);
+  $('timer-toggle').addEventListener('click', () => {
+    if (!game || game.stage !== 'question') return;
+    if (game.timer.running) pauseTimer();
+    else { if (game.timer.remaining <= 0) game.timer.remaining = currentTask().seconds * 1000; game.timer.running = true; game.timer.deadline = Date.now() + game.timer.remaining; }
+    save(); renderTimer();
+  });
+  $('timer-plus').addEventListener('click', () => {
+    if (!game || game.stage !== 'question' || getRemaining() >= 7170000) return;
+    if (game.timer.running) game.timer.deadline += 30000; else game.timer.remaining += 30000;
+    save(); renderTimer();
+  });
+  $('export-btn').addEventListener('click', exportResults);
+  $('new-btn').addEventListener('click', () => { showScreen('setup'); renderResume(); $('team-count').focus(); window.scrollTo({top: 0}); });
+  $('confirm-ok').addEventListener('click', () => { const action = confirmAction; confirmAction = null; $('confirm-dialog').close(); if (action) action(); });
+  $('confirm-cancel').addEventListener('click', () => { confirmAction = null; $('confirm-dialog').close(); });
+  $('confirm-dialog').addEventListener('cancel', () => { confirmAction = null; });
+  $('view-toggle').addEventListener('click', () => {
+    const on = document.body.classList.toggle('board-mode');
+    $('view-toggle').setAttribute('aria-pressed', String(on));
+    $('view-toggle').textContent = on ? 'Zwykły widok' : 'Widok tablicy';
+  });
+  $('fullscreen-btn').addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+      else message('Pełny ekran nie jest dostępny w tej przeglądarce. Możesz włączyć widok tablicy.');
+    } catch { message('Przeglądarka nie włączyła pełnego ekranu. Możesz skorzystać z widoku tablicy.'); }
+  });
+  document.addEventListener('fullscreenchange', () => { $('fullscreen-btn').textContent = document.fullscreenElement ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran'; });
+  window.addEventListener('pagehide', () => { if (game) { pauseTimer(); save(); } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && game && game.timer.running) { pauseTimer(); save(); renderTimer(); }
+  });
+  setInterval(() => {
+    if (!game || screen !== 'game' || game.stage !== 'question' || !game.timer.running) return;
+    if (getRemaining() <= 0) {
+      pauseTimer(); save();
+      announce('Minął czas orientacyjny. Dokończcie odpowiedź albo dodajcie czas. Punkty nie są odejmowane.');
+      message('Czas minął. Możecie dokończyć odpowiedź lub dodać 30 sekund.');
+    }
+    renderTimer();
+  }, 250);
+
+  renderTeamFields(); saved = readSave(); renderResume();
+})();
+</script>
+</body>
+</html>
