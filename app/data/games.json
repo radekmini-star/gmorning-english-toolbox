@@ -1,6 +1,35 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "games": [
+    {
+      "id": "at-the-skatepark",
+      "title": "At the Skatepark – Past Continuous i Past Simple",
+      "description": "Wybierz sam Past Continuous lub połącz go z Past Simple. W każdym wariancie czeka 6 rund z ilustracją, układaniem zdań i mówieniem. Gra solo lub dla 2–4 drużyn.",
+      "grades": [
+        "5",
+        "6",
+        "7"
+      ],
+      "level": "A2+",
+      "topics": [
+        "Past Continuous",
+        "Past Simple",
+        "when",
+        "while",
+        "czasy przeszłe",
+        "gramatyka",
+        "speaking",
+        "opis obrazka",
+        "skatepark"
+      ],
+      "url": "games/at-the-skatepark.html",
+      "source": "GMorning!English",
+      "assetBytes": 736048,
+      "thumbnail": "assets/game-previews/at-the-skatepark.jpg",
+      "thumbnailAlt": "At the Skatepark – ilustracja z gry przedstawiająca dzieci w skateparku",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
+    },
     {
       "id": "e8-challenge",
       "title": "E8 Challenge – egzaminacyjna gra drużynowa",
