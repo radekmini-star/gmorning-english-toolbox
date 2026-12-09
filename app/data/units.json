@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-09",
   "units": [
     {
       "id": "kids-can-1-u1",
@@ -4745,6 +4745,554 @@
               "Przyszłe plany",
               "grammar",
               "Present Continuous for arrangements"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stay-brainy-4-u3",
+      "grade": 4,
+      "grades": [
+        4
+      ],
+      "textbook": "Stay Brainy 4",
+      "unit": 3,
+      "title": "Our possessions",
+      "sourceProductIds": [
+        "stay-brainy-4-unit-3"
+      ],
+      "sourceUrls": [
+        "https://zlotynauczyciel.pl/pl_PL/products/stay-brainy-4-unit-3"
+      ],
+      "confidence": "high",
+      "scope": "Wybrany zakres potwierdzony w autorskim pakiecie GMorning!English: rzeczy osobiste, ubrania, określanie właściciela, this/that/these/those oraz ceny i dialog w sklepie.",
+      "topics": [
+        "rzeczy osobiste",
+        "ubrania i buty",
+        "my / your / his / her / our / their",
+        "Whose i forma ’s",
+        "this / that / these / those",
+        "is / are i krótkie odpowiedzi",
+        "How much is / are",
+        "ceny w funtach",
+        "dialog w sklepie"
+      ],
+      "notes": "Nowe zadania opracowano na podstawie tematów i struktur obecnych w autorskim PDF „Stay Brainy 4unit 3.pdf”. Nie są kopią ćwiczeń ani deklaracją pełnego zakresu rozdziału podręcznika. Modelowe odpowiedzi do zadań otwartych są przykładami; uczeń może opisywać wymyślone rzeczy i osoby. Have got służy wyłącznie jako pomocniczy wzorzec wypowiedzi obecny w materiale, nie jako osobny cel gramatyczny rozdziału.",
+      "sourceSnapshotDate": "2026-12-09",
+      "sourceEvidence": {
+        "checkedDate": "2026-12-09",
+        "kind": "Autorski PDF GMorning!English udostępniony przez autora; powiązanie produktu i rozdziału potwierdzone wpisem w app/data/catalog.json.",
+        "fileName": "Stay Brainy 4unit 3.pdf",
+        "summary": "Sprawdzono tekst źródłowego pakietu. Dobór treści opiera się na poniższych kartach, nie na przypuszczeniu wynikającym z samego tytułu Our possessions.",
+        "sections": [
+          {
+            "cards": [
+              1,
+              2
+            ],
+            "pdfPages": [
+              2,
+              3
+            ],
+            "confirmed": "Przedmioty osobiste; is/are; pomocniczy wzorzec I’ve got przy pakowaniu."
+          },
+          {
+            "cards": [
+              3,
+              4,
+              6
+            ],
+            "pdfPages": [
+              4,
+              5,
+              7
+            ],
+            "confirmed": "My, your, his, her, our, their; Whose; własność z ’s; pytania o właściciela."
+          },
+          {
+            "cards": [
+              7,
+              8
+            ],
+            "pdfPages": [
+              8,
+              9
+            ],
+            "confirmed": "Ubrania i buty; kolory; opisy rzeczy przez my ... is/are ..."
+          },
+          {
+            "cards": [
+              9,
+              10
+            ],
+            "pdfPages": [
+              10,
+              11
+            ],
+            "confirmed": "This/that/these/those z odległością; What is/are; krótkie odpowiedzi."
+          },
+          {
+            "cards": [
+              11,
+              12,
+              18
+            ],
+            "pdfPages": [
+              12,
+              13,
+              19
+            ],
+            "confirmed": "How much is/are; ceny w pełnych funtach; płatność, reszta i dialog w sklepie."
+          }
+        ]
+      },
+      "contentIsOriginal": true,
+      "content": {
+        "vocab": [
+          {
+            "en": "keys",
+            "pl": "klucze"
+          },
+          {
+            "en": "wallet",
+            "pl": "portfel"
+          },
+          {
+            "en": "headphones",
+            "pl": "słuchawki"
+          },
+          {
+            "en": "comb",
+            "pl": "grzebień"
+          },
+          {
+            "en": "tissues",
+            "pl": "chusteczki higieniczne"
+          },
+          {
+            "en": "smartphone",
+            "pl": "smartfon"
+          },
+          {
+            "en": "remote",
+            "pl": "pilot do telewizora"
+          },
+          {
+            "en": "umbrella",
+            "pl": "parasol"
+          },
+          {
+            "en": "hairbrush",
+            "pl": "szczotka do włosów"
+          },
+          {
+            "en": "memory stick",
+            "pl": "pendrive / pamięć USB"
+          },
+          {
+            "en": "purse",
+            "pl": "portmonetka"
+          },
+          {
+            "en": "charger",
+            "pl": "ładowarka"
+          },
+          {
+            "en": "T-shirt",
+            "pl": "koszulka z krótkim rękawem"
+          },
+          {
+            "en": "trousers",
+            "pl": "spodnie"
+          },
+          {
+            "en": "shorts",
+            "pl": "krótkie spodenki"
+          },
+          {
+            "en": "skirt",
+            "pl": "spódnica"
+          },
+          {
+            "en": "dress",
+            "pl": "sukienka"
+          },
+          {
+            "en": "shirt",
+            "pl": "koszula"
+          },
+          {
+            "en": "sweater",
+            "pl": "sweter"
+          },
+          {
+            "en": "jacket",
+            "pl": "kurtka"
+          },
+          {
+            "en": "cap",
+            "pl": "czapka z daszkiem"
+          },
+          {
+            "en": "socks",
+            "pl": "skarpetki"
+          },
+          {
+            "en": "shoes",
+            "pl": "buty"
+          },
+          {
+            "en": "trainers",
+            "pl": "buty sportowe"
+          },
+          {
+            "en": "sandals",
+            "pl": "sandały"
+          }
+        ],
+        "sentences": [],
+        "questions": [
+          {
+            "q": "What is in your bag?",
+            "hint": "I’ve got ... and ...",
+            "instruction": "Wymyśl zawartość plecaka postaci. Wymień trzy rzeczy.",
+            "answer": "I’ve got a comb, some tissues and an umbrella."
+          },
+          {
+            "q": "What colour is your umbrella? Is it big or small?",
+            "hint": "My umbrella is ... It is ...",
+            "instruction": "Możesz opisać wymyśloną parasolkę.",
+            "answer": "My umbrella is orange. It is small."
+          },
+          {
+            "q": "Whose smartphone is it?",
+            "hint": "It’s ...’s smartphone.",
+            "setup": "Wyobraź sobie smartfon z etykietą „Ava”.",
+            "answer": "It’s Ava’s smartphone."
+          },
+          {
+            "q": "Whose keys are they?",
+            "hint": "They’re ...’s keys.",
+            "instruction": "Wymyśl imię właściciela kluczy i odpowiedz.",
+            "answer": "They’re Oscar’s keys."
+          },
+          {
+            "q": "What are these? Are they your trainers?",
+            "hint": "They’re ... Yes, they are. / No, they aren’t.",
+            "setup": "Wyobraź sobie parę butów sportowych blisko ciebie. Wymyśl ich właściciela.",
+            "answer": "They’re trainers. No, they aren’t. They’re Mia’s trainers."
+          },
+          {
+            "q": "Is that your cap?",
+            "hint": "Yes, it is. / No, it isn’t. It’s ...’s cap.",
+            "setup": "Wyobraź sobie czapkę daleko od ciebie. Wymyśl jej właściciela.",
+            "answer": "No, it isn’t. It’s Leo’s cap."
+          },
+          {
+            "q": "How much is this wallet?",
+            "hint": "It’s ... pounds.",
+            "setup": "W fikcyjnym sklepie portfel kosztuje £12.",
+            "answer": "It’s twelve pounds."
+          },
+          {
+            "q": "How much are those sandals?",
+            "hint": "They’re ... pounds.",
+            "setup": "W fikcyjnym sklepie para sandałów kosztuje £16.",
+            "answer": "They’re sixteen pounds."
+          }
+        ],
+        "pairActivities": [
+          {
+            "id": "gm-sb4-u3-p01",
+            "grade": 4,
+            "kind": "speaking",
+            "level": "A1",
+            "domain": "education",
+            "topic": "Our possessions",
+            "grammar_focus": "Whose; possessive adjectives; possessive ’s; short answers",
+            "format": "dialogue",
+            "title_pl": "Biuro rzeczy znalezionych",
+            "instruction_pl": "Osoba A znalazła dwie rzeczy i pyta o właściciela. Osoba B odpowiada zgodnie ze swoją rolą. Potem zamieńcie się rolami.",
+            "prompt_en": "A: A purple umbrella and white headphones are here. Ask who owns them.\nB: Your umbrella is purple. The white headphones are Ruby’s.",
+            "support_en": "Whose ... is it? · Is this your ...? · Are these your ...? · It’s my ... · They’re ...’s ...",
+            "answer_en": "A: Whose umbrella is it? B: It’s my umbrella. A: Are these your headphones? B: No, they aren’t. They’re Ruby’s headphones.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem. W tej roli parasolka należy do B, a słuchawki do Ruby. Akceptuj pytanie Whose headphones are they? oraz formy pełne It is / They are. Obie osoby powinny zabrać głos.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Zagrajcie najpierw tylko scenkę z parasolką, korzystając z ramki.",
+            "harder_pl": "Odegrajcie tę samą scenkę bez ramki, zachowując wskazanych właścicieli.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "speaking"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-p02",
+            "grade": 4,
+            "kind": "speaking",
+            "level": "A1",
+            "domain": "person",
+            "topic": "Our possessions",
+            "grammar_focus": "Is it ...?; short answers; colours",
+            "format": "dialogue",
+            "title_pl": "Zgadnij rzecz po kolorze",
+            "instruction_pl": "A wybiera w myślach jeden przedmiot z listy. B zadaje pytania o kolor i zgaduje nazwę. Zamieńcie się rolami i wybierzcie inną rzecz.",
+            "prompt_en": "Choose: a green wallet, a yellow comb or a blue cap.\nA: Choose one item. Do not say its name.\nB: Ask about its colour. Then guess the item.",
+            "support_en": "Is it green / yellow / blue? · Is it a ...? · Yes, it is. · No, it isn’t.",
+            "answer_en": "B: Is it yellow? A: No, it isn’t. B: Is it blue? A: Yes, it is. B: Is it a cap? A: Yes, it is.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model dotyczy niebieskiej czapki. Dla zielonego przedmiotu poprawną nazwą jest wallet, a dla żółtego comb. Oceń zgodność odpowiedzi z wybraną rzeczą; nie wymagaj użycia identycznego dialogu.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wybierajcie tylko między zielonym portfelem a niebieską czapką.",
+            "harder_pl": "Po odgadnięciu nazwij rzecz pełnym zdaniem, np. It’s a blue cap.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "speaking"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-p03",
+            "grade": 4,
+            "kind": "speaking",
+            "level": "A1",
+            "domain": "person",
+            "topic": "Our possessions",
+            "grammar_focus": "This / that / these / those; What is / are; It’s / They’re",
+            "format": "dialogue",
+            "title_pl": "Tutaj i tam",
+            "instruction_pl": "Wyobraźcie sobie rzeczy z opisu. A zadaje dwa pytania: jedno o coś blisko, drugie o coś daleko. B nazywa rzeczy. Potem zamieńcie się rolami.",
+            "prompt_en": "Near the person asking: one hairbrush and two keys.\nFar from the person asking: one jacket and two socks.\nAsk: What is this / that? What are these / those?",
+            "support_en": "What is this / that? · What are these / those? · It’s a ... · They’re ...",
+            "answer_en": "A: What is this? B: It’s a hairbrush. A: What are those? B: They’re socks.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem. Pozostałe poprawne pary: What are these? — They’re keys. What is that? — It’s a jacket. Blisko i daleko odnoszą się do osoby, która właśnie pyta.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wykorzystajcie tylko szczotkę blisko i skarpetki daleko.",
+            "harder_pl": "Zapytajcie o wszystkie cztery rzeczy lub grupy rzeczy. Wskazówki dla nauczyciela podają wszystkie odpowiedzi.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "speaking"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-p04",
+            "grade": 4,
+            "kind": "speaking",
+            "level": "A1",
+            "domain": "shopping",
+            "topic": "Our possessions",
+            "grammar_focus": "How much is / are; prices in pounds; shopping phrases",
+            "format": "dialogue",
+            "title_pl": "Sklep za dziesięć funtów",
+            "instruction_pl": "A jest klientem, B sprzedawcą. W pierwszej rundzie kupcie czapkę, w drugiej zamieńcie się rolami i kupcie skarpetki. Za każdym razem klient płaci £10. Podajcie cenę i resztę.",
+            "prompt_en": "Price list: cap £7; socks £4.\nCustomer: Ask the price. Pay ten pounds.\nShop assistant: Say the price. Give the item and the correct change.",
+            "support_en": "How much is this ...? · How much are these ...? · It’s ... pounds. · They’re ... pounds. · Here you are. · Here’s your change. · Goodbye!",
+            "answer_en": "Round 1 — A: Good morning. How much is this cap? B: It’s seven pounds. A: Here you are. Ten pounds. B: Thank you. Here is your cap. Here’s your change: three pounds. A: Thank you. Goodbye! B: Have a good day! Round 2 — A: How much are these socks? B: They’re four pounds. A: Here you are. Ten pounds. B: Thank you. Here are your socks. Here’s your change: six pounds. A: Thank you. Goodbye! B: Goodbye!",
+            "answer_type": "open",
+            "teacher_note_pl": "Dialogi są przykładami. Kontrola ceny i reszty: cap £7, reszta £3; socks £4, reszta £6. Po zamianie uczniów A nadal oznacza rolę klienta. Akceptuj inne uprzejme zakończenia i pełne formy It is / They are.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Zagrajcie jedną rundę, korzystając z ramki i zapisując wcześniej resztę.",
+            "harder_pl": "Odegrajcie obie rundy bez ramki, zachowując te same ceny i sposób płatności.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "speaking"
+            ]
+          }
+        ],
+        "grammarActivities": [
+          {
+            "id": "gm-sb4-u3-g01",
+            "grade": 4,
+            "kind": "grammar",
+            "level": "A1",
+            "domain": "person",
+            "topic": "Our possessions",
+            "grammar_focus": "Possessive adjectives: my / your / his / her / our / their",
+            "format": "guided practice",
+            "title_pl": "Kto jest właścicielem?",
+            "instruction_pl": "Uzupełnij zdania wyrazami z ramki. Zaimek w nawiasie wskazuje właściciela. Każdego wyrazu użyj raz.",
+            "prompt_en": "1. These are ____ headphones. (I)\n2. Is this ____ charger? (you)\n3. That is ____ wallet. (he)\n4. This is ____ umbrella. (she)\n5. Those are ____ keys. (we)\n6. These are ____ trainers. (they)",
+            "support_en": "her · our · my · their · your · his",
+            "answer_en": "1. my; 2. your; 3. his; 4. her; 5. our; 6. their.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Zaimek w nawiasie wskazuje właściciela rzeczy i pomaga dobrać formę dzierżawczą. Sprawdź wszystkie sześć form.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Najpierw odczytajcie zaimki w nawiasach i dopasujcie do nich formy z ramki.",
+            "harder_pl": "Zasłoń ramkę i wykonaj zadanie ponownie. Klucz pozostaje ten sam.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "grammar"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-g02",
+            "grade": 4,
+            "kind": "grammar",
+            "level": "A1",
+            "domain": "person",
+            "topic": "Our possessions",
+            "grammar_focus": "Whose; possessive ’s; is / are",
+            "format": "guided practice",
+            "title_pl": "Do kogo to należy?",
+            "instruction_pl": "W lukach 1 i 3 wybierz is albo are. W lukach 2 i 4 dodaj do imienia formę ’s.",
+            "prompt_en": "1. Whose wallet ____ it? (is / are)\n2. It is ____ wallet. (Maya)\n3. Whose trainers ____ they? (is / are)\n4. They are ____ trainers. (Owen)",
+            "support_en": "Whose ... is it? · Whose ... are they? · owner + ’s",
+            "answer_en": "1. is; 2. Maya’s; 3. are; 4. Owen’s.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Akceptuj apostrof prosty lub typograficzny: Maya's / Maya’s, Owen's / Owen’s. Pełne pary: Whose wallet is it? It is Maya’s wallet. Whose trainers are they? They are Owen’s trainers.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Podkreśl wallet oraz trainers i ustal, czy pasuje it, czy they.",
+            "harder_pl": "Przeczytaj obie pary pytań i odpowiedzi z pamięci, bez ramki.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "grammar"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-g03",
+            "grade": 4,
+            "kind": "grammar",
+            "level": "A1",
+            "domain": "person",
+            "topic": "Our possessions",
+            "grammar_focus": "This / that / these / those",
+            "format": "guided practice",
+            "title_pl": "Blisko czy daleko?",
+            "instruction_pl": "Uzupełnij luki: this, that, these lub those. Wskazówki określają liczbę i odległość. Zacznij wielką literą.",
+            "prompt_en": "1. ____ is a purple umbrella. (jedna rzecz blisko)\n2. ____ is a grey charger. (jedna rzecz daleko)\n3. ____ are brown shoes. (kilka rzeczy blisko)\n4. ____ are green hairbrushes. (kilka rzeczy daleko)",
+            "support_en": "this · that · these · those",
+            "answer_en": "1. This; 2. That; 3. These; 4. Those.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Odpowiedź wynika zarówno z odległości podanej w nawiasie, jak i z liczby rzeczy. Samo is/are nie rozstrzyga między blisko a daleko.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Najpierw wskaż gestem blisko lub daleko, a następnie pokaż jeden lub kilka palców.",
+            "harder_pl": "Zasłoń ramkę i wyjaśnij po polsku, dlaczego w każdej luce pasuje wybrana forma.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "grammar"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-g04",
+            "grade": 4,
+            "kind": "grammar",
+            "level": "A1",
+            "domain": "person",
+            "topic": "Our possessions",
+            "grammar_focus": "Demonstrative questions; short answers with be",
+            "format": "guided practice",
+            "title_pl": "Dwa krótkie dialogi",
+            "instruction_pl": "Ułóż pytania i krótkie odpowiedzi. W każdym wierszu użyj wszystkich wyrazów. Wiersze 1–2 oraz 3–4 tworzą dialogi.",
+            "prompt_en": "1. this / Is / your / purse / ?\n2. No, / isn’t / it / .\n3. those / Are / your / socks / ?\n4. are / they / Yes, / .",
+            "support_en": "Pytanie: Is / Are ...? · Odpowiedź: Yes, ... / No, ...",
+            "answer_en": "1. Is this your purse? 2. No, it isn’t. 3. Are those your socks? 4. Yes, they are.",
+            "answer_type": "closed",
+            "teacher_note_pl": "W pytaniach zachowaj this i those. W krótkich odpowiedziach użyj it i they. W tym zadaniu odpowiedź 2 ma zachować podane isn’t.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Zacznij pytania od Is oraz Are, a odpowiedzi od No oraz Yes.",
+            "harder_pl": "Odegraj oba gotowe dialogi bez patrzenia na rozsypanki.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "grammar"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-g05",
+            "grade": 4,
+            "kind": "grammar",
+            "level": "A1",
+            "domain": "shopping",
+            "topic": "Our possessions",
+            "grammar_focus": "How much is / are; prices in pounds",
+            "format": "guided practice",
+            "title_pl": "Ceny w małym sklepie",
+            "instruction_pl": "W lukach 1 i 3 wpisz is albo are. W lukach 2 i 4 zapisz cenę słownie, zgodnie z cennikiem.",
+            "prompt_en": "1. How much ____ this cap?\n2. It is ____ pounds.\n3. How much ____ these trainers?\n4. They are ____ pounds.",
+            "support_en": "Price list: cap £9 · trainers £18. How much ...? It is ... / They are ...",
+            "answer_en": "1. is; 2. nine; 3. are; 4. eighteen.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Pełne odpowiedzi: It is nine pounds. They are eighteen pounds. Cap łączy się z is/it, a trainers z are/they.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Przeczytajcie obie ceny po angielsku przed uzupełnianiem luk.",
+            "harder_pl": "Zasłoń gotowe odpowiedzi i odtwórz dwa pytania oraz dwie ceny z pamięci.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "grammar"
+            ]
+          },
+          {
+            "id": "gm-sb4-u3-g06",
+            "grade": 4,
+            "kind": "grammar",
+            "level": "A1",
+            "domain": "person",
+            "topic": "Our possessions",
+            "grammar_focus": "Possessive adjectives; demonstratives; is / are; How much",
+            "format": "guided practice",
+            "title_pl": "Warsztat poprawnych zdań",
+            "instruction_pl": "W każdym punkcie popraw jedno błędne słowo. Zapisz całe poprawne zdanie lub wypowiedź. W punkcie 3 pomoże wskazówka po polsku.",
+            "prompt_en": "1. This are my umbrella.\n2. Those is your socks.\n3. My name is Zoe. This is her purse. (To moja portmonetka.)\n4. How much is these shorts?",
+            "support_en": "Sprawdź: is / are, właściciel oraz liczba rzeczy.",
+            "answer_en": "1. This is my umbrella. 2. Those are your socks. 3. My name is Zoe. This is my purse. 4. How much are these shorts?",
+            "answer_type": "closed",
+            "teacher_note_pl": "Poprawiane słowa: 1. are → is; 2. is → are; 3. her → my; 4. is → are. W punkcie 3 można przepisać tylko poprawione drugie zdanie.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Nauczyciel wskazuje słowa are, is, her i is jako miejsca wymagające poprawy.",
+            "harder_pl": "Po poprawieniu każdego punktu wyjaśnij, która wskazówka pomogła znaleźć błąd.",
+            "tags": [
+              "Stay Brainy 4",
+              "Unit 3",
+              "Our possessions",
+              "grammar"
             ]
           }
         ]
