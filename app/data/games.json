@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "games": [
+    {
+      "id": "winter-talk-teens",
+      "title": "Winter Talk Teens – zimowa gra na mówienie",
+      "description": "Kto zgubił rękawiczkę na lodowisku? Poszukajcie 18 ukrytych słów, opiszcie zimowe sceny i odegrajcie dialogi z niespodzianką. 60 zadań w 5 trybach dla dwóch osób lub drużyn.",
+      "grades": [
+        "5",
+        "6",
+        "7"
+      ],
+      "level": "A2",
+      "topics": [
+        "winter",
+        "zima",
+        "speaking",
+        "mówienie",
+        "opis obrazka",
+        "ukryte słowa",
+        "sporty zimowe",
+        "rozmowa w parze",
+        "dialogi",
+        "role play",
+        "would you rather",
+        "true or false",
+        "tablica interaktywna",
+        "Teen Edition"
+      ],
+      "url": "games/winter-talk-teens.html",
+      "source": "GMorning!English",
+      "assetBytes": 3478026,
+      "thumbnail": "assets/game-previews/winter-talk-teens.webp",
+      "thumbnailAlt": "Winter Talk Teens – dziewczyna filmuje kolegę na lodowisku. Na lodzie leży czerwona rękawiczka, a obok ławki siedzi jamnik.",
+      "thumbnailWidth": 1280,
+      "thumbnailHeight": 800
+    },
     {
       "id": "at-the-skatepark",
       "title": "At the Skatepark – Past Continuous i Past Simple",
