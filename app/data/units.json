@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "units": [
     {
       "id": "kids-can-1-u1",
@@ -5297,6 +5297,1063 @@
           }
         ]
       }
+    },
+    {
+      "id": "english-class-a2-u4",
+      "grade": null,
+      "grades": [
+        5,
+        6
+      ],
+      "textbook": "English Class A2",
+      "unit": 4,
+      "title": "Useful Things",
+      "sourceProductIds": [],
+      "sourceUrls": [],
+      "confidence": "high",
+      "scope": "Zakres potwierdzony w 50-stronicowym autorskim PDF GMorning!English: urządzenia i technologia, Past Continuous, Past Simple z Past Continuous, przysłówki sposobu, reagowanie na problemy i proponowanie pomocy.",
+      "topics": [
+        "urządzenia domowe",
+        "gadżety i technologia",
+        "czynności z urządzeniami",
+        "Past Continuous",
+        "was / were",
+        "twierdzenia, przeczenia i pytania",
+        "krótkie odpowiedzi",
+        "pisownia -ing",
+        "Past Simple i Past Continuous",
+        "when / while",
+        "przysłówki sposobu",
+        "wyrażanie współczucia",
+        "proponowanie pomocy",
+        "speaking",
+        "aktywności pięciominutowe"
+      ],
+      "notes": "Nowe zadania są autorskimi wariantami opartymi na tematach i strukturach z PDF autora, a nie kopią ćwiczeń podręcznikowych ani deklaracją pełnego zakresu podręcznika. Klasy 5–6 wynikają z oznaczeń w PDF; A2 jest poziomem materiału, nie numerem klasy. Odpowiedzi modelowe w speakingu są przykładami, a uczniowie mogą mówić o fikcyjnych osobach i sytuacjach. Ćwiczenia grammarActivities i pairActivities mają wariant podstawowy na 5 minut; w dłuższym bloku można powtórzyć rundę lub wykorzystać wariant trudniejszy. Brak przypisanego linku oferty: podczas aktualizacji nie znaleziono odpowiadającego produktu w katalogu.",
+      "sourceSnapshotDate": "2026-12-10",
+      "sourceEvidence": {
+        "checkedDate": "2026-12-10",
+        "kind": "Autorski PDF GMorning!English wskazany przez autora; odczyt wszystkich 50 stron, kontrola treści i kluczy.",
+        "fileName": "Useful_Things_50_HD.pdf",
+        "fileCreatedDate": "2026-12-09",
+        "pageCount": 50,
+        "sha256": "c3b89fca221a492ac26ec7bf3807b381db1a8435b36b49892db73cf242cb2825",
+        "summary": "Okładka i spis treści potwierdzają English Class A2, Unit 4 Useful Things oraz klasy 5–6. Poniższe strony potwierdzają zakres wykorzystany do nowych zadań. Nie udostępniono w repozytorium źródłowego PDF ani jego ilustracji.",
+        "sections": [
+          {
+            "pdfPages": [
+              1
+            ],
+            "confirmed": "Tytuł, numer rozdziału, poziom A2 i klasy 5–6."
+          },
+          {
+            "pdfPages": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              39,
+              44
+            ],
+            "confirmed": "Urządzenia; telefon i aplikacje; turn on/off, plug in, unplug; it/them; czynności z technologią."
+          },
+          {
+            "pdfPages": [
+              7,
+              8,
+              9,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              49,
+              50
+            ],
+            "confirmed": "Past Continuous: twierdzenia, przeczenia, pytania, krótkie odpowiedzi i pisownia -ing."
+          },
+          {
+            "pdfPages": [
+              10,
+              11,
+              12,
+              19,
+              20,
+              24,
+              27,
+              35,
+              41,
+              45,
+              46,
+              47,
+              50
+            ],
+            "confirmed": "Past Continuous jako tło oraz wydarzenia w Past Simple; when/while; krótkie historie i korekta błędów."
+          },
+          {
+            "pdfPages": [
+              13,
+              28,
+              40,
+              43,
+              46
+            ],
+            "confirmed": "Przysłówki sposobu, m.in. carefully, slowly, loudly, easily, well, fast; łączenie czynności i sposobu jej wykonania."
+          },
+          {
+            "pdfPages": [
+              14,
+              15,
+              25,
+              46
+            ],
+            "confirmed": "Pytania o problem, współczucie, proponowanie pomocy oraz przyjęcie lub odmowa."
+          },
+          {
+            "pdfPages": [
+              22,
+              23,
+              24,
+              25,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ],
+            "confirmed": "Speaking, rozmowy w parach, zgadywanie urządzeń, scenki, ankieta i opowiadanie historii."
+          }
+        ]
+      },
+      "contentIsOriginal": true,
+      "content": {
+        "vocab": [
+          {
+            "en": "blender",
+            "pl": "blender"
+          },
+          {
+            "en": "hairdryer",
+            "pl": "suszarka do włosów"
+          },
+          {
+            "en": "electric toothbrush",
+            "pl": "elektryczna szczoteczka do zębów"
+          },
+          {
+            "en": "microwave oven",
+            "pl": "kuchenka mikrofalowa"
+          },
+          {
+            "en": "remote control",
+            "pl": "pilot"
+          },
+          {
+            "en": "toaster",
+            "pl": "toster"
+          },
+          {
+            "en": "USB stick",
+            "pl": "pendrive"
+          },
+          {
+            "en": "games console",
+            "pl": "konsola do gier"
+          },
+          {
+            "en": "smart TV",
+            "pl": "telewizor z funkcjami internetowymi"
+          },
+          {
+            "en": "DVD player",
+            "pl": "odtwarzacz DVD"
+          },
+          {
+            "en": "printer",
+            "pl": "drukarka"
+          },
+          {
+            "en": "fridge",
+            "pl": "lodówka"
+          },
+          {
+            "en": "laptop",
+            "pl": "laptop"
+          },
+          {
+            "en": "tablet",
+            "pl": "tablet"
+          },
+          {
+            "en": "camera",
+            "pl": "aparat fotograficzny"
+          },
+          {
+            "en": "headphones",
+            "pl": "słuchawki"
+          },
+          {
+            "en": "speakers",
+            "pl": "głośniki"
+          },
+          {
+            "en": "phone",
+            "pl": "telefon"
+          },
+          {
+            "en": "portable charger",
+            "pl": "przenośna ładowarka / powerbank"
+          },
+          {
+            "en": "battery",
+            "pl": "bateria / akumulator"
+          },
+          {
+            "en": "touch screen",
+            "pl": "ekran dotykowy"
+          },
+          {
+            "en": "ringtone",
+            "pl": "dźwięk dzwonka telefonu"
+          },
+          {
+            "en": "app",
+            "pl": "aplikacja"
+          },
+          {
+            "en": "Wi-Fi",
+            "pl": "sieć bezprzewodowa Wi-Fi"
+          },
+          {
+            "en": "plug in",
+            "pl": "podłączyć do gniazdka"
+          },
+          {
+            "en": "unplug",
+            "pl": "odłączyć wtyczkę od gniazdka"
+          },
+          {
+            "en": "turn on",
+            "pl": "włączyć"
+          },
+          {
+            "en": "turn off",
+            "pl": "wyłączyć"
+          },
+          {
+            "en": "take a photo",
+            "pl": "zrobić zdjęcie"
+          },
+          {
+            "en": "record a video",
+            "pl": "nagrać film"
+          },
+          {
+            "en": "listen to music",
+            "pl": "słuchać muzyki"
+          },
+          {
+            "en": "chat online",
+            "pl": "rozmawiać przez internet"
+          },
+          {
+            "en": "download an app",
+            "pl": "pobrać aplikację"
+          },
+          {
+            "en": "play games",
+            "pl": "grać w gry"
+          },
+          {
+            "en": "charge a phone",
+            "pl": "ładować telefon"
+          },
+          {
+            "en": "save a file",
+            "pl": "zapisać plik"
+          }
+        ],
+        "sentences": [],
+        "questions": [
+          {
+            "q": "Which device is useful when you want to print a school poster? How can it help?",
+            "hint": "A ... is useful because ... / I can use it to ...",
+            "instruction": "Wybierz urządzenie i wyjaśnij jego zastosowanie. Odpowiedź w kluczu to przykład.",
+            "answer": "A printer is useful because I can use it to print my poster."
+          },
+          {
+            "q": "Which two things would you choose for a long train journey? Why?",
+            "hint": "I would take ... and ... because ...",
+            "instruction": "Wyobraź sobie podróż. Wybierz dwa przedmioty; nie musisz ich posiadać. Podaj powód.",
+            "answer": "I would take headphones and a portable charger because I want to listen to music and charge my phone."
+          },
+          {
+            "q": "The TV is on, but nobody is watching it. What can you say to your partner?",
+            "hint": "Please turn ... off. / Can you turn ... off?",
+            "instruction": "Poproś o wyłączenie telewizora. Użyj it zamiast the TV. To scenka ustna.",
+            "answer": "Can you turn it off, please?"
+          },
+          {
+            "q": "What can a useful school app do?",
+            "hint": "My app is called ... It can ... You can use it to ...",
+            "instruction": "Wymyśl aplikację i nazwij jedną lub dwie jej funkcje. Odpowiedź modelowa jest przykładem.",
+            "answer": "My app is called Word Pocket. You can use it to learn new words and record your voice."
+          },
+          {
+            "q": "How often do you use a tablet or a laptop? What do you do with it?",
+            "hint": "I use ... every day / twice a week. / I never use ... / I use it to ...",
+            "instruction": "Możesz opowiedzieć o wymyślonej osobie lub powiedzieć, że nie używasz tych urządzeń.",
+            "answer": "I use a laptop twice a week. I use it to write stories for school."
+          },
+          {
+            "q": "What were you doing at half past five yesterday?",
+            "hint": "At half past five, I was ...-ing. I was in ...",
+            "instruction": "Podaj czynność i miejsce. Możesz wymyślić odpowiedź.",
+            "answer": "At half past five, I was listening to music in my room."
+          },
+          {
+            "q": "Were you using a screen at eight last night? What were you doing?",
+            "hint": "Yes, I was. I was ... / No, I wasn’t. I was ...",
+            "instruction": "Udziel krótkiej odpowiedzi i dodaj pełne zdanie. Możesz opisać wymyślony wieczór.",
+            "answer": "No, I wasn’t. I was drawing a robot in my notebook."
+          },
+          {
+            "q": "At seven, Mia was making a smoothie and Leo was washing a cup. What were they doing? Was Leo making toast?",
+            "hint": "Mia was ... Leo was ... No, he ...",
+            "instruction": "Odpowiedz zgodnie z opisem. W ostatniej odpowiedzi dodaj poprawną czynność Lea.",
+            "answer": "Mia was making a smoothie. Leo was washing a cup. No, he wasn’t. He was washing a cup."
+          },
+          {
+            "q": "You were recording a video when a cat walked in front of the camera. What happened next?",
+            "hint": "I was ... when ... Then I ... In the end, ...",
+            "instruction": "Opowiedz krótką, wymyśloną historię. Dodaj co najmniej jedno własne wydarzenie.",
+            "answer": "I was recording a video when a cat walked in front of the camera. Then I laughed loudly. In the end, I showed the funny video to my friend."
+          },
+          {
+            "q": "How do you carry a camera? How do you speak when someone is recording?",
+            "hint": "I carry it ... I speak ...",
+            "instruction": "Użyj dwóch przysłówków, np. carefully i quietly. Wystarczą dwa krótkie zdania.",
+            "answer": "I carry a camera carefully. I speak quietly when someone is recording."
+          },
+          {
+            "q": "Your friend says, “My headphones stopped working.” What can you say? How can you help?",
+            "hint": "That’s a shame. / I’m sorry to hear that. / Would you like to ...?",
+            "instruction": "Okaż współczucie i zaproponuj pomoc. Możesz wymyślić, co masz ze sobą.",
+            "answer": "That’s a shame. Would you like to borrow my headphones?"
+          },
+          {
+            "q": "What were two people doing when the doorbell rang?",
+            "hint": "When the doorbell rang, ... was ...-ing and ... was / were ...-ing.",
+            "instruction": "Wymyśl dwie osoby i ich czynności w chwili, gdy zadzwonił dzwonek. Odpowiedź modelowa jest przykładem.",
+            "answer": "When the doorbell rang, Mia was reading a message and Leo was looking for his phone."
+          }
+        ],
+        "pairActivities": [
+          {
+            "id": "gm-eca2-u4-p01",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "shopping",
+            "topic": "Useful Things",
+            "grammar_focus": "Devices; can; use something to; suggestions",
+            "format": "dialogue",
+            "title_pl": "Doradca w sklepie z gadżetami",
+            "instruction_pl": "1 min: przeczytajcie potrzeby i nazwy urządzeń. 1 min: A wybiera potrzebę klienta, a B poleca urządzenie i wyjaśnia zastosowanie. 1 min: zamieńcie się rolami i wybierzcie inną potrzebę. 1 min: odegrajcie jeszcze jedną krótką rozmowę. 1 min: każde z was przypomina jedną poleconą rzecz i jej zastosowanie.",
+            "prompt_en": "Needs: print a class poster; make a banana smoothie; listen to music on a bus; save a school project on a small device.\nShop: printer; blender; headphones; USB stick.\nCustomer: Choose one need. Ask for help without saying the device name.\nShop assistant: Recommend a device. Say what the customer can do with it.",
+            "support_en": "Can you help me? I need something to ... · How about a ...? / How about some ...? · You can use it / them to ... · Thank you!",
+            "answer_en": "A: Can you help me? I need something to make a banana smoothie. B: How about a blender? You can use it to make fruit drinks. A: Great, thank you!\nAfter swapping: B: I need something to listen to music on a bus. A: How about some headphones? You can use them to listen quietly. B: Good idea!",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem. Dopasowania: poster — printer; smoothie — blender; music on a bus — headphones; small device for a project — USB stick. Akceptuj inne poprawne sformułowania tych samych potrzeb. Headphones wymaga them; pozostałe urządzenia — it. Obie osoby pełnią obie role.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wybierzcie tylko printer i blender. Zachowajcie gotowy początek każdej wypowiedzi.",
+            "harder_pl": "Po rekomendacji klient zadaje dodatkowe pytanie z Can I use it / them to ...?, a sprzedawca odpowiada.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-p02",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous and Past Simple with when; sympathy; offering help",
+            "format": "dialogue",
+            "title_pl": "Awaria i pomocna odpowiedź",
+            "instruction_pl": "1 min: wybierzcie problem i pomoc z listy. 1 min: A opowiada, co się stało, a B okazuje współczucie, dopytuje i proponuje pomoc. 1 min: zamieńcie się rolami i wybierzcie drugi problem. 1 min: powtórzcie jedną rozmowę bez czytania ramki. 1 min: każde z was mówi, jaką pomoc zaproponowano.",
+            "prompt_en": "Problem 1: You were recording a song when your phone battery died. Your partner has a portable charger.\nProblem 2: You were printing a poster when your printer stopped working. Your partner can print the poster at home.\nTell the story. Show sympathy. Ask one question. Offer help. Accept or politely refuse.",
+            "support_en": "I was ... when ... · I’m sorry to hear that. · What happened next? · Would you like to borrow ...? · Shall I ...? · Yes, please. / No, thanks.",
+            "answer_en": "A: I was recording a song when my phone battery died. B: I’m sorry to hear that. What happened next? A: I stopped recording. B: Would you like to borrow my portable charger? A: Yes, please. Thank you!\nAfter swapping: B: I was printing a poster when my printer stopped working. A: That’s a shame. Did you finish the poster? B: No, I didn’t. A: Shall I print it at home? B: Yes, please!",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem; obie scenki są fikcyjne. Sprawdź czynność w toku, nagłe zdarzenie, życzliwą reakcję, pytanie i logiczną ofertę. Uznaj inne naturalne propozycje, np. You can borrow my charger. Pełne formy i skróty są poprawne.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "W każdej roli wystarczą cztery wypowiedzi: problem, współczucie z ofertą, przyjęcie oferty, podziękowanie.",
+            "harder_pl": "Osoba z problemem grzecznie odmawia pierwszej propozycji i podaje prosty powód. Partner proponuje drugą pomoc.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-p03",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous questions and short answers; adverbs of manner",
+            "format": "mime and guessing",
+            "title_pl": "Freeze! Co robiłeś i jak?",
+            "instruction_pl": "1 min: przeczytajcie sześć czynności. 1 min: A wybiera w myślach jedną czynność, pokazuje ją przez pięć sekund, a B mówi „Freeze!” i pyta w Past Continuous. A odpowiada. 1 min: zamieńcie się rolami. 1 min: przeprowadźcie jeszcze po jednej krótkiej rundzie. 1 min: każde z was relacjonuje jeden pokaz partnera.",
+            "prompt_en": "Choose one: type a message slowly; carry a camera carefully; sing quietly; wave happily; walk quickly; wait patiently.\nMime the action without speaking. Your partner says “Freeze!” and asks a question about the action and the way you were doing it.\nAnswer Yes or No. After two incorrect guesses, say the full sentence.",
+            "support_en": "Were you ...-ing ...? · Yes, I was. / No, I wasn’t. · I was ...-ing ... · My partner was ...-ing ...",
+            "answer_en": "A mimes typing slowly. B: Were you typing a message quickly? A: No, I wasn’t. B: Were you typing a message slowly? A: Yes, I was. B: My partner was typing a message slowly.\nAfter swapping, B mimes carrying a camera carefully. A: Were you carrying a camera carefully? B: Yes, I was. A: My partner was carrying a camera carefully.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem dwóch rund. Sprawdź were you + -ing, odpowiedź I was / I wasn’t oraz przysłówek. Przy gestach uznaj sensowne synonimy. Uczniowie tylko udają używanie urządzeń; można wykonać wszystkie ruchy przy ławce.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Ogranicz wybór do type a message slowly oraz carry a camera carefully. Uczniowie mogą odczytać całe pytanie z ramki.",
+            "harder_pl": "Zgadywacz po poprawnej odpowiedzi tworzy też przeczenie, np. You weren’t typing quickly. You were typing slowly.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-p04",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous questions, short answers and statements",
+            "format": "guessing game",
+            "title_pl": "Detektyw o piątej",
+            "instruction_pl": "1 min: zapamiętajcie trzy sceny. 1 min: A wybiera w myślach scenę, a B zadaje do trzech pytań i odgaduje osobę. 1 min: zamieńcie się rolami. 1 min: przeprowadźcie jeszcze jedną rundę, zaczynając od innego pytania. 1 min: każde z was mówi pełne zdanie o jednej ze scen.",
+            "prompt_en": "At five yesterday:\nMia / print tickets / in the library.\nLeo / charge a tablet / in the kitchen.\nAva and Sam / play a game / in the living room.\nChoose a scene silently. Answer your partner’s questions about the people, activity and place. Follow the facts above.",
+            "support_en": "Was the person ...-ing? · Were the people ...-ing? · Was it Mia / Leo? · Were they Ava and Sam? · Yes, he / she was. · No, he / she wasn’t. · Yes, they were. · No, they weren’t.",
+            "answer_en": "A chooses Leo. B: Was the person printing tickets? A: No, he wasn’t. B: Was he charging a tablet? A: Yes, he was. B: Was it Leo? A: Yes, it was. B: At five, Leo was charging a tablet in the kitchen.\nAfter swapping, B chooses Ava and Sam. A: Were the people playing a game? B: Yes, they were. A: Were they Ava and Sam? B: Yes, they were. A: Ava and Sam were playing a game in the living room.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem. Fakty są podane w zadaniu i pozostają stałe. To zgadywanie wybranej sceny, więc obie osoby mogą widzieć listę. Was it Leo? wymaga Yes, it was.; pytania o czynność przyjmują odpowiedź z he, she lub they. Na końcu sprawdź pełne zdanie o czynności i miejscu.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wybierajcie tylko między Mią i Leem. Zadajcie dwa pytania: o czynność oraz o imię.",
+            "harder_pl": "Po odgadnięciu zasłońcie listę i odtwórzcie pozostałe dwie sceny z pamięci.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-p05",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous and Past Simple; when and while; manner adverbs",
+            "format": "story building",
+            "title_pl": "Cztery zdania, jedna historia",
+            "instruction_pl": "1 min: wybierzcie początek i wydarzenie. 1 min: A opisuje tło, B dodaje nagłe wydarzenie, A reakcję z przysłówkiem, a B zakończenie. 1 min: opowiedzcie drugą historię; tym razem zaczyna B. 1 min: każde z was łączy tło i wydarzenie w jedno zdanie z when albo while. 1 min: powiedzcie z pamięci ulubioną wersję historii.",
+            "prompt_en": "Background: we / watch a film; Mia / make a smoothie; Leo / take a photo.\nSudden event: the lights / go out; a cat / jump onto the table; the phone / ring.\nReaction: laugh loudly; pick up the camera carefully; walk to the door slowly.\nEnding: Decide what happened in the end. You may invent it.",
+            "support_en": "We were ...-ing. / Mia was ...-ing. · Suddenly, ... · Then ... · In the end, ... · ... was / were ...-ing when ... · While ... was / were ...-ing, ...",
+            "answer_en": "A: Mia was making a smoothie. B: Suddenly, a cat jumped onto the table. A: Mia laughed loudly. B: In the end, she gave the cat a toy.\nCombined sentence: Mia was making a smoothie when a cat jumped onto the table. / While Mia was making a smoothie, a cat jumped onto the table.\nAfter swapping: B: We were watching a film. A: Suddenly, the lights went out. B: We walked to the door slowly. A: In the end, we played a word game.",
+            "answer_type": "open",
+            "teacher_note_pl": "Modele są przykładami. Akceptuj różne logiczne połączenia. Wymagane elementy: tło w Past Continuous, zdarzenie w Past Simple, reakcja z przysłówkiem i zakończenie. Nie ucz zasady, że po każdym when musi być Past Simple; w tych konkretnych zdaniach when wprowadza nagłe zdarzenie.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Zachowajcie scenę Mia / make a smoothie oraz a cat / jump onto the table. Wymyślcie tylko reakcję i zakończenie.",
+            "harder_pl": "Opowiedzcie jedną historię drugi raz, zaczynając od While, i dodajcie emocję z prostym uzasadnieniem because.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-p06",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Present Simple; frequency expressions; third-person -s",
+            "format": "interview",
+            "title_pl": "Minisonda: technologia na co dzień",
+            "instruction_pl": "1 min: wybierzcie dwie czynności z listy. 1 min: A zadaje B dwa pytania o częstotliwość i jedno pytanie o szczegół. 1 min: zamieńcie się rolami. 1 min: każde z was przedstawia dwie odpowiedzi partnera. 1 min: znajdźcie jedną rzecz, którą robicie podobnie, lub jedną różnicę. Odpowiedzi mogą być wymyślone.",
+            "prompt_en": "Activities: take photos; use a tablet; listen to music; print a school project.\nAsk your partner about two activities. Ask one extra question: What do you photograph? / What do you use it for? / What music do you like? / What do you print?\nReport your partner’s answers.",
+            "support_en": "How often do you ...? · Every day. / Once a week. / Twice a week. / Never. · I use it to ... · My partner takes / uses / listens / prints ... · We both ...",
+            "answer_en": "A: How often do you take photos? B: Twice a week. A: What do you photograph? B: I photograph my drawings. A: How often do you use a tablet? B: Every day.\nB: How often do you take photos? A: Once a week. B: What do you photograph? A: I photograph flowers. B: How often do you use a tablet? A: Every day.\nA: My partner takes photos twice a week and uses a tablet every day. B: My partner takes photos once a week and uses a tablet every day. We both use a tablet every day.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem. Uczeń może mówić o wymyślonej postaci; odpowiedź Never jest pełnoprawna. W relacji sprawdź końcówkę -s, a po We both formę bez -s. Nie oceniaj posiadania urządzeń ani czasu korzystania z nich.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wybierzcie tylko jedną czynność. Każda osoba odpowiada na pytanie o częstotliwość i jedno pytanie dodatkowe.",
+            "harder_pl": "Każda osoba zadaje dwa pytania dodatkowe, a potem relacjonuje odpowiedzi partnera bez patrzenia na ramkę.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-p07",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Devices; descriptions; can; Is it ...?",
+            "format": "guessing game",
+            "title_pl": "Zgadnij po dwóch wskazówkach",
+            "instruction_pl": "1 min: przeczytajcie nazwy urządzeń. 1 min: A wybiera jedno i podaje dwie wskazówki bez używania jego nazwy, a B zgaduje. 1 min: zamieńcie się rolami. 1 min: każdy opisuje jeszcze jedno urządzenie. 1 min: powtórzcie najtrafniejszy opis i powiedzcie, która wskazówka pomogła.",
+            "prompt_en": "Choose: toaster; hairdryer; electric toothbrush; microwave oven; remote control; USB stick.\nClue 1: Say where you use it or what it looks like.\nClue 2: Say what you can do with it.\nDo not say the device name. Your partner may ask one extra question before guessing.",
+            "support_en": "You can find it in ... · It is small / long / round. · You can use it to ... · Do you use it in ...? · Is it a / an ...? · Yes, it is. / No, it isn’t.",
+            "answer_en": "A: You can find it in a kitchen. You can use it to make bread hot and brown. B: Is it a toaster? A: Yes, it is.\nAfter swapping: B: It is small and has buttons. You can use it to change TV channels. A: Is it a remote control? B: Yes, it is.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem dwóch rund. Akceptuj każdy opis zgodny z urządzeniem; nazwa pomieszczenia nie musi być jedyna możliwa. Opisujący nie może użyć nazwy hasła przed odgadnięciem. Uznaj microwave jako krótszy wariant microwave oven.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Ogranicz listę do toaster, hairdryer i remote control. Podajcie tylko jedną wyraźną wskazówkę.",
+            "harder_pl": "Podajcie wskazówki bez słów kitchen, bathroom i TV. Zgadywacz zadaje dodatkowe pytanie przed odpowiedzią.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-p08",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "speaking",
+            "level": "A2",
+            "domain": "education",
+            "topic": "Useful Things",
+            "grammar_focus": "Technology vocabulary; can; purpose; asking follow-up questions",
+            "format": "design and pitch",
+            "title_pl": "Aplikacja z jednym dobrym pomysłem",
+            "instruction_pl": "1 min: każdy wybiera szkolny problem i wymyśla prostą aplikację. 1 min: A przedstawia nazwę i dwie funkcje, B zadaje pytanie i podaje jeden plus. 1 min: zamieńcie się rolami. 1 min: wspólnie połączcie po jednej funkcji z obu pomysłów. 1 min: każde z was mówi jedno zdanie o waszej wspólnej aplikacji.",
+            "prompt_en": "Choose a problem: remembering new words; planning a class poster; practising a short story in English.\nInvent an app. Give it a name and two functions.\nUseful actions: record your voice; take photos; save your work; listen to words; write a plan.\nAsk about your partner’s idea. Then design one app together.",
+            "support_en": "My app is called ... · You can use it to ... · You can also ... · Can I ...? · Yes, you can. · I like it because ... · Our app can ...",
+            "answer_en": "A: My app is called Story Helper. You can use it to write a plan. You can also record your voice. B: Can I save my story? A: Yes, you can. B: I like it because I can practise speaking.\nB: My app is called Photo Words. You can take photos and listen to words. A: Can I save my photos? B: Yes, you can. A: I like it because I can learn new words.\nA: Our app can record your voice. B: It can also show photos to help you tell a story.",
+            "answer_type": "open",
+            "teacher_note_pl": "Model jest przykładem; aplikacje i funkcje są wymyślone. Zadanie nie wymaga telefonu, konta ani pobierania programu. Sprawdź dwie funkcje, jedno pytanie partnera i wypowiedź każdej osoby o wspólnym projekcie.",
+            "minutes": 5,
+            "interaction": "pairs",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Każda osoba podaje nazwę aplikacji i tylko jedną funkcję z listy; partner pyta Can I use it at school?",
+            "harder_pl": "Dodajcie krótki przykład użycia aplikacji: At school, I can ... Następnie uzasadnijcie wybór dwóch wspólnych funkcji.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "speaking",
+              "5 min"
+            ]
+          }
+        ],
+        "grammarActivities": [
+          {
+            "id": "gm-eca2-u4-g01",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous: was / were",
+            "format": "guided practice",
+            "title_pl": "Stop-klatka: wczoraj o piątej",
+            "instruction_pl": "Wpisz was albo were. Wszystkie zdania opisują czynności trwające wczoraj o 17.00. Po uzupełnieniu przeczytaj partnerowi dwa zdania.",
+            "prompt_en": "1. I ____ charging my tablet.\n2. Ava ____ using the printer.\n3. Ben and I ____ looking for the remote control.\n4. You ____ taking a photo of the dog.\n5. The children ____ playing a game.\n6. Our blender ____ making a loud noise.",
+            "support_en": "I / he / she / it + was; you / we / they + were.",
+            "answer_en": "1. was; 2. was; 3. were; 4. were; 5. were; 6. was.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Ben and I odpowiada we, a our blender odpowiada it. Każda luka wymaga tylko jednego słowa.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Podkreśl podmiot. Zastąp go ustnie zaimkiem, zanim wybierzesz was lub were.",
+            "harder_pl": "Zasłoń ramkę i zmień zdania 2 oraz 5 w pytania: Was Ava using the printer? Were the children playing a game?",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g02",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous: spelling of -ing forms",
+            "format": "guided practice",
+            "title_pl": "Serwis końcówki -ing",
+            "instruction_pl": "Zapisz formy z końcówką -ing. Następnie wybierz dwie formy i ułóż z nimi zdania zaczynające się od At five yesterday, I was...",
+            "prompt_en": "1. make → ____\n2. use → ____\n3. write → ____\n4. chat → ____\n5. sit → ____\n6. run → ____\n7. lie → ____\n8. swim → ____",
+            "support_en": "Zwykle dodaj -ing; opuść nieme -e; zamień -ie na -y; w chat, sit, run i swim podwój ostatnią spółgłoskę.",
+            "answer_en": "1. making; 2. using; 3. writing; 4. chatting; 5. sitting; 6. running; 7. lying; 8. swimming.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Klucz dotyczy ośmiu form. Dwa dodatkowe zdania są otwarte, np. At five yesterday, I was writing a message. At five yesterday, I was sitting by the window. Uczeń może wymyślić sytuację.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Najpierw wykonaj punkty 1–3, a następnie skorzystaj z podanych grup reguł.",
+            "harder_pl": "Wyjaśnij różnicę w pisowni writing, sitting i lying bez patrzenia na ramkę.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g03",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous: affirmative sentences",
+            "format": "guided practice",
+            "title_pl": "Co działo się w klubie?",
+            "instruction_pl": "Wpisz pełne formy w Past Continuous. Każde zdanie opisuje czynność trwającą w szkolnym klubie wczoraj o 16.30.",
+            "prompt_en": "1. Ruby ____ (record) a video.\n2. Our friends ____ (sit) near the window.\n3. I ____ (write) a message.\n4. You ____ (use) the laptop.\n5. The printer ____ (print) a colourful poster.\n6. Sam and I ____ (make) a model.",
+            "support_en": "was / were + czasownik z -ing",
+            "answer_en": "1. was recording; 2. were sitting; 3. was writing; 4. were using; 5. was printing; 6. were making.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Sprawdź zarówno was/were, jak i pisownię form sitting, writing, using i making. Każda luka zawiera dwa słowa.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wpisz najpierw samo was lub were, a potem dopisz właściwą formę czasownika.",
+            "harder_pl": "Zmień podmioty w punktach 1 i 6: Ruby → Ruby and Sam; Sam and I → Sam. Odpowiedzi: were recording; was making.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g04",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous: negatives and corrections",
+            "format": "guided practice",
+            "title_pl": "Popraw relację robota",
+            "instruction_pl": "Robot pomylił czynności. W każdym punkcie zaprzecz pierwszej informacji, a potem zapisz poprawne zdanie z czynnością podaną po strzałce. Użyj Past Continuous i form wasn’t / weren’t.",
+            "prompt_en": "1. At seven, Ava was playing a game. → read a comic\n2. At seven, the boys were watching TV. → make toast\n3. At seven, I was using the camera. → charge the phone\n4. At seven, our printer was working. → make a strange noise",
+            "support_en": "... wasn’t / weren’t ...-ing. ... was / were ...-ing.",
+            "answer_en": "1. Ava wasn’t playing a game. She was reading a comic. 2. The boys weren’t watching TV. They were making toast. 3. I wasn’t using the camera. I was charging the phone. 4. Our printer wasn’t working. It was making a strange noise.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Akceptuj powtórzenie podmiotu zamiast she/they/it oraz zachowanie At seven. Polecenie ćwiczy formy skrócone. Czynność printer wasn’t working oznacza tu, że drukarka nie działała prawidłowo.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Podkreśl was albo were w pierwszym zdaniu i dopisz n’t. Drugie zdanie ułóż według ramki.",
+            "harder_pl": "Po odczytaniu poprawionych zdań zadaj pytanie o punkt 2: What were the boys doing at seven? Odpowiedź: They were making toast.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g05",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous: yes/no and wh-questions",
+            "format": "guided practice",
+            "title_pl": "Pytania technicznego detektywa",
+            "instruction_pl": "Ułóż cztery pytania z rozsypanek. Użyj wszystkich elementów dokładnie raz. Zacznij od pierwszego elementu w każdym wierszu.",
+            "prompt_en": "1. Were / your friends / a video / recording / ?\n2. What / at eight / you / were / doing / ?\n3. Was / the headphones / Sam / using / ?\n4. Where / sitting / Ava / was / ?",
+            "support_en": "Was / Were + osoba + czasownik z -ing? What / Where + was / were + osoba + czasownik z -ing?",
+            "answer_en": "1. Were your friends recording a video? 2. What were you doing at eight? 3. Was Sam using the headphones? 4. Where was Ava sitting?",
+            "answer_type": "closed",
+            "teacher_note_pl": "W każdym pytaniu podane elementy występują dokładnie raz. W punkcie 3 Sam stoi między Was a using; pytamy o używanie słuchawek, nie o ich właściciela.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "W każdym punkcie zaznacz podmiot i was/were. Ustaw je przed dobieraniem reszty pytania.",
+            "harder_pl": "Odpowiedz na pytania, wymyślając informacje. Przykłady: Yes, they were. I was drawing. No, he wasn’t. She was sitting on the sofa.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g06",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous: short answers",
+            "format": "guided practice",
+            "title_pl": "Sprawdź zeznania",
+            "instruction_pl": "Przeczytaj opis. Uzupełnij krótkie odpowiedzi zgodnie z tekstem. W odpowiedziach przeczących użyj form skróconych.",
+            "prompt_en": "At six, Zoe was downloading an app. Tom was fixing a remote control. The twins were listening to music. Their laptop was not working.\n1. Was Zoe downloading an app? Yes, ____.\n2. Was Tom watching a film? No, ____.\n3. Were the twins listening to music? Yes, ____.\n4. Was the laptop working? No, ____.\n5. Were the twins fixing the remote control? No, ____.",
+            "support_en": "Yes, she / he / it was. Yes, they were. No, she / he / it wasn’t. No, they weren’t.",
+            "answer_en": "1. she was; 2. he wasn’t; 3. they were; 4. it wasn’t; 5. they weren’t.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Odpowiedzi wynikają z podanego opisu. Zoe → she, Tom → he, the twins → they, the laptop → it. Klucz zawiera tylko brakujące części.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Połącz każdą osobę lub rzecz z zaimkiem i odczytaj odpowiadające jej zdanie z tekstu.",
+            "harder_pl": "Popraw ustnie fałszywe informacje z pytań 2, 4 i 5. Klucz: Tom was fixing a remote control. The laptop wasn’t working. The twins were listening to music.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g07",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous and Past Simple: when / while",
+            "format": "guided practice",
+            "title_pl": "Czynność w toku i nagłe zdarzenie",
+            "instruction_pl": "Wpisz czasowniki w odpowiednich formach. Pierwsza opisana czynność już trwała, a drugie zdarzenie nastąpiło nagle: użyj Past Continuous dla tła i Past Simple dla zdarzenia.",
+            "prompt_en": "1. Ava ____ (listen) to music when her phone ____ (ring).\n2. We ____ (make) a smoothie when the blender suddenly ____ (stop).\n3. While I ____ (look) for my USB stick, I ____ (find) a coin.\n4. While the boys ____ (record) a video, the dog ____ (jump) onto the sofa.",
+            "support_en": "Tło: was / were + -ing. Zdarzenie: Past Simple. ring → rang; find → found.",
+            "answer_en": "1. was listening / rang; 2. were making / stopped; 3. was looking / found; 4. were recording / jumped.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Podział na tło i nagłe zdarzenie wynika z polecenia i sensu zdań. Nie ucz reguły, że po każdym when musi stać Past Simple. Zwróć uwagę na stopped z podwójnym p.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "W każdej parze wpisz najpierw was/were i formę -ing. Dopiero potem uzupełnij zdarzenie.",
+            "harder_pl": "Przekształć punkt 1, zaczynając od While: While Ava was listening to music, her phone rang.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g08",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous and Past Simple: sentence transformations with when / while",
+            "format": "guided practice",
+            "title_pl": "Jedna historia, dwa początki",
+            "instruction_pl": "Zapisz całe zdania według podanego początku, zachowując znaczenie i obie formy czasowników. Gdy zaczynasz od While lub When, oddziel pierwszą część przecinkiem.",
+            "prompt_en": "1. I was charging my phone when the lights went out. → While...\n2. While Max was using the printer, he heard a beep. → Max was...\n3. The tablet fell while we were taking a photo. → While...\n4. We were watching a film when the screen went black. → When the screen...",
+            "support_en": "Czynność w toku: was / were + -ing. Wydarzenia: went out, heard, fell, went black.",
+            "answer_en": "1. While I was charging my phone, the lights went out. 2. Max was using the printer when he heard a beep. 3. While we were taking a photo, the tablet fell. 4. When the screen went black, we were watching a film.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Przecinek jest potrzebny, gdy zdanie zaczyna się od While lub When. W punkcie 2 zwykle go nie stawiamy. Po when w punkcie 4 opisujemy zdarzenie, ponieważ taką rolę ma ono w tej historii.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Zaznacz w każdym zdaniu czynność w toku i nagłe zdarzenie. Przepisz każdą część jako całość, zmieniając tylko kolejność i spójnik.",
+            "harder_pl": "Ułóż trzecie poprawne zdanie do punktu 3, zaczynając od We: We were taking a photo when the tablet fell.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g09",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous and Past Simple: form and spelling",
+            "format": "guided practice",
+            "title_pl": "Warsztat: napraw sześć błędów",
+            "instruction_pl": "W każdym zdaniu popraw dokładnie jeden błędny wyraz. Zapisz całe poprawne zdanie.",
+            "prompt_en": "1. We was testing the new app.\n2. Tom was write a message.\n3. Were Ava using the tablet?\n4. They didn’t heard the ringtone.\n5. What were you do when I called?\n6. I was runing to the bus stop.",
+            "support_en": "Sprawdź was/were, formę -ing oraz czasownik po didn’t.",
+            "answer_en": "1. We were testing the new app. 2. Tom was writing a message. 3. Was Ava using the tablet? 4. They didn’t hear the ringtone. 5. What were you doing when I called? 6. I was running to the bus stop.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Poprawiane wyrazy: was → were; write → writing; Were → Was; heard → hear; do → doing; runing → running. Każde zdanie ma jeden zaplanowany błąd.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Najpierw znajdź błędne wyrazy z listy: was, write, Were, heard, do, runing.",
+            "harder_pl": "Wyjaśnij dwie poprawki partnerowi. Przykłady: We łączy się z were; po didn’t używamy podstawowej formy hear.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g10",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Adverbs of manner: -ly, -ily, well and fast",
+            "format": "guided practice",
+            "title_pl": "Jak to zrobili?",
+            "instruction_pl": "Uzupełnij zdania przysłówkami utworzonymi od przymiotników w nawiasach. Przysłówek ma powiedzieć, jak wykonano czynność.",
+            "prompt_en": "1. Ava carried the camera ____. (careful)\n2. The children laughed ____. (loud)\n3. The old printer worked ____. (slow)\n4. Sam played the guitar ____. (good)\n5. The dog ran ____. (fast)\n6. We found the app ____. (easy)",
+            "support_en": "Zwykle dodaj -ly. Po spółgłosce zmień -y na -ily. Wyjątki: good → well; fast → fast.",
+            "answer_en": "1. carefully; 2. loudly; 3. slowly; 4. well; 5. fast; 6. easily.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Nie akceptuj fastly. W punkcie 4 well opisuje granie, więc używamy przysłówka. Easily w punkcie 6 oznacza bez trudu.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wybieraj z ramki: well, fast, carefully, easily, slowly, loudly. Każdego słowa użyj raz.",
+            "harder_pl": "Utwórz dwa dodatkowe przysłówki obecne w materiale: happy → happily; bad → badly.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g11",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "science-technology",
+            "topic": "Useful Things",
+            "grammar_focus": "Imperatives: turn on / off, plug in, unplug; object pronouns it / them",
+            "format": "guided practice",
+            "title_pl": "Instrukcje bez powtarzania nazw",
+            "instruction_pl": "Przepisz polecenia. Zastąp nazwę urządzenia w nawiasie zaimkiem it albo them. Zachowaj podany czasownik i znaczenie.",
+            "prompt_en": "1. Turn on (the tablet).\n2. Turn off (the speakers).\n3. Plug in (the printer).\n4. Unplug (the chargers).\n5. Turn off (the smart TV).\n6. Plug in (the laptop).",
+            "support_en": "Jedna rzecz → it; kilka rzeczy → them. Zaimek wstaw między turn/plug a on/off/in. Unplug jest jednym wyrazem.",
+            "answer_en": "1. Turn it on. 2. Turn them off. 3. Plug it in. 4. Unplug them. 5. Turn it off. 6. Plug it in.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Zadanie jest ćwiczeniem językowym; uczniowie odczytują lub pokazują polecenia gestem. Nie wymaga podłączania urządzeń. Zaimek w turn it on / plug it in nie może trafić na koniec.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Zdecyduj najpierw, czy nazwa oznacza jedną rzecz, czy kilka. Potem ułóż polecenie.",
+            "harder_pl": "Odtwórz z pamięci polecenia 2 i 3, a następnie pokaż je gestem partnerowi.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          },
+          {
+            "id": "gm-eca2-u4-g12",
+            "grade": null,
+            "grades": [
+              5,
+              6
+            ],
+            "kind": "grammar",
+            "level": "A2",
+            "domain": "education",
+            "topic": "Useful Things",
+            "grammar_focus": "Past Continuous and Past Simple in a short story; reading for detail",
+            "format": "guided practice",
+            "title_pl": "Minizagadka: znikający plakat",
+            "instruction_pl": "Uzupełnij cztery luki. Czynności z punktów 1 i 2 już trwały; punkty 3 i 4 to kolejne wydarzenia. Potem odpowiedz krótko na dwa pytania.",
+            "prompt_en": "At four yesterday, Ava and I (1) ____ (prepare) a poster. I (2) ____ (write) the title on a laptop when the screen suddenly (3) ____ (go) black. We were worried. Then Ruby (4) ____ (find) a copy on her USB stick. We printed it and finished the poster.\n5. Who found a copy?\n6. Where was the copy?",
+            "support_en": "1–2: Past Continuous. 3–4: Past Simple. go → went; find → found.",
+            "answer_en": "1. were preparing; 2. was writing; 3. went; 4. found; 5. Ruby. / Ruby did. 6. On Ruby’s USB stick. / On her USB stick.",
+            "answer_type": "closed",
+            "teacher_note_pl": "Ava and I odpowiada we, dlatego w punkcie 1 używamy were. W pytaniach 5–6 akceptuj równoważne odpowiedzi oparte na tekście, np. Ruby found a copy. The copy was on her USB stick.",
+            "minutes": 5,
+            "interaction": "individual",
+            "difficulty": "core",
+            "setup_pl": "Bez materiałów dodatkowych.",
+            "easier_pl": "Wybieraj do luk z listy: went, was writing, found, were preparing. W odpowiedziach 5–6 wskaż fragmenty tekstu.",
+            "harder_pl": "Opowiedz tę historię w dwóch zdaniach, np. I was writing the title when the screen went black. Ruby found a copy on her USB stick.",
+            "tags": [
+              "English Class A2",
+              "Unit 4",
+              "Useful Things",
+              "grammar",
+              "5 minut"
+            ]
+          }
+        ],
+        "roleplay": {
+          "title": "Pomoc przy szkolnym filmie",
+          "instructions": "Odegrajcie rozmowę: problem, pytanie, wyjaśnienie, współczucie i propozycja pomocy. Każda osoba mówi co najmniej trzy razy. Potem zamieńcie się rolami. Wszystkie szczegóły mogą być fikcyjne.",
+          "studentA": "Nagrywałeś film do szkoły, gdy w telefonie rozładowała się bateria. Wyjaśnij, co robiłeś i co się stało. Zapytaj o możliwość pożyczenia ładowarki, a potem przyjmij pomoc lub grzecznie odmów.",
+          "studentB": "Zapytaj, co się stało. Okaż współczucie. Masz naładowany powerbank i możesz go pożyczyć. Zaproponuj pomoc i zapytaj, o czym był film.",
+          "usefulPhrases": [
+            "What happened?",
+            "I was recording a film when my phone battery died.",
+            "I’m sorry to hear that.",
+            "Can I borrow your charger?",
+            "Would you like to use my portable charger?",
+            "Yes, please. Thank you!",
+            "What was the film about?"
+          ]
+        }
+      }
     }
   ],
   "gaps": [
@@ -5340,3 +6397,4 @@
     }
   ]
 }
+
