@@ -68,6 +68,7 @@
     });
   }
   const TOOLS = [
+    {id:'latest',title:'Co nowego w Toolboxie?',description:'10 ostatnio dodanych gier i materiałów do lekcji angielskiego.',route:'nowosci',keywords:'nowości ostatnie najnowsze nowo dodane materiały gry toolbox'},
     {id:'reveal',title:'Odsłoń i opowiedz',description:'Odsłaniaj fragmenty obrazka. Uczniowie zgadują po angielsku, co widzą i co się dzieje.',route:'odslon',keywords:'obrazek odsłanianie obrazka zgadywanie speaking picture reveal'},
     {id:'wheel',title:'Koło tematów',description:'Zakręć kołem i wylosuj temat do rozmowy po angielsku.',route:'speaking',tabId:'tab-wheel',keywords:'koło losowanie tematy speaking wheel spin'},
     {id:'timer',title:'Minutnik',description:'Ustaw czas zadania i wyświetl odliczanie dla klasy.',route:'speaking',tabId:'tab-timer',keywords:'timer czas zegar odliczanie licznik minutnik'},

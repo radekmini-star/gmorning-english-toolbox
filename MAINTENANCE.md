@@ -23,6 +23,10 @@ Render workspace: `tea-dc9sqrnlk1mc738bv36g`. Service: `srv-dca3j48m7kps739tnufg
 - `app/assets/game-previews/*.jpg`: real screenshots of the corresponding games, captured in a fresh browser without teacher or pupil data. Each game catalog entry has a local `thumbnail` path, descriptive Polish `thumbnailAlt`, and the image's actual `thumbnailWidth` / `thumbnailHeight`. Update the screenshot when changing a game's appearance; preserve the full game frame. The Games and search cards show these images and open an enlarged preview.
 - `app/games/e8-challenge.html`: standalone, offline-capable E8 team challenge for grades 7–8 with 30 original tasks, explanations and teacher-controlled scoring; local progress uses `gmorning.e8-challenge.v1`.
 
+## Latest releases (#nowosci)
+
+The newest ten public materials and games are selected at runtime in `app/studio.js` from `app/data/catalog.json` and `app/data/games.json`. Set `addedAt` once for a new entry (ISO 8601 UTC timestamp at first publication in the Toolbox). Keep this value on corrections, preview updates and reordering. Existing timestamps come from the first catalogue commit containing each ID. For equal times games follow source order, materials reverse source order. The legacy fallback is the record's snapshotDate, then the source updatedAt. A game and a PDF with the same ID are distinct publications. Test the home shortcut, desktop and mobile menus, and the ten dated links after adding materials. No separate list or scheduled job is required.
+
 ## Personal information
 
 Classes, calendar, whiteboard, saved worksheets, reward history and activity plan are saved only in the current browser's localStorage. There are no teacher accounts or cloud synchronization. Class/calendar/worksheet JSON exports allow manual backups and transfer. Never upload pupil lists or calendar notes to this repository. Preserve stable IDs on imports so calendar-class links survive transfer.
