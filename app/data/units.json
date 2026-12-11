@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "units": [
     {
       "id": "kids-can-1-u1",
@@ -5308,8 +5308,12 @@
       "textbook": "English Class A2",
       "unit": 4,
       "title": "Useful Things",
-      "sourceProductIds": [],
-      "sourceUrls": [],
+      "sourceProductIds": [
+        "english-class-a2-unit-4-mega-pakiet-kart-pracy"
+      ],
+      "sourceUrls": [
+        "https://zlotynauczyciel.pl/pl_PL/products/english-class-a2-unit-4-mega-pakiet-kart-pracy"
+      ],
       "confidence": "high",
       "scope": "Zakres potwierdzony w 50-stronicowym autorskim PDF GMorning!English: urządzenia i technologia, Past Continuous, Past Simple z Past Continuous, przysłówki sposobu, reagowanie na problemy i proponowanie pomocy.",
       "topics": [
@@ -5329,8 +5333,8 @@
         "speaking",
         "aktywności pięciominutowe"
       ],
-      "notes": "Nowe zadania są autorskimi wariantami opartymi na tematach i strukturach z PDF autora, a nie kopią ćwiczeń podręcznikowych ani deklaracją pełnego zakresu podręcznika. Klasy 5–6 wynikają z oznaczeń w PDF; A2 jest poziomem materiału, nie numerem klasy. Odpowiedzi modelowe w speakingu są przykładami, a uczniowie mogą mówić o fikcyjnych osobach i sytuacjach. Ćwiczenia grammarActivities i pairActivities mają wariant podstawowy na 5 minut; w dłuższym bloku można powtórzyć rundę lub wykorzystać wariant trudniejszy. Brak przypisanego linku oferty: podczas aktualizacji nie znaleziono odpowiadającego produktu w katalogu.",
-      "sourceSnapshotDate": "2026-12-10",
+      "notes": "Nowe zadania są autorskimi wariantami opartymi na tematach i strukturach z PDF autora, a nie kopią ćwiczeń podręcznikowych ani deklaracją pełnego zakresu podręcznika. Klasy 5–6 wynikają z oznaczeń w PDF; A2 jest poziomem materiału, nie numerem klasy. Odpowiedzi modelowe w speakingu są przykładami, a uczniowie mogą mówić o fikcyjnych osobach i sytuacjach. Ćwiczenia grammarActivities i pairActivities mają wariant podstawowy na 5 minut; w dłuższym bloku można powtórzyć rundę lub wykorzystać wariant trudniejszy. Link do oferty autora potwierdzono 11.12.2026; oferta obejmuje 50-stronicowy pakiet Useful Things dla klas 5–6.",
+      "sourceSnapshotDate": "2026-12-11",
       "sourceEvidence": {
         "checkedDate": "2026-12-10",
         "kind": "Autorski PDF GMorning!English wskazany przez autora; odczyt wszystkich 50 stron, kontrola treści i kluczy.",
