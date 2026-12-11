@@ -2,6 +2,36 @@
   "updatedAt": "2026-12-11",
   "games": [
     {
+      "id": "radio-rewind",
+      "title": "Radio Rewind – Past Simple & Past Continuous",
+      "description": "Posłuchaj 18 krótkich historii. Co się działo, gdy zgasło światło? Co wydarzyło się potem? Wybieraj odpowiedzi i układaj zdarzenia w kolejności. Zagrajcie całą klasą lub w dwóch drużynach. Kartę pracy pobierzesz w grze.",
+      "grades": [
+        "5"
+      ],
+      "level": "A2",
+      "topics": [
+        "listening",
+        "słuchanie",
+        "rozumienie ze słuchu",
+        "Past Simple",
+        "Past Continuous",
+        "czasy przeszłe",
+        "kolejność zdarzeń",
+        "nagrania",
+        "karta pracy",
+        "PDF",
+        "gramatyka"
+      ],
+      "url": "games/radio-rewind.html",
+      "source": "GMorning!English – Radio Rewind",
+      "assetBytes": 2959988,
+      "thumbnail": "assets/game-previews/radio-rewind.jpg",
+      "thumbnailAlt": "Radio Rewind – dwoje prowadzących i jamnik przy mikrofonie. Wybór trybu gry, trzech rund i próba dźwięku.",
+      "thumbnailWidth": 1366,
+      "thumbnailHeight": 800,
+      "addedAt": "2026-12-11T11:34:31Z"
+    },
+    {
       "id": "penguin-school-bag",
       "title": "What’s in my bag? – The Penguin School",
       "description": "Co jest w plecaku Pip? Zapytaj „Have you got a book?” i odkryj trzy rzeczy. W parach jedna osoba pakuje plecak, a druga zgaduje. Po każdej rundzie zamieńcie się rolami.",
