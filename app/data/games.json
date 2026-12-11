@@ -2,6 +2,41 @@
   "updatedAt": "2026-12-11",
   "games": [
     {
+      "id": "monster-camp-have-got",
+      "title": "Monster Camp – Have got!",
+      "description": "Dołącz do Milo, Pipa i Lulu na obozie potworków. W quizie wybierz brakującą formę have got lub has got. W trybie Challenge poprawiaj błędy i układaj pytania oraz przeczenia z rozsypanki. Gra zawiera 20 pytań i 16 wyzwań z podpowiedziami.",
+      "grades": [
+        "3",
+        "4",
+        "5"
+      ],
+      "level": "A1",
+      "topics": [
+        "have got",
+        "has got",
+        "haven't got",
+        "hasn't got",
+        "Have you got",
+        "gramatyka",
+        "pytania",
+        "przeczenia",
+        "krótkie odpowiedzi",
+        "szyk zdania",
+        "rozsypanka wyrazowa",
+        "quiz",
+        "Challenge",
+        "potworki"
+      ],
+      "url": "games/monster-camp-have-got.html",
+      "source": "GMorning!English – Monster Camp",
+      "assetBytes": 1954343,
+      "thumbnail": "assets/game-previews/monster-camp-have-got.jpg",
+      "thumbnailAlt": "Milo w czerwonej czapce przy pytaniu o jego czapkę. Na ekranie gry widać dwie odpowiedzi i przyciski Quiz oraz Challenge.",
+      "thumbnailWidth": 960,
+      "thumbnailHeight": 540,
+      "addedAt": "2026-12-11T17:45:55Z"
+    },
+    {
       "id": "alien-alibi",
       "title": "Alien Alibi – Present Perfect",
       "description": "Który kosmita jest robotem? Przeczytajcie trzy wypowiedzi, zagłosujcie i poprawcie na głos zdanie z błędem. W każdej grze czeka 8 z 24 zagadek i pytania „Have you ever…?” do rozmowy w parach.",
