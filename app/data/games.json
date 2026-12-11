@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "games": [
+    {
+      "id": "picture-talk",
+      "title": "Picture Talk – Look. Think. Talk.",
+      "description": "Odkrywajcie 20 ilustrowanych scenek i rozmawiajcie po angielsku: zagadki, różnice, przewidywanie, opinie i odgrywanie ról. Kafelki, podpowiedzi językowe, dodatkowe wyzwania, timer i punkty. Gra wspólna, w parach lub w 2–4 drużynach.",
+      "grades": [
+        "6",
+        "7",
+        "8"
+      ],
+      "topics": [
+        "Picture Talk",
+        "speaking",
+        "mówienie",
+        "opis obrazka",
+        "picture description",
+        "odsłanianie obrazka",
+        "różnice",
+        "zagadki",
+        "przewidywanie",
+        "opinie",
+        "dialogi",
+        "role play",
+        "praca w parach",
+        "drużyny",
+        "tablica interaktywna"
+      ],
+      "url": "games/picture-talk.html",
+      "source": "GMorning!English – Picture Talk",
+      "assetBytes": 2989692,
+      "thumbnail": "assets/game-previews/picture-talk.jpg",
+      "thumbnailAlt": "Picture Talk – ekran gry z tajemniczą paczką, zadaniem speaking, timerem i punktacją drużyn.",
+      "thumbnailWidth": 1363,
+      "thumbnailHeight": 936
+    },
     {
       "id": "winter-talk-teens",
       "title": "Winter Talk Teens – zimowa gra na mówienie",
