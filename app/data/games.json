@@ -2,6 +2,43 @@
   "updatedAt": "2026-12-11",
   "games": [
     {
+      "id": "alien-alibi",
+      "title": "Alien Alibi – Present Perfect",
+      "description": "Który kosmita jest robotem? Przeczytajcie trzy wypowiedzi, zagłosujcie i poprawcie na głos zdanie z błędem. W każdej grze czeka 8 z 24 zagadek i pytania „Have you ever…?” do rozmowy w parach.",
+      "grades": [
+        "6",
+        "7",
+        "8"
+      ],
+      "level": "A2",
+      "topics": [
+        "Present Perfect",
+        "have i has",
+        "III forma czasownika",
+        "past participle",
+        "czasowniki nieregularne",
+        "pytania i przeczenia",
+        "ever",
+        "never",
+        "just",
+        "already",
+        "yet",
+        "gramatyka",
+        "speaking",
+        "mówienie",
+        "praca w parach",
+        "tablica interaktywna"
+      ],
+      "url": "games/alien-alibi.html",
+      "source": "GMorning!English – Alien Alibi",
+      "assetBytes": 95005,
+      "thumbnail": "assets/game-previews/alien-alibi.jpg",
+      "thumbnailAlt": "Alien Alibi – Bloop, Ziggy i Lulu w latających spodkach. Nad każdym z nich jest zdanie w Present Perfect.",
+      "thumbnailWidth": 960,
+      "thumbnailHeight": 540,
+      "addedAt": "2026-12-11T17:42:54Z"
+    },
+    {
       "id": "radio-rewind",
       "title": "Radio Rewind – Past Simple & Past Continuous",
       "description": "Posłuchaj 18 krótkich historii. Co się działo, gdy zgasło światło? Co wydarzyło się potem? Wybieraj odpowiedzi i układaj zdarzenia w kolejności. Zagrajcie całą klasą lub w dwóch drużynach. Kartę pracy pobierzesz w grze.",
