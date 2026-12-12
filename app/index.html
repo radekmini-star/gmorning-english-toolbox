@@ -3,19 +3,19 @@
 <link rel="stylesheet" href="studio.css?v=2">
 <link rel="stylesheet" href="search-style.css?v=3">
 <link rel="stylesheet" href="lesson-style.css?v=3">
-<link rel="stylesheet" href="coupon-style.css?v=3">
+<link rel="stylesheet" href="coupon-style.css?v=4">
 <link rel="stylesheet" href="daily-style.css?v=3">
 <link rel="stylesheet" href="whiteboard-style.css?v=3">
 <link rel="stylesheet" href="class-style.css?v=2">
 <link rel="stylesheet" href="calendar-style.css?v=2">
 <link rel="stylesheet" href="worksheets-style.css?v=2">
-<link rel="stylesheet" href="theme.css?v=2" media="screen"><link rel="stylesheet" href="latest.css?v=1" media="screen">
-<script src="studio.js?v=5" defer></script>
+<link rel="stylesheet" href="theme.css?v=3" media="screen"><link rel="stylesheet" href="latest.css?v=1" media="screen">
+<script src="studio.js?v=6" defer></script>
 <script src="tools.js?v=2" defer></script>
 <script src="reveal.js?v=2" defer></script>
 <script src="lesson.js?v=4" defer></script>
-<script src="coupons.js?v=3" defer></script>
-<script src="daily.js?v=2" defer></script>
+<script src="coupons.js?v=4" defer></script>
+<script src="daily.js?v=3" defer></script>
 <script src="whiteboard.js?v=4" defer></script>
 <script src="classes.js?v=2" defer></script>
 <script src="calendar.js?v=2" defer></script>
@@ -52,13 +52,17 @@
   <button id="tab-timer" type="button" role="tab" aria-selected="false" aria-controls="timerPanel" data-tab="timerPanel" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 9v5l3 2"/></svg>Minutnik</button>
   <button id="tab-groups" type="button" role="tab" aria-selected="false" aria-controls="groupsPanel" data-tab="groupsPanel" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M16 13a6 6 0 0 1 6 6v2"/></svg>Losowanie par</button>
  </nav>
-  <section id="speaking" class="panel" role="tabpanel" aria-labelledby="tab-speaking">
-   <div class="grid"><div class="box">
-    <div class="row between" style="margin-bottom:18px"><div class="control"><label for="grade">Klasa</label><select id="grade"><option value="preschool">Przedszkole</option><option value="zero">Zerówka</option><option value="1">Klasa 1</option><option value="2">Klasa 2</option><option value="3">Klasa 3</option><option value="4" selected>Klasa 4</option><option value="5">Klasa 5</option><option value="6">Klasa 6</option><option value="7">Klasa 7</option><option value="8">Klasa 8</option></select></div><span class="small" id="cardCount"></span></div>
-    <div class="speaking-filters"><div><label for="speakingMode">Rodzaj zadania</label><select id="speakingMode"><option value="all">Wszystkie zadania</option><option value="question">Pytania</option><option value="pair">Rozmowa w parze</option><option value="choice">Wybierz i uzasadnij</option><option value="challenge">Małe wyzwanie</option></select></div><div><label for="speakingTopic">Temat</label><select id="speakingTopic"><option value="all">Wszystkie tematy</option></select></div></div><div class="card"><span class="chip" id="topic">Speaking Studio</span><h2 class="question" id="question" lang="en" aria-live="polite"></h2><button class="hint-toggle" id="hintToggle" type="button" aria-expanded="false" aria-controls="hint">Pokaż początek odpowiedzi</button><p class="hint" id="hint" lang="en" hidden></p></div>
-    <div class="row card-actions"><button class="primary" id="nextCard" type="button">Losuj zadanie</button><button class="favorite" id="saveCard" type="button" aria-pressed="false">☆ Zapisz kartę</button></div>
-    <div class="pair-note"><strong>Jak pracujemy?</strong><p id="pairPrompt"></p></div>
-   </div><aside class="stack"><div class="box"><span class="side-icon" aria-hidden="true">☀</span><h2>Speaking Studio</h2><ol class="steps"><li>Wybierz klasę i wylosuj pytanie.</li><li>Daj uczniom chwilę na odpowiedź. W razie potrzeby odsłoń podpowiedź.</li><li>Zamieńcie się rolami i wykonajcie zadanie w parze.</li></ol><p class="subtext small">Pytania, dialogi, wybory i krótkie wyzwania. Zadania nie powtarzają się w obrębie jednej puli.</p></div><div class="box"><details><summary>Zapisane karty <span id="savedCount">(0)</span></summary><p class="small subtext" id="saveMode"></p><ul class="saved-list" id="savedList"></ul><p class="small subtext" id="savedEmpty">Zapisz pytanie, do którego chcesz wrócić.</p></details></div></aside></div>
+  <section id="speaking" class="panel box" role="tabpanel" aria-labelledby="tab-speaking">
+   <div class="speaking-filters">
+    <div><label for="grade">Klasa</label><select id="grade"><option value="preschool">Przedszkole</option><option value="zero">Zerówka</option><option value="1">Klasa 1</option><option value="2">Klasa 2</option><option value="3">Klasa 3</option><option value="4" selected>Klasa 4</option><option value="5">Klasa 5</option><option value="6">Klasa 6</option><option value="7">Klasa 7</option><option value="8">Klasa 8</option></select></div>
+    <div><label for="speakingMode">Rodzaj zadania</label><select id="speakingMode"><option value="all">Wszystkie zadania</option><option value="question">Pytania</option><option value="pair">Rozmowa w parze</option><option value="choice">Wybierz i uzasadnij</option><option value="challenge">Małe wyzwanie</option></select></div>
+    <div><label for="speakingTopic">Temat</label><select id="speakingTopic"><option value="all">Wszystkie tematy</option></select></div>
+    <span class="small" id="cardCount"></span>
+   </div>
+   <div class="card"><span class="chip" id="topic">Speaking Studio</span><h2 class="question" id="question" lang="en" aria-live="polite"></h2><button class="hint-toggle" id="hintToggle" type="button" aria-expanded="false" aria-controls="hint">Pokaż początek odpowiedzi</button><p class="hint" id="hint" lang="en" hidden></p></div>
+   <div class="row card-actions"><button class="primary" id="nextCard" type="button">Losuj zadanie</button><button class="favorite" id="saveCard" type="button" aria-pressed="false">☆ Zapisz kartę</button></div>
+   <div class="pair-note"><strong>Jak pracujemy?</strong><p id="pairPrompt"></p></div>
+   <details><summary>Zapisane karty <span id="savedCount">(0)</span></summary><p class="small subtext" id="saveMode"></p><ul class="saved-list" id="savedList"></ul><p class="small subtext" id="savedEmpty">Zapisz pytanie, do którego chcesz wrócić.</p></details>
   </section>
   <section id="wheelPanel" class="panel box" role="tabpanel" aria-labelledby="tab-wheel" hidden>
    <h2>Niech koło wybierze temat</h2><p class="subtext">Uczeń podaje trzy słowa albo układa jedno zdanie o wylosowanym temacie.</p>
@@ -119,7 +123,47 @@ Weekend</textarea><button id="applyWheel" type="button" style="margin-top:10px">
       <div class="coupon-preview-heading"><h3>Skrzynia klasowych sukcesów</h3><span class="small">Nagroda za wspólny cel</span></div>
       <div class="coupon-audience-goal"><span id="couponAudienceClass" class="coupon-label">Wasza klasa</span><p class="coupon-mini-label">NASZ WSPÓLNY CEL</p><p id="couponAudienceGoal">Każdy ma swój udział we wspólnym sukcesie.</p></div>
       <div id="couponRevealStage" class="coupon-reveal-stage" data-open="false">
-      <p id="couponChestMessage" class="coupon-chest-message">W środku czeka niespodzianka. Gdy osiągniecie cel, otwórzcie skrzynię!</p>
+      <svg class="cc-sky" viewBox="0 0 820 460" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="ccNight" width="187" height="139" patternUnits="userSpaceOnUse">
+            <g fill="#e6e5ff">
+              <circle cx="40" cy="50" r="1.6"/><circle cx="18" cy="92" r="1"/>
+              <circle cx="143" cy="75" r="1.4"/><circle cx="118" cy="18" r="1.5"/>
+              <circle cx="64" cy="84" r="1"/><circle cx="93" cy="129" r="1.3"/>
+            </g>
+            <path d="M66 21v10m-5-5h10M169 110v6m-3-3h6" stroke="#fff9cd" stroke-width="1.5" stroke-linecap="round"/>
+          </pattern>
+          <linearGradient id="ccCloud" x2="0" y2="1"><stop stop-color="#ae94ff"/><stop offset="1" stop-color="#6156bc" stop-opacity="0"/></linearGradient>
+          <path id="ccCloudBank" d="M0 259Q55 232 87 287Q127 275 148 311Q201 296 236 361Q274 330 325 398L420 470H0Z"/>
+        </defs>
+        <rect width="820" height="460" fill="url(#ccNight)" opacity=".55"/>
+        <g stroke="#c1b2ff" stroke-width="1.6" opacity=".42">
+          <path d="M42 145 77 99 129 111 164 56 198 76M670 100 701 129 762 110 787 159M701 129 723 80 762 110"/>
+        </g>
+        <g fill="#e6d9ff">
+          <circle cx="42" cy="145" r="3"/><circle cx="77" cy="99" r="4"/><circle cx="164" cy="56" r="4"/><circle cx="198" cy="76" r="3"/>
+          <circle cx="670" cy="100" r="3"/><circle cx="723" cy="80" r="3.5"/><circle cx="762" cy="110" r="4"/><circle cx="787" cy="159" r="3"/>
+        </g>
+        <g fill="url(#ccCloud)" opacity=".42">
+          <use href="#ccCloudBank"/><use href="#ccCloudBank" transform="translate(820 -12) scale(-1 1)"/>
+        </g>
+        <g fill="#252258" opacity=".56">
+          <use href="#ccCloudBank" transform="translate(-19 63)"/><use href="#ccCloudBank" transform="translate(849 44) scale(-1 1)"/>
+        </g>
+        <g color="#ffe88d" class="cc-glints">
+          <use href="#ccSpark" x="129" y="111"/><use href="#ccSpark" x="701" y="129"/>
+          <use href="#ccSpark" transform="translate(621 245) scale(.8)"/>
+          <use href="#ccSpark" transform="translate(187 218) scale(.63)"/>
+        </g>
+        <g color="#fcf1ff" class="cc-glints cc-late">
+          <use href="#ccSpark" transform="translate(83 209) scale(.7)"/>
+          <use href="#ccSpark" transform="translate(654 173) scale(.57)"/>
+          <use href="#ccSpark" transform="translate(736 248) scale(.7)"/>
+          <use href="#ccSpark" transform="translate(200 276) scale(.85)"/>
+        </g>
+      </svg>
+      <p id="couponChestMessage" class="coupon-chest-message">Co kryje skrzynia?</p>
+      <div class="coupon-confetti" aria-hidden="true"></div>
       <div id="couponTicketReveal" class="coupon-ticket-reveal" hidden>
       <article id="couponPrintable" class="coupon-ticket" aria-label="Przyznany kupon klasowy">
         <div class="coupon-ticket-main">
@@ -134,27 +178,134 @@ Weekend</textarea><button id="applyWheel" type="button" style="margin-top:10px">
       </article>
       </div>
       <div class="coupon-chest-scene">
-        <div class="coupon-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <button id="couponChest" class="coupon-chest-button" type="button" aria-label="Otwórz skrzynię z kuponem" aria-controls="couponTicketReveal" aria-expanded="false">
-          <svg class="coupon-chest-art" viewBox="0 0 320 250" fill="none" aria-hidden="true">
-            <defs><linearGradient id="couponWood" x1="60" y1="70" x2="270" y2="205" gradientUnits="userSpaceOnUse"><stop stop-color="#f3d9bd"/><stop offset=".55" stop-color="#e8bfa0"/><stop offset="1" stop-color="#d6ad8d"/></linearGradient><linearGradient id="couponLidWood" x1="84" y1="40" x2="260" y2="132" gradientUnits="userSpaceOnUse"><stop stop-color="#f8e5ce"/><stop offset="1" stop-color="#e5bba0"/></linearGradient><linearGradient id="couponMetal" x1="142" y1="120" x2="172" y2="161" gradientUnits="userSpaceOnUse"><stop stop-color="#e6d6a7"/><stop offset="1" stop-color="#c6b47e"/></linearGradient></defs>
-            <ellipse cx="160" cy="224" rx="115" ry="13" fill="#b7c8aa" opacity=".23"/>
-            <path d="M49 121H271V196C271 207 262 216 251 216H69C58 216 49 207 49 196V121Z" fill="url(#couponWood)" stroke="#ad9179" stroke-width="2"/>
-            <rect x="51" y="116" width="218" height="25" rx="9" fill="#746450"/>
-            <path d="M51 148H269M51 177H269M53 201H267" stroke="#c09576" stroke-width="2" opacity=".42"/>
-            <path d="M86 133H104V215H86V133ZM216 133H234V215H216V133Z" fill="#d5cfdf" stroke="#b6aabd" stroke-width="1.5"/>
-            <path d="M113 165C131 161 147 168 165 164M58 187C68 184 75 188 82 186M242 154C252 151 262 154 268 152" stroke="#c09576" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-            <g class="coupon-chest-lid">
-              <path d="M43 125V98C43 63 66 44 101 44H219C254 44 277 63 277 98V125H43Z" fill="url(#couponLidWood)" stroke="#ad9179" stroke-width="2"/>
-              <path d="M45 99H275M53 76H267" stroke="#c79e7f" stroke-width="2" opacity=".45"/>
-              <path d="M86 47C92 45 97 44 104 44V125H86V47ZM216 44C223 44 228 45 234 47V125H216V44Z" fill="#d8d1e2" stroke="#b6aabd" stroke-width="1.5"/>
-              <path d="M59 116H261" stroke="#fff5e6" stroke-width="3" opacity=".55" stroke-linecap="round"/>
-              <path d="M142 111H178V137C178 146 170 153 160 153C150 153 142 146 142 137V111Z" fill="url(#couponMetal)" stroke="#ac9868" stroke-width="1.5"/>
-              <circle cx="160" cy="131" r="5" fill="#8e7950"/><path d="M158 134H162L164 142H156L158 134Z" fill="#8e7950"/>
-              <circle cx="95" cy="60" r="2" fill="#a99bae"/><circle cx="225" cy="60" r="2" fill="#a99bae"/>
+          <svg class="coupon-chest-art" viewBox="0 0 480 340" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <defs>
+              <linearGradient id="ccGold" x2="0" y2="1">
+                <stop stop-color="#fffad1"/><stop offset=".14" stop-color="#ffe778"/><stop offset=".4" stop-color="#ffc438"/><stop offset=".8" stop-color="#f99718"/><stop offset="1" stop-color="#ffdc5e"/>
+              </linearGradient>
+              <linearGradient id="ccBrass">
+                <stop stop-color="#ef8516"/><stop offset=".18" stop-color="#ffdc47"/><stop offset=".38" stop-color="#fff6a3"/><stop offset=".65" stop-color="#ffc432"/><stop offset=".95" stop-color="#e57c15"/><stop offset="1" stop-color="#ffcf40"/>
+              </linearGradient>
+              <linearGradient id="ccEnamel" x2="0" y2="1">
+                <stop stop-color="#dfabff"/><stop offset=".18" stop-color="#aa79ff"/><stop offset=".55" stop-color="#7351df"/><stop offset="1" stop-color="#362188"/>
+              </linearGradient>
+              <linearGradient id="ccBlue" x2=".12" y2="1">
+                <stop stop-color="#312382"/><stop offset=".27" stop-color="#7145c9"/><stop offset=".68" stop-color="#4827ac"/><stop offset="1" stop-color="#221866"/>
+              </linearGradient>
+              <linearGradient id="ccInside" x2="0" y2="1">
+                <stop stop-color="#271544"/><stop offset=".68" stop-color="#8f3974"/><stop offset="1" stop-color="#ffc434"/>
+              </linearGradient>
+              <radialGradient id="ccLight">
+                <stop stop-color="#fff"/><stop offset=".23" stop-color="#ffffb6"/><stop offset=".52" stop-color="#ffde61" stop-opacity=".77"/><stop offset="1" stop-color="#ff9326" stop-opacity="0"/>
+              </radialGradient>
+              <path id="ccSpark" d="M0-17Q2-2 12 0Q2 2 0 17Q-2 2-12 0Q-2-2 0-17Z" fill="currentColor"/>
+              <path id="ccStar" d="M0-14 4-5 14-4 7 3 9 13 0 8-9 13-7 3-14-4-4-5Z" fill="url(#ccGold)" stroke="#b65c19" stroke-width="1.5"/>
+              <g id="ccPin">
+                <circle cy="1" r="5" fill="#b4591d"/><circle r="4" fill="url(#ccGold)"/><circle cx="-1" cy="-1" r="1.7" fill="#fffada"/>
+              </g>
+              <g id="ccCoin">
+                <ellipse rx="23" ry="22" cy="3" fill="#d86610" stroke="#984a22" stroke-width="2"/>
+                <circle r="22" fill="url(#ccGold)" stroke="#fbfa9b" stroke-width="2"/>
+                <circle r="16" stroke="#db7415" stroke-width="2" fill="#ffb528"/>
+                <use href="#ccStar" transform="scale(.82)"/>
+              </g>
+              <g id="ccCoins" stroke="#a7501b" stroke-width="1.5">
+                <rect x="-24" y="-6" width="48" height="10" rx="5" fill="url(#ccBrass)"/>
+                <ellipse cy="-5" rx="23" ry="4" fill="#ffdc50" stroke="#fff195"/>
+              </g>
+              <g id="ccSide">
+                <path d="M90 173H119L122 281H93Q87 281 87 275V178Z" fill="url(#ccBrass)" stroke="#873820" stroke-width="3"/>
+                <path d="M139 171H168V288H139Z" fill="#211545" opacity=".52" transform="translate(4 1)"/>
+                <path d="M137 171H166V284H137Z" fill="url(#ccBrass)" stroke="#943d20" stroke-width="3"/>
+                <path d="M141 186V277M91 195V262" stroke="#fff8b6" stroke-width="3"/>
+                <use href="#ccPin" x="152" y="209"/><use href="#ccPin" x="152" y="261"/>
+                <path d="M83 253H97Q100 266 115 267V290H94Q83 290 83 280Z" fill="url(#ccGold)" stroke="#8d391e" stroke-width="3"/>
+                <use href="#ccPin" x="99" y="278"/>
+              </g>
+              <g id="ccBand">
+                <path d="M84 160V132Q84 73 144 73H168Q111 73 111 132V160Z" fill="url(#ccGold)" stroke="#9d461f" stroke-width="3"/>
+                <path d="M137 163V131Q137 83 165 73H193Q167 86 167 131V163Z" fill="url(#ccGold)" stroke="#8e361e" stroke-width="3"/>
+                <path d="M143 147V125Q143 99 155 86M90 148V129Q91 96 114 86" stroke="#fffbd0" stroke-width="3.5"/>
+                <use href="#ccPin" x="98" y="138"/><use href="#ccPin" x="152" y="138"/><use href="#ccPin" x="158" y="98"/>
+              </g>
+            </defs>
+            <ellipse cx="240" cy="300" rx="199" ry="19" fill="#100f38" opacity=".54"/>
+            <ellipse cx="240" cy="296" rx="167" ry="10" fill="#0c0831" opacity=".55"/>
+            <g class="cc-shake">
+              <g class="cc-inside">
+                <path d="M91 158 98 90Q101 44 156 44H324Q379 44 382 90L389 158Z" fill="url(#ccGold)" stroke="#4d2142" stroke-width="6"/>
+                <path d="M109 145 115 91Q118 60 158 60H322Q362 60 365 91L371 145Z" fill="url(#ccInside)" stroke="#ae4d23" stroke-width="4"/>
+                <path d="M129 124Q120 75 158 75H322Q360 75 351 124" stroke="#c88070" stroke-width="2"/>
+                <use href="#ccStar" transform="translate(240 97) scale(1.6)"/>
+                <path d="M82 182 96 137H384L398 182Z" fill="#602041" stroke="#ffc53f" stroke-width="5"/>
+                <g transform="translate(0 10)">
+                  <use href="#ccCoin" transform="translate(127 151) rotate(-23)"/><use href="#ccCoin" transform="translate(165 146) rotate(25)"/>
+                  <use href="#ccCoin" transform="translate(197 131) rotate(-22)"/><use href="#ccCoin" transform="translate(232 148) rotate(25)"/>
+                  <use href="#ccCoin" transform="translate(276 139) rotate(36)"/><use href="#ccCoin" transform="translate(310 140) rotate(-32)"/>
+                  <use href="#ccCoin" transform="translate(351 149) rotate(22)"/>
+                </g>
+                <ellipse cx="240" cy="148" rx="192" ry="111" fill="url(#ccLight)"/>
+                <path d="M176 179 110 30 218 169 209 0 247 156 335 13 285 167 392 64 319 182Z" fill="#fff9a7" opacity=".48"/>
+              </g>
+              <path d="M83 173H397V276Q397 294 379 294H101Q83 294 83 276Z" stroke="#27113f" stroke-width="8" fill="url(#ccBlue)"/>
+              <path d="M95 215H385M95 253H385" stroke="#251558" stroke-width="4"/>
+              <path d="M95 219H385M95 257H385" stroke="#ad80fc" stroke-width="2" opacity=".7"/>
+              <path d="M116 230 130 236 116 242M364 230 350 236 364 242" stroke="#c899ff" stroke-width="3"/>
+              <path d="M178 235 185 228 192 235 185 242ZM302 235 295 228 288 235 295 242Z" fill="#ffd151"/>
+              <path d="M90 273H390V281Q390 293 377 293H103Q90 293 90 281Z" fill="url(#ccGold)" stroke="#823622" stroke-width="3"/>
+              <path d="M104 277H376" stroke="#fffdb1" stroke-width="3"/>
+              <use href="#ccSide"/><use href="#ccSide" transform="translate(480 0) scale(-1 1)"/>
+              <rect x="79" y="172" width="322" height="20" rx="6" fill="url(#ccGold)" stroke="#82341b" stroke-width="3"/>
+              <path d="M86 177H394" stroke="#ffffbc" stroke-width="3"/>
+              <g class="coupon-chest-lid">
+                <path d="M82 167V129Q82 71 143 71H337Q398 71 398 129V167Z" fill="url(#ccEnamel)" stroke="#241044" stroke-width="7"/>
+                <path d="M106 115H374M101 141H379" stroke="#43268a" stroke-width="3"/>
+                <path d="M107 118H373M103 144H377" stroke="#cfa3ff" stroke-width="2" opacity=".7"/>
+                <path d="M130 81H350" stroke="#fce2ff" stroke-width="5" opacity=".7"/>
+                <use href="#ccBand"/><use href="#ccBand" transform="translate(480 0) scale(-1 1)"/>
+                <rect x="76" y="152" width="328" height="22" rx="7" fill="url(#ccGold)" stroke="#78311f" stroke-width="3.5"/>
+                <path d="M85 157H395" stroke="#fffaba" stroke-width="3.5"/>
+                <use href="#ccPin" x="97" y="163"/><use href="#ccPin" x="383" y="163"/>
+                <path d="M214 111 196 111M266 111H284" stroke="#ebbfec" stroke-width="3"/>
+                <use href="#ccStar" transform="translate(240 107) rotate(8) scale(1.1)"/>
+              </g>
+              <g class="cc-lock">
+                <path d="M240 132 281 154 281 201Q281 229 240 247Q199 229 199 201V154Z" fill="#291745" opacity=".6" transform="translate(0 6)"/>
+                <path d="M240 132 281 154 281 201Q281 229 240 247Q199 229 199 201V154Z" fill="url(#ccGold)" stroke="#743022" stroke-width="4"/>
+                <path d="M204 181V157L240 138 276 157V181" stroke="#fffcd6" stroke-width="4"/>
+                <path d="M240 149 268 165V198Q268 212 240 231Q212 212 212 198V165Z" fill="#1e2350" stroke="#ffb220" stroke-width="3"/>
+                <path d="M240 154 264 168V197Q264 210 240 225Q216 210 216 197V168Z" fill="#1387c8"/>
+                <path d="M216 168 240 154 264 168 252 177 228 177Z" fill="#bcfff9"/>
+                <path d="M216 168V197L228 200V177Z" fill="#38e6ec"/>
+                <path d="M264 168V197L252 200V177Z" fill="#3ecdf4"/>
+                <path d="M228 177H252V200L240 212 228 200Z" fill="#14d5ed"/>
+                <path d="M240 154 216 168" stroke="#fffee5" stroke-width="3"/>
+                <path d="M235 190A9 9 0 1 1 245 190L249 204H231Z" fill="#201746" stroke="#77fcff" stroke-width="1.5"/>
+              </g>
             </g>
-            <circle cx="95" cy="200" r="2" fill="#a99bae"/><circle cx="225" cy="200" r="2" fill="#a99bae"/>
-            <path class="coupon-chest-spark" d="M31 65L34 73L42 76L34 79L31 87L28 79L20 76L28 73L31 65ZM285 36L288 43L295 46L288 49L285 56L282 49L275 46L282 43L285 36Z" fill="#b7c6a9" opacity=".8"/>
+            <g>
+              <use href="#ccCoins" x="81" y="298"/><use href="#ccCoins" x="78" y="290"/><use href="#ccCoins" x="81" y="282"/><use href="#ccCoins" x="79" y="274"/>
+              <use href="#ccCoin" transform="translate(111 290) rotate(17) scale(.93)"/>
+              <use href="#ccCoins" x="388" y="298"/><use href="#ccCoins" x="384" y="290"/><use href="#ccCoins" x="388" y="282"/>
+              <use href="#ccCoin" transform="translate(411 274) rotate(-12) scale(.83)"/>
+              <use href="#ccCoins" x="354" y="307"/><use href="#ccCoins" x="358" y="299"/>
+              <path d="M38 296 48 281H68L83 296 58 317Z" fill="#00d9df" stroke="#192659" stroke-width="3"/>
+              <path d="M38 296 48 281 55 296ZM63 296 68 281 83 296ZM55 296H63L58 317Z" fill="#a2fff5"/>
+              <path d="M38 296 58 317 55 296ZM63 296 58 317 83 296Z" fill="#1779d2"/>
+            </g>
+            <g color="#fff4a8" class="cc-glints">
+              <use href="#ccSpark" transform="translate(61 95) scale(1.02)"/>
+              <use href="#ccSpark" transform="translate(404 219) scale(.85)"/>
+              <use href="#ccSpark" transform="translate(362 57) scale(.85)"/>
+              <use href="#ccSpark" transform="translate(112 283) scale(.67)" color="white"/>
+            </g>
+            <g color="white" class="cc-glints cc-late">
+              <use href="#ccSpark" transform="translate(151 96) scale(.9)"/>
+              <use href="#ccSpark" transform="translate(421 127) scale(1.4)"/>
+              <use href="#ccSpark" transform="translate(235 151) scale(.75)"/>
+              <use href="#ccSpark" transform="translate(44 224) scale(.55)"/>
+            </g>
           </svg>
           <span id="couponChestButtonText">Otwórz skrzynię z kuponem</span>
         </button>

@@ -35,10 +35,54 @@
     $('couponPrintHelp').textContent=coupon?(coupon.usedAt?'Ten kupon został już wykorzystany.':'Kupon jest przyznany i gotowy do wydrukowania.'):'Nagroda pozostaje tajemnicą aż do otwarcia skrzyni.';
   }
   const reducedMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function closeChest(){clearTimeout(ceremonyTimeout);$('couponRevealStage').dataset.open='false';$('couponRevealStage').classList.remove('coupon-celebrate');$('couponTicketReveal').hidden=true;$('couponChest').setAttribute('aria-expanded','false');$('couponChestButtonText').textContent='Cel osiągnięty — otwórz skrzynię';$('couponChestMessage').textContent='W środku czeka niespodzianka. Gdy osiągniecie cel, otwórzcie skrzynię!';}
+  const stage=$('couponRevealStage'),confetti=stage.querySelector('.coupon-confetti');
+  function stopCelebration(){
+    clearTimeout(ceremonyTimeout);
+    stage.classList.remove('coupon-celebrate');
+    confetti.replaceChildren();
+  }
+  function celebrate(){
+    const colors=['#ffdc4c','#ff92c2','#75f9e3','#ad97ff','#fff8d5','#ff8d52'];
+    const pieces=document.createDocumentFragment();
+    for(let i=0;i<48;i++){
+      const piece=document.createElement('i');
+      const x=Math.random()*96+2;
+      piece.style.setProperty('--color',colors[i%colors.length]);
+      piece.style.setProperty('--x',x+'%');
+      piece.style.setProperty('--end',(x+(x<50?-1:1)*Math.random()*18)+'%');
+      piece.style.setProperty('--peak',(Math.random()*36-12)+'%');
+      piece.style.setProperty('--spin',(Math.random()*540-270)+'deg');
+      piece.style.setProperty('--delay',(560+Math.random()*320)+'ms');
+      piece.style.setProperty('--duration',(1300+Math.random()*680)+'ms');
+      pieces.append(piece);
+    }
+    confetti.append(pieces);
+    stage.classList.add('coupon-celebrate');
+    ceremonyTimeout=setTimeout(stopCelebration,2900);
+  }
+  function closeChest(){
+    stopCelebration();
+    stage.dataset.open='false';
+    $('couponTicketReveal').hidden=true;
+    $('couponChest').setAttribute('aria-expanded','false');
+    $('couponChest').removeAttribute('aria-disabled');
+    $('couponChest').setAttribute('aria-label','Otwórz skrzynię z kuponem');
+    $('couponChestButtonText').textContent='Otwórz skrzynię';
+    $('couponChestMessage').textContent='Co kryje skrzynia?';
+  }
   function openChest(animate=true){
-    const stage=$('couponRevealStage'),wasOpen=stage.dataset.open==='true';clearTimeout(ceremonyTimeout);stage.dataset.open='true';$('couponTicketReveal').hidden=false;$('couponChest').setAttribute('aria-expanded','true');$('couponChestButtonText').textContent='Wasz kupon jest już przyznany';$('couponChestMessage').textContent='Wspólny wysiłek, wspólny sukces. Oto Wasza nagroda!';
-    stage.classList.remove('coupon-celebrate');if(animate&&!wasOpen&&!reducedMotion()){void stage.offsetWidth;stage.classList.add('coupon-celebrate');ceremonyTimeout=setTimeout(()=>stage.classList.remove('coupon-celebrate'),1100);}
+    const wasOpen=stage.dataset.open==='true',closedHeight=stage.offsetHeight;
+    stopCelebration();
+    stage.dataset.open='true';
+    $('couponTicketReveal').hidden=false;
+    $('couponChest').setAttribute('aria-expanded','true');
+    $('couponChest').setAttribute('aria-disabled','true');
+    $('couponChest').setAttribute('aria-label','Skrzynia otwarta');
+    $('couponChestMessage').textContent='Brawo, klaso!';
+    if(animate&&!wasOpen&&!reducedMotion()){
+      stage.style.setProperty('--cc-shift',(closedHeight-stage.offsetHeight)+'px');
+      celebrate();
+    }
   }
   function toggleCustom(){const custom=$('couponReward').value==='custom';$('couponCustomWrap').hidden=!custom;$('couponCustom').disabled=!custom;$('couponCustom').required=custom;}
   function draft(){activeId=null;toggleCustom();preview();closeChest();for(const id of ['couponClass','couponGoal','couponReward','couponCustom','couponTiming'])$(id).removeAttribute('aria-invalid');say('');}
@@ -81,15 +125,19 @@
     if(existing&&existing.className===c.className&&existing.goal===c.goal){say('Za ten cel kupon jest już przyznany. Aby przygotować nową niespodziankę, wybierz „Przygotuj następny kupon”.');return;}
     activeId=null;preview();closeChest();hideTeacherPanels();
     say('Skrzynia gotowa! Jej zawartość poznacie dopiero po osiągnięciu wspólnego celu.');
-    $('couponChest').focus();
+    $('couponChest').focus({preventScroll:true});
+    stage.scrollIntoView({block:'center',behavior:reducedMotion()?'instant':'smooth'});
   }
   function awardCoupon(){
+    if(stage.dataset.open==='true')return;
     const c=validatedValues(false);if(!c)return;
     hideTeacherPanels();
     const existing=coupons.find(item=>item.id===roundCouponId);
     if(existing&&existing.className===c.className&&existing.goal===c.goal){loadCoupon(existing);say('Za ten cel kupon jest już przyznany. Aby nagrodzić kolejny sukces, wybierz „Przygotuj następny kupon” lub wpisz nowy cel.');return;}
     const coupon={...c,id:'coupon-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),issuedAt:new Date().toISOString(),usedAt:null};
-    coupons.push(coupon);activeId=coupon.id;roundCouponId=coupon.id;save();preview(coupon);renderHistory();openChest();say('Kupon dla klasy '+coupon.className+' został przyznany.'+(canStore?' Zapisano go w tej przeglądarce.':' Możesz go teraz wydrukować; zapis jest dostępny tylko podczas tej sesji.'));
+    coupons.push(coupon);activeId=coupon.id;roundCouponId=coupon.id;save();preview(coupon);renderHistory();openChest();
+    stage.scrollIntoView({block:stage.offsetHeight>innerHeight?'start':'center',behavior:reducedMotion()?'instant':'smooth'});
+    say('Kupon dla klasy '+coupon.className+' został przyznany.'+(canStore?' Zapisano go w tej przeglądarce.':' Możesz go teraz wydrukować; zapis jest dostępny tylko podczas tej sesji.'));
   }
   $('couponForm').addEventListener('submit',event=>{event.preventDefault();prepareCoupon();});
   $('couponChest').addEventListener('click',awardCoupon);
