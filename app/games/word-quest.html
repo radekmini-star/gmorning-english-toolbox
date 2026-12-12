@@ -80,7 +80,7 @@ dialog .top{background:linear-gradient(#fffdf1,#ffefd0);position:relative;paddin
 @media(max-height:510px){.sheet{padding:.7em 1em 1.2em}h2{font-size:1.32em}dialog .top{padding:.66em 3em}.grid{grid-template-columns:repeat(4,1fr)}.look canvas{height:95px}.mapGrid{grid-template-columns:repeat(2,1fr)}.wide{max-width:90vw}.region h3{min-height:62px}.levelBtn{padding:.35em}.wide .levelBtn{font-size:14px}}
 
 .inGame header{justify-content:flex-end}.inGame .brand{display:none}.inGame #backdrop{filter:saturate(.91)}.inGame #motes{opacity:.55}
-#play{touch-action:none}#level,#ask,#hint,#bottomTip{position:absolute;text-align:center;z-index:3}
+#play{touch-action:none}#level,#ask,#bottomTip{position:absolute;text-align:center;z-index:3}
 #level{left:2.5%;top:max(2.6%,env(safe-area-inset-top));padding:.4em .95em .52em;font-size:clamp(15px,1.42vw,25px);border-radius:1em;line-height:1.2}
 #level b{display:block;font-weight:900}#level .pips{display:flex;justify-content:center;align-items:center;gap:.22em;margin-top:.35em}
 .pips span{width:1.12em;height:.52em;background:#dacfb6;border-radius:1em;border:1px solid #bcaa8f}
@@ -90,8 +90,7 @@ dialog .top{background:linear-gradient(#fffdf1,#ffefd0);position:relative;paddin
 #ask small{display:block;font-size:clamp(14px,min(1.48vw,2.7dvh),28px);color:#28647c;letter-spacing:.01em;margin:.1em 0 .25em}#ask .gap{display:inline-block;width:2em;border-bottom:.095em dashed #cb7520;height:.8em;margin:0 .06em;vertical-align:baseline}
 #ask.ok{background:linear-gradient(#f4ffce,#d8ff9b);box-shadow:inset 0 -3px 0 #b6d681,0 3px 0 #184656;color:#26551e}
 #ask .blankWord{color:#17643a;text-decoration:underline;text-decoration-color:#6ebe3d;text-underline-offset:.1em}
-#hint{top:27.5%;left:50%;transform:translateX(-50%);background:#fff5cb;border:2px solid #ac611e;color:#6b3618;padding:.35em 1em;border-radius:1em;font-size:clamp(16px,1.54vw,29px);max-width:86%;width:max-content;box-shadow:0 3px 6px #19344a30}
-#hint:empty{display:none}#scene{width:100%;height:100%;pointer-events:none;z-index:2}#islands{pointer-events:none;overflow:visible}
+#scene{width:100%;height:100%;pointer-events:none;z-index:2}#islands{pointer-events:none;overflow:visible}
 #turf{position:absolute;left:0;width:100%;top:81%;height:27%;background:linear-gradient(180deg,transparent 0,#7aab16 1%,#609328 16%,#536b0e 19%,#705123 36%,#67491e 100%);box-shadow:inset 0 -10dvh 8dvh #312414bf;pointer-events:none}
 #turf img{position:absolute;top:-44%;height:143%;width:48%;filter:drop-shadow(0 8px 4px #44250f55)}
 #turf:after{content:'';position:absolute;inset:23% 0 0;background:linear-gradient(#38231400,#241c0d92 80%)}
@@ -100,7 +99,7 @@ dialog .top{background:linear-gradient(#fffdf1,#ffefd0);position:relative;paddin
 .isle .word{font-weight:900;color:#4b2509;font-size:clamp(21px,min(3.12vw,5.2dvh),60px);text-shadow:0 1px 0 #fff8cc;position:absolute;display:flex;align-items:center;justify-content:center;top:41%;width:94%;left:3%;height:59%;background:var(--sign) no-repeat center/100% 100%;padding-top:.12em;white-space:nowrap;letter-spacing:-.015em}
 .word.lg{font-size:clamp(15px,min(2.28vw,3.8dvh),45px)}.word.xl{font-size:clamp(14px,min(1.85vw,3.3dvh),38px)}
 .isle .num{position:absolute;bottom:-13%;left:calc(50% - .8em);background:#184864;border:2px solid #fff4cd;border-radius:50%;color:white;font-size:clamp(12px,min(1.2vw,2.25dvh),21px);line-height:1.35;height:1.62em;width:1.62em;text-align:center;box-shadow:0 2px 3px #153a5666}
-.isle:focus-visible{border-radius:2em}.isle.wrong{filter:grayscale(.74) opacity(.68)}.isle.wrong .word{text-decoration:line-through;color:#962e1e}.isle.good{filter:drop-shadow(0 0 9px #ffe048)}.isle.good .word{color:#115627}
+.isle:focus-visible{border-radius:2em}.isle.good{filter:drop-shadow(0 0 9px #ffe048)}.isle.good .word{color:#115627}
 .isle:hover:not(:disabled){filter:brightness(1.1) drop-shadow(0 .75dvh .32dvh #17405b44);transform:none}
 .isle .treasure{width:min(7vw,10dvh);height:min(7vw,10dvh);position:absolute;left:50%;translate:-50% 0;bottom:80%;animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 1px 4px #fff5aa) drop-shadow(0 0 12px #fff5a8)}.isle.taken .treasure{opacity:0}.isle.taken{filter:saturate(.68)}.isle.taken .num{background:#347818}
 @keyframes arrive{from{scale:.85;opacity:0}to{scale:1;opacity:1}}
@@ -109,19 +108,19 @@ dialog .top{background:linear-gradient(#fffdf1,#ffefd0);position:relative;paddin
 #pad .gold{margin-left:auto;padding:0 1.1em}#pad .held{transform:translateY(3px) scale(.96);filter:brightness(.9)}#bottomTip{bottom:7.3%;left:50%;translate:-50% 50%;font-size:clamp(16px,min(1.5vw,2.8dvh),26px);color:white;text-shadow:0 2px 2px #321e0c;line-height:1.35;max-width:50%;width:max-content}
 #bottomTip kbd{font:inherit;background:#fff7d9;border:1px solid #704316;color:#4b3316;border-radius:.39em;padding:0 .38em;box-shadow:0 2px #dca765;text-shadow:none;margin:0 .12em}
 #bottomTip button{color:white;text-decoration:underline;text-underline-offset:.22em;min-height:2.6em}
-@media(max-aspect-ratio:7/5){#ask{top:13%;max-width:78%}#hint{top:29.3%}.isle{width:27.5vw}}
+@media(max-aspect-ratio:7/5){#ask{top:13%;max-width:78%}.isle{width:27.5vw}}
 @media(max-aspect-ratio:1/1){
 #ask,#ask.long{top:14%;font-size:clamp(24px,5.3vw,40px);width:max-content;max-width:93%;min-width:68%;padding:.46em .62em .52em}#ask small{font-size:clamp(14px,3vw,21px)}
-#hint{top:31%;font-size:clamp(14px,3.5vw,22px);max-width:94%}#level{left:3%;font-size:clamp(14px,3.3vw,22px);padding:.35em .62em}.pips span{width:.82em}
+#level{left:3%;font-size:clamp(14px,3.3vw,22px);padding:.35em .62em}.pips span{width:.82em}
 .isle{width:32.7vw;height:13dvh}.isle .word{top:37%;font-size:5.7vw;height:56%;background-size:100% 100%;width:103%;left:-1.5%}.isle>img{height:67%}.isle .num{bottom:-6%;font-size:3.3vw}.word.lg,.word.xl{font-size:4vw}.word.xl{font-size:3.53vw}.isle .treasure{width:13vw;height:13vw}
 #pad{bottom:max(4.4dvh,env(safe-area-inset-bottom));gap:2vw}#pad .btn{height:7.5dvh;font-size:4.7vw;min-width:14vw}#bottomTip{font-size:3.1vw}#bottomTip .keys{display:none}
 }
-@media(max-aspect-ratio:7/10){#turf img{width:62%;top:-37%;height:121%}#pad .gold{padding:0 .85em}#level{font-size:3.45vw}#bottomTip{max-width:34%;left:53%}#bottomTip button{font-size:3.4vw}#ask{top:13%}#hint{top:30%}}
-@media(min-aspect-ratio:7/5) and (max-width:1050px){#ask{top:9%;max-width:48%}#level{font-size:clamp(12px,1.65vw,18px)}#hint{top:29%;font-size:3.4dvh}.tools{font-size:min(1.85vw,3.65dvh)}.inGame .tools{gap:.4vw}}
-@media(orientation:landscape) and (max-height:510px){#ask,#ask.long{font-size:5.4dvh;top:6%}#ask small{font-size:3.42dvh}#level{font-size:3.4dvh}#hint{font-size:3.6dvh;top:27%}#pad .btn{height:10dvh;font-size:4.3dvh}#bottomTip{font-size:3.15dvh}.isle .num{font-size:2.7dvh}.isle .word{font-size:5dvh}.isle .word.lg{font-size:3.9dvh}.isle .word.xl{font-size:3.15dvh}}
+@media(max-aspect-ratio:7/10){#turf img{width:62%;top:-37%;height:121%}#pad .gold{padding:0 .85em}#level{font-size:3.45vw}#bottomTip{max-width:34%;left:53%}#bottomTip button{font-size:3.4vw}#ask{top:13%}}
+@media(min-aspect-ratio:7/5) and (max-width:1050px){#ask{top:9%;max-width:48%}#level{font-size:clamp(12px,1.65vw,18px)}.tools{font-size:min(1.85vw,3.65dvh)}.inGame .tools{gap:.4vw}}
+@media(orientation:landscape) and (max-height:510px){#ask,#ask.long{font-size:5.4dvh;top:6%}#ask small{font-size:3.42dvh}#level{font-size:3.4dvh}#pad .btn{height:10dvh;font-size:4.3dvh}#bottomTip{font-size:3.15dvh}.isle .num{font-size:2.7dvh}.isle .word{font-size:5dvh}.isle .word.lg{font-size:3.9dvh}.isle .word.xl{font-size:3.15dvh}}
 
 #bottomTip .tap{display:none}#ask strong b{color:#155e81;border-bottom:.08em solid #ecac29}
-.isle .type2{filter:grayscale(.7) drop-shadow(0 1px 5px white)}.isle.taken:has(.type2){filter:none}.isle.taken .type2{opacity:1;filter:brightness(1.11) drop-shadow(0 0 7px #fffcc8) drop-shadow(0 0 22px #ffc11c)}.isle.notYet{filter:drop-shadow(0 0 10px #e84a31)}
+.isle .type2{filter:grayscale(.7) drop-shadow(0 1px 5px white)}.isle.taken:has(.type2){filter:none}.isle.taken .type2{opacity:1;filter:brightness(1.11) drop-shadow(0 0 7px #fffcc8) drop-shadow(0 0 22px #ffc11c)}.isle.notYet{filter:drop-shadow(0 0 10px #e84a31)}.isle.notYet .word{color:#962e1e}
 @media(max-aspect-ratio:1/1){#bottomTip .tap{display:block}#bottomTip{font-size:max(12px,3.3vw)}}
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:6/5){#cast{height:min(46vh,46vw);bottom:19.2%}#pick{top:26.3%;font-size:3.2vw}h1{height:20%;top:5%}#actions{bottom:6.5%}}
 @media(min-aspect-ratio:6/5) and (max-aspect-ratio:7/5){h1{height:20%;top:5.4%}#logo{max-width:52%;margin:auto}}
@@ -170,7 +169,6 @@ dialog .top{background:linear-gradient(#fffdf1,#ffefd0);position:relative;paddin
   <div id="play" hidden>
     <div id="level" class="surface"></div>
     <div id="ask" class="surface" aria-live="polite"></div>
-    <div id="hint" role="status"></div>
     <div id="distant" aria-hidden="true"></div>
     <div class="turf" id="turf"><div id="track"></div></div>
     <div id="islands" aria-label="Wyspy"></div>
@@ -671,7 +669,7 @@ function detail(i){
 }
 function buy(i){const s=SKINS[i];if(save.points<s.price||save.bought.includes(i))return;save.points-=s.price;save.bought.push(i);save.skin=i;persist();sound('prize');renderHome();wardrobe()}
 function help(){
- panel('Jak grać?',`<div class="instructions"><p>${ico('map')}<span>Wybierz postać i naciśnij <b>Graj</b>. Na mapie możesz wrócić do wcześniejszych misji lub włączyć tryb lekcyjny.</span></p><p>${ico('jump')}<span>Poruszaj się strzałkami <b>← →</b> lub <b>A D</b>. Skocz spacją, <b>↑</b> lub <b>W</b>. Wyląduj na wyspie z poprawnym słowem.</span></p><p>${ico('pin')}<span>Możesz też dotknąć wyspy albo wybrać ją klawiszem <b>1, 2 lub 3</b>, licząc od lewej.</span></p><p>${ico('jump')}<span>Po odpowiedzi bohater sam ruszy dalej. Przed kolcami użyj <b>Skoku</b>. Przy drzewie przytrzymaj <b>↑</b> lub trzy razy dotknij drabiny.</span></p><p>${ico('coin')}<span>Za dobrą odpowiedź dostajesz <b>10 pkt</b>, po podpowiedzi <b>5 pkt</b>. Za punkty kupisz skórki.</span></p><p>${ico('star')}<span>Zdobądź gwiazdkę za 6 odpowiedzi, kolejną za co najmniej 5 trafień za pierwszym razem i trzecią za misję dodatkową.</span></p></div><div class="row">${btn('Rozumiem','close','gold')}</div><p class="note">${canSave?'Postępy zapisują się w tej przeglądarce.':'Zapis jest niedostępny. Postępy zostaną tylko do zamknięcia gry.'}</p>`,'',game?pause:null)
+ panel('Jak grać?',`<div class="instructions"><p>${ico('map')}<span>Wybierz postać i naciśnij <b>Graj</b>. Na mapie możesz wrócić do wcześniejszych misji lub włączyć tryb lekcyjny.</span></p><p>${ico('jump')}<span>Poruszaj się strzałkami <b>← →</b> lub <b>A D</b>. Skocz spacją, <b>↑</b> lub <b>W</b>. Wyląduj na wyspie z poprawnym słowem.</span></p><p>${ico('pin')}<span>Możesz też dotknąć wyspy albo wybrać ją klawiszem <b>1, 2 lub 3</b>, licząc od lewej.</span></p><p>${ico('jump')}<span>Po odpowiedzi bohater sam ruszy dalej. Przed kolcami użyj <b>Skoku</b>. Przy drzewie przytrzymaj <b>↑</b> lub trzy razy dotknij drabiny.</span></p><p>${ico('coin')}<span>Za poprawną odpowiedź w pierwszej próbie dostajesz <b>10 pkt</b>, a w kolejnej <b>5 pkt</b>. Za punkty kupisz skórki.</span></p><p>${ico('star')}<span>Zdobądź gwiazdkę za 6 odpowiedzi, kolejną za co najmniej 5 trafień za pierwszym razem i trzecią za misję dodatkową.</span></p></div><div class="row">${btn('Rozumiem','close','gold')}</div><p class="note">${canSave?'Postępy zapisują się w tej przeglądarce.':'Zapis jest niedostępny. Postępy zostaną tylko do zamknięcia gry.'}</p>`,'',game?pause:null)
 }
 function pause(){
  if(!game)return;
@@ -906,7 +904,6 @@ function readyRoad(){
  r.steps=r.rise=r.hold=r.air=0;
  $('islands').replaceChildren();g.platforms=[];
  trailUI(true,r.tree);
- $('hint').textContent='';
  roadMessage()
 }
 function roadMessage(){
@@ -945,7 +942,7 @@ function hitSpikes(){
  burst(p.x,p.y-22,false);sound('no');
  $('trailTarget').hidden=true;
  promptBox('Punkty są bezpieczne','Spróbuj jeszcze raz!',true);
- $('bottomTip').textContent='Zacznij od skoku.'
+ $('bottomTip').textContent=''
 }
 function climbHeight(){
  const treeHeight=Math.min(H*.568,W*.94);
@@ -1094,7 +1091,7 @@ function startLevel(id){
  const origin=STEP*Math.max(0,run.answers.length-(run.trail?1:0));
  game={id,run,t:0,origin,cam:origin,road:null,phase:'',p:{x:origin+113,y:FLOOR,vx:0,vy:0,dir:1,ground:-1,jump:0,coyote:.12},platforms:[],particles:[],auto:null,clock:0};
  save.last=id;save.runs[id]=run;persist();sizeBoard();trailUI(false);
- $('islands').inert=false;$('hint').textContent='';
+ $('islands').inert=false;
  if(run.trail){levelInfo();enterRoad(true)}else{round();game.cam=cameraGoal()}
  drawBoard();
 }
@@ -1141,11 +1138,11 @@ function platformSet(n,bonus){
   el.innerHTML=`<img draggable="false" alt="" src="${SRC['ground'+((j+g.id)%2)]}">${bonus?`<i class="treasure type${type}">${art}</i>${type===3?`<span class="word lg">${stone[1]}</span>`:type===2?`<span class="word">${j+1}</span>`:''}`:`<span lang="en" class="word ${lg}">${word}</span>`}<span class="num">${j+1}</span>`;
   host.append(el);
   const a={x,y,baseX:x,j,el,w:el.offsetWidth/W*1000*.91,word,dead:false};
-  if((bonus?r.items:r.used).includes(j))mark(a,bonus?'taken':'wrong');
+  if(bonus&&r.items.includes(j))mark(a,'taken');
   return a
  });
 }
-function mark(a,kind){a.el.classList.add(kind);a.dead=true;a.el.disabled=true;a.el.querySelector('.num').innerHTML=ico(kind==='wrong'?'close':'check')}
+function mark(a,kind){a.el.classList.add(kind);a.dead=true;a.el.disabled=true;a.el.querySelector('.num').innerHTML=ico('check')}
 function levelInfo(){
  const g=game,k=g.run.answers.length;
  $('level').innerHTML=`<b>${g.id+1} · ${BANK[g.id].topic}</b><div class="pips" aria-label="Ukończono ${k} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<k?'done':''}"></span>`).join('')}<small>${k}/6</small></div>`
@@ -1169,7 +1166,7 @@ function mission(){
 }
 function round(){
  const g=game,r=g.run,k=r.answers.length;
- g.auto=null;g.clock=0;$('hint').textContent='';levelInfo();
+ g.auto=null;g.clock=0;levelInfo();
  if(k===COUNT){
   g.phase='bonus';if(r.items.length===3){finish(true);return}
   if(!r.sequence)r.sequence=mix([0,1,2]);
@@ -1178,7 +1175,6 @@ function round(){
  }else{
   g.phase='quiz';g.q=BANK[g.id].qs[r.order[k]];
   promptBox(g.q[0].includes('___')?'Wybierz brakujące słowo':'Jak to powiedzieć po angielsku?',sentence(g.q),g.q[0].length>17);
-  if(r.used.length)$('hint').textContent=g.q[4];
   platformSet(r.choices[k].length,false);
  }
  showControls()
@@ -1241,7 +1237,6 @@ function move(dt){
  p.y+=p.vy*dt+GRAVITY*dt*dt/2;p.vy+=GRAVITY*dt;
  if(p.vy>0){
   for(const a of g.platforms){
-   if(a.dead&&g.phase==='quiz')continue;
    if(beforeY<=a.y+.001&&p.y>=a.y&&Math.abs(p.x-a.x)<a.w/2){landOn(a);return}
   }
   if(p.y>=FLOOR){p.y=FLOOR;p.vy=0;p.ground=-1}
@@ -1253,6 +1248,9 @@ function burst(x,y,good=true){
  for(let j=0;j<(good?26:10);j++)game.particles.push({x,y,vx:Math.random()*375-187,vy:-Math.random()*280-70,
   col:(good?['#ffb100','#fffe95','#fff','#5dcd68','#ff7a47']:['#fff','#ff8a64'])[j%(good?5:2)],size:Math.random()*5+3,life:.84,angle:j})
 }
+function miss(a){
+ sound('no');a.el.classList.add('notYet');setTimeout(()=>a.el.classList.remove('notYet'),400)
+}
 function landOn(a){
  const g=game,p=g.p,r=g.run;
  p.ground=a.j;p.vx=p.vy=p.jump=0;p.y=a.y;p.coyote=.1;
@@ -1260,10 +1258,9 @@ function landOn(a){
  if(g.phase==='bonus'){
   const t=TYPE[g.id],goal=r.sequence[r.items.length];
   if(t>=2&&goal!==a.j){
-   $('hint').textContent=t===3?STONES[goal][0]+' to '+STONES[goal][1]+'. Poszukaj tego koloru.':NUMS[goal]+' to '+(goal+1)+'. Spróbuj jeszcze raz.';
-   sound('no');a.el.classList.add('notYet');setTimeout(()=>a.el.classList.remove('notYet'),400);return
+   miss(a);return
   }
-  $('hint').textContent='';mark(a,'taken');r.items.push(a.j);award(5);burst(p.x,p.y-41);sound('item');
+  mark(a,'taken');r.items.push(a.j);award(5);burst(p.x,p.y-41);sound('item');
   mission();
   if(r.items.length===3){g.phase='won';g.clock=.72;$('bottomTip').innerHTML='Brawo! +15 pkt'}
   return
@@ -1273,13 +1270,14 @@ function landOn(a){
  const right=a.word===g.q[1];
  burst(p.x,p.y-32,right);
  if(!right){
-  mark(a,'wrong');r.used.push(a.j);persist();sound('no');
-  $('hint').textContent=g.q[4];g.phase='wrong';g.clock=.53;
+  // Remember a miss only for scoring. Keep every answer available on retry and resume.
+  if(!r.used.includes(a.j)){r.used.push(a.j);persist()}
+  miss(a);g.phase='wrong';g.clock=.53;
  }else{
   mark(a,'good');sound('yes');
   const first=!r.used.length,amount=first?10:5;
   r.answers.push(first);r.used=[];r.trail=true;award(amount);levelInfo();g.phase='right';g.clock=.85;
-  $('hint').textContent='';promptBox((first?'Świetnie!':'Udało się!')+' +'+amount+' pkt',sentence(g.q,true),g.q[0].length>17,true)
+  promptBox((first?'Świetnie!':'Udało się!')+' +'+amount+' pkt',sentence(g.q,true),g.q[0].length>17,true)
  }
 }
 function tick(dt){
@@ -1362,7 +1360,7 @@ function results(){
  const primary=g.id<11?btn('Następny poziom','next:'+(g.id+1),'gold'):btn('Mapa przygody','returnmap','gold');
  const reward=SKINS.find((s,i)=>s.price<=save.points&&!save.bought.includes(i));
  panel(done?'Wszystkie wyspy odkryte!':'Poziom ukończony!',`${stars(count)}<h3>${g.id+1} · ${BANK[g.id].topic}</h3>
- <div class="stats"><span><b>+${r.score} pkt</b>za rundę</span><span><b>${first}/6</b>bez pomocy</span><span><b>${r.items.length}/3</b>w misji</span></div>
+ <div class="stats"><span><b>+${r.score} pkt</b>za rundę</span><span><b>${first}/6</b>za pierwszym razem</span><span><b>${r.items.length}/3</b>w misji</span></div>
  ${!bonus?'<p class="note">Misję dodatkową możesz rozegrać przy powtórce.</p>':''}
  ${reward?`<p class="note">Masz już dość punktów na skórkę „${reward.name}”!</p>`:''}
  <div class="row">${primary}${btn('Skórki','returnshop')}</div>
