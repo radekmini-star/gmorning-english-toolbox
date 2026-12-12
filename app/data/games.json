@@ -48,7 +48,7 @@
     {
       "id": "monster-camp-have-got",
       "title": "Monster Camp – Have got!",
-      "description": "72 zadania w pięciu trybach. Rozwiąż zagadki o zwierzętach i przedmiotach, połącz nazwy obrazków w rebusach i zapamiętaj, co potworki mają w plecaku. W quizie i Challenge ćwicz have got i has got, poprawiaj błędy i układaj pytania.",
+      "description": "84 zadania w sześciu trybach. W Listening posłuchaj 12 angielskich nagrań z Milo, Pipem i Lulu i wybierz pasujące obrazki. Ćwicz have got i has got w Quizie i Challenge, rozwiązuj zagadki oraz rebusy i zapamiętuj zawartość plecaka.",
       "grades": [
         "3",
         "4",
@@ -80,13 +80,19 @@
         "słownictwo",
         "riddles",
         "school objects",
-        "wyrazy złożone"
+        "wyrazy złożone",
+        "Listening",
+        "listening",
+        "słuchanie",
+        "rozumienie ze słuchu",
+        "nagrania",
+        "odpowiedzi obrazkowe"
       ],
       "url": "games/monster-camp-have-got.html",
       "source": "GMorning!English – Monster Camp",
-      "assetBytes": 2635252,
+      "assetBytes": 3512000,
       "thumbnail": "assets/game-previews/monster-camp-have-got.jpg",
-      "thumbnailAlt": "Lulu i rebus z obrazkami słońca i kwiatka. U góry widać pięć trybów gry Monster Camp.",
+      "thumbnailAlt": "Lulu i rebus z obrazkami słońca i kwiatka w grze Monster Camp – Have got!",
       "thumbnailWidth": 1366,
       "thumbnailHeight": 800,
       "addedAt": "2026-12-11T17:45:55Z"
