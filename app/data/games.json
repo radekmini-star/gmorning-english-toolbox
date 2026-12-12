@@ -49,7 +49,7 @@
     {
       "id": "word-quest",
       "title": "Word Quest",
-      "description": "Wskocz z Luną, Leo lub jamnikiem Bąblem na wyspę z poprawną odpowiedzią. W 4 krainach czeka 12 poziomów i 12 misji pobocznych. Układaj zdania, łap bańki, graj w memory i rozwiązuj zagadki obrazkowe. Punkty wymieniaj na skórki. Dla dzieci od 8 lat.",
+      "description": "Kto zjadł pracę domową? Spotkaj Figę i siedmioro innych mieszkańców, zbieraj tropy po angielsku i uzasadniaj wybory. Na 12 poziomach czekają 24 spotkania. W 12 śledztwach złamiesz szyfry, przejdziesz labirynty i rozwiążesz zagadki logiczne. Za punkty zdobywasz skórki. Od 8 lat.",
       "grades": [
         "3",
         "4",
@@ -84,11 +84,18 @@
         "memory",
         "zagadki obrazkowe",
         "układanie zdań",
-        "bańki"
+        "bańki",
+        "zagadki logiczne",
+        "śledztwa",
+        "detektywi",
+        "spotkania",
+        "labirynty",
+        "szyfry",
+        "czytanie ze zrozumieniem"
       ],
       "url": "games/word-quest.html",
       "source": "GMorning!English – Word Quest",
-      "assetBytes": 2940546,
+      "assetBytes": 3668335,
       "thumbnail": "assets/game-previews/word-quest.jpg",
       "thumbnailAlt": "Word Quest. Luna, Leo i jamnik Bąbel stoją na trzech latających wyspach na ekranie wyboru postaci.",
       "thumbnailWidth": 1280,
