@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "games": [
     {
       "id": "monster-camp-have-got",
       "title": "Monster Camp – Have got!",
-      "description": "Dołącz do Milo, Pipa i Lulu na obozie potworków. W quizie wybierz brakującą formę have got lub has got. W trybie Challenge poprawiaj błędy i układaj pytania oraz przeczenia z rozsypanki. Gra zawiera 20 pytań i 16 wyzwań z podpowiedziami.",
+      "description": "72 zadania w pięciu trybach. Rozwiąż zagadki o zwierzętach i przedmiotach, połącz nazwy obrazków w rebusach i zapamiętaj, co potworki mają w plecaku. W quizie i Challenge ćwicz have got i has got, poprawiaj błędy i układaj pytania.",
       "grades": [
         "3",
         "4",
@@ -25,15 +25,26 @@
         "rozsypanka wyrazowa",
         "quiz",
         "Challenge",
-        "potworki"
+        "potworki",
+        "zagadki",
+        "rebusy obrazkowe",
+        "rebusy literowe",
+        "plecak",
+        "gra pamięciowa",
+        "memory",
+        "zwierzęta",
+        "słownictwo",
+        "riddles",
+        "school objects",
+        "wyrazy złożone"
       ],
       "url": "games/monster-camp-have-got.html",
       "source": "GMorning!English – Monster Camp",
-      "assetBytes": 1954343,
+      "assetBytes": 2635252,
       "thumbnail": "assets/game-previews/monster-camp-have-got.jpg",
-      "thumbnailAlt": "Milo w czerwonej czapce przy pytaniu o jego czapkę. Na ekranie gry widać dwie odpowiedzi i przyciski Quiz oraz Challenge.",
-      "thumbnailWidth": 960,
-      "thumbnailHeight": 540,
+      "thumbnailAlt": "Lulu i rebus z obrazkami słońca i kwiatka. U góry widać pięć trybów gry Monster Camp.",
+      "thumbnailWidth": 1366,
+      "thumbnailHeight": 800,
       "addedAt": "2026-12-11T17:45:55Z"
     },
     {
