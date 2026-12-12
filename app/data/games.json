@@ -50,7 +50,7 @@
     {
       "id": "before-and-after",
       "title": "Before & After – Present Perfect",
-      "description": "Present Perfect: 8 zadań ze zdjęciami Before & After i 98 nowych zadań. Wybieraj for/since oraz III formy czasowników, układaj zdania, poprawiaj błędy i ćwicz already, yet, just, ever oraz never. Osobne tryby, runda mieszana i speaking z przykładowymi odpowiedziami.",
+      "description": "Present Perfect: 8 zadań ze zdjęciami Before & After i 98 nowych zadań. Wybieraj for/since oraz III formy czasowników, układaj zdania, poprawiaj błędy i ćwicz already, yet, just, ever oraz never. Osobne tryby, runda mieszana i speaking z przykładowymi odpowiedziami. Gra zawiera też sześć nowych ilustracji.",
       "grades": [
         "6",
         "7",
@@ -91,11 +91,11 @@
       ],
       "url": "games/before-and-after.html",
       "source": "GMorning!English – Before & After",
-      "assetBytes": 701380,
+      "assetBytes": 1560191,
       "thumbnail": "assets/game-previews/before-and-after.jpg",
-      "thumbnailAlt": "Dwa zdjęcia pizzy przed i po zjedzeniu kawałka oraz dwie odpowiedzi w Present Perfect.",
+      "thumbnailAlt": "Menu gry Before & After z siedmioma trybami Present Perfect i ilustracjami bohaterów GMorning!English.",
       "thumbnailWidth": 960,
-      "thumbnailHeight": 540,
+      "thumbnailHeight": 771,
       "addedAt": "2026-12-11T19:13:42Z"
     },
     {
