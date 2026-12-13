@@ -189,7 +189,9 @@
     if(item.download) action.download='';
     if(item.external){action.target='_blank';action.rel='noopener noreferrer';action.setAttribute('aria-label',`${item.action}: ${item.title} (nowa karta)`);}
     else if(item.event)action.addEventListener('click',e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openResult(item);}});
-    article.append(action);return article;
+    article.append(action);
+    if(item.download) window.GMorningDownloads?.attach(action, article);
+    return article;
   }
   function render() {
     const result=findMatches();

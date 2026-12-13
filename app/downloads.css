@@ -1,0 +1,33 @@
+/* Shared PDF download count, shown directly below each download action. */
+.download-count {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  margin: 9px 0 0;
+  color: var(--muted, #47596a);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.download-count > svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-right: 2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.download-count > strong {
+  max-width: 100%;
+  color: var(--ink, #112c49);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

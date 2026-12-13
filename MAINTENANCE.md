@@ -27,6 +27,12 @@ Render workspace: `tea-dc9sqrnlk1mc738bv36g`. Service: `srv-dca3j48m7kps739tnufg
 
 The newest ten public materials and games are selected at runtime in `app/studio.js` from `app/data/catalog.json` and `app/data/games.json`. Set `addedAt` once for a new entry (ISO 8601 UTC timestamp at first publication in the Toolbox). Keep this value on corrections, preview updates and reordering. Existing timestamps come from the first catalogue commit containing each ID. For equal times games follow source order, materials reverse source order. The legacy fallback is the record's snapshotDate, then the source updatedAt. A game and a PDF with the same ID are distinct publications. Test the home shortcut, desktop and mobile menus, and the ten dated links after adding materials. No separate list or scheduled job is required.
 
+## PDF download counters
+
+`app/downloads.js` adds a shared `Pobrano` count below direct PDF links in the catalogue, search and latest items; `app/downloads.css` styles the row. `GMorningDownloads.attach(link, container)` only accepts same-origin files under `/downloads/`. Counts start on 13 December 2026 and measure clicks in the Toolbox, not completed downloads, unique people or visits to a PDF's direct URL.
+
+The existing CountAPI service stores one counter per stable PDF filename, prefixed with `gmorning_toolbox_srv_dca3j48m7kps739tnufg_downloads_v1_`. Preserve filenames to preserve counts. Read with GET; only a trusted download click sends a non-blocking POST hit. Repeated activation within 1.5 seconds is ignored. Never increment on rendering, retry an uncertain hit or seed historical counts. Test hit operations only with a clearly separate test key. A missing key displays 0; a failed/invalid response displays an em dash. Statistics never prevent the native PDF download. Only the production hostname contacts the API; no pupil or teacher records are sent.
+
 ## Personal information
 
 Classes, calendar, whiteboard, saved worksheets, reward history and activity plan are saved only in the current browser's localStorage. There are no teacher accounts or cloud synchronization. Class/calendar/worksheet JSON exports allow manual backups and transfer. Never upload pupil lists or calendar notes to this repository. Preserve stable IDs on imports so calendar-class links survive transfer.
