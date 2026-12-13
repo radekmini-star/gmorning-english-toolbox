@@ -357,14 +357,6 @@ input::placeholder, textarea::placeholder { color: #6b7285; }
 .headline-accent::after { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: -.01em; height: .13em; border-radius: 50%; background: #ffda84; transform: rotate(-1.5deg); }
 .catalog-hero .hero-text { margin-top: 24px; max-width: 465px; font-size: 18px; line-height: 1.55; color: var(--muted); }
 .catalog-hero-art { display: block; width: 100%; height: auto; max-width: 540px; margin: auto; }
-.catalog-free .catalog-logo, #catalogPage:not(.catalog-free) .catalog-hello { display: none; }
-.catalog-logo {
-  max-width: 408px;
-  /* Blend the original paper margins into the white page. */
-  mask-image: linear-gradient(to right, transparent, #000 13% 87%, transparent),
-              linear-gradient(to bottom, transparent, #000 6% 94%, transparent);
-  mask-composite: intersect;
-}
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .hero-cta { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 13px; padding: 13px 17px; font-size: 15px; font-weight: 700; text-decoration: none; }
 .hero-cta svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -430,7 +422,6 @@ input::placeholder, textarea::placeholder { color: #6b7285; }
   .catalog-free .catalog-hero h1 { font-size: clamp(33px, 7.6vw, 48px); }
   .catalog-hero .hero-text { font-size: 17px; margin: 23px auto 0; max-width: 450px; }
   .catalog-hero-art { width: min(85%, 390px); }
-  .catalog-logo { max-width: 256px; }
   .hero-actions { justify-content: center; gap: 10px; margin-top: 22px; }
   .hero-cta { font-size: 15px; }
   .catalog-stats { justify-content: center; margin-top: 20px; gap: 15px; font-size: 12px; }
