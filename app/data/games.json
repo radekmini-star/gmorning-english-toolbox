@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "games": [
     {
       "id": "winter-weather-pip",
@@ -154,7 +154,7 @@
     {
       "id": "monster-camp-have-got",
       "title": "Monster Camp – Have got!",
-      "description": "72 zadania w pięciu trybach. Rozwiąż zagadki o zwierzętach i przedmiotach, połącz nazwy obrazków w rebusach i zapamiętaj, co potworki mają w plecaku. W quizie i Challenge ćwicz have got i has got, poprawiaj błędy i układaj pytania.",
+      "description": "84 zadania w sześciu trybach. W trybie Listening posłuchaj, co mają Milo, Pip i Lulu. Wybierz pasujący obrazek w każdym z 12 zadań. Ćwicz have got i has got w Quizie i Challenge, rozwiązuj zagadki i rebusy oraz zapamiętuj zawartość plecaka.",
       "grades": [
         "3",
         "4",
@@ -186,13 +186,20 @@
         "słownictwo",
         "riddles",
         "school objects",
-        "wyrazy złożone"
+        "wyrazy złożone",
+        "listening",
+        "słuchanie",
+        "rozumienie ze słuchu",
+        "nagrania",
+        "odpowiedzi obrazkowe",
+        "have not got",
+        "has not got"
       ],
       "url": "games/monster-camp-have-got.html",
       "source": "GMorning!English – Monster Camp",
-      "assetBytes": 2635252,
-      "thumbnail": "assets/game-previews/monster-camp-have-got.jpg",
-      "thumbnailAlt": "Lulu i rebus z obrazkami słońca i kwiatka. U góry widać pięć trybów gry Monster Camp.",
+      "assetBytes": 3541830,
+      "thumbnail": "assets/game-previews/monster-camp-listening.jpg",
+      "thumbnailAlt": "Monster Camp – Have got! Milo i trzy obrazki do wyboru w trybie Listening. Na obrazkach widać plecak, kapelusz i piłkę.",
       "thumbnailWidth": 1366,
       "thumbnailHeight": 800,
       "addedAt": "2026-12-11T17:45:55Z"
