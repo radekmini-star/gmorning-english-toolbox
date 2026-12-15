@@ -1,0 +1,166 @@
+/* A fifth tab, with the whole bottom row on narrow whiteboards and phones. */
+#toolsPage .tabs {grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (max-width: 1030px) {
+  #toolsPage .tabs button {flex-direction:column;gap:6px;font-size:15px}
+}
+@container (max-width: 595px) {
+  #toolsPage .tabs {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px;margin-bottom:12px}
+  #toolsPage .tabs button {flex-direction:row;font-size:14px;min-height:48px;gap:6px;padding:6px 3px}
+  #toolsPage .tabs svg {width:25px;height:25px}
+  #tab-noise {grid-column:1/-1}
+}
+#noisePanel[hidden],#noisePanel [hidden] {display:none!important}
+#noisePanel {
+  --n-ink:#132f4c;--n-line:#deddd6;--n-green:#137962;
+  container-type:inline-size;color:var(--n-ink);scroll-margin-top:16px;
+  font:400 16px/1.4 "DM Sans","Trebuchet MS",Arial,sans-serif;
+  text-align:left;isolation:isolate;
+}
+#noisePanel * {box-sizing:border-box}
+#noisePanel .nm-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px}
+#noisePanel .nm-wrap {width:min(100%,1230px);container-type:inline-size;margin:auto}
+#noisePanel button {
+  display:inline-flex;gap:9px;justify-content:center;align-items:center;
+  font:700 15px/1.2 "DM Sans","Trebuchet MS",Arial,sans-serif;
+  border-radius:13px;border:1px solid var(--n-line);min-height:44px;
+  color:var(--n-ink);background:#fff;cursor:pointer;padding:9px 14px;
+  box-shadow:0 2px 3px #253c4911;transition:background .15s,transform .15s;
+}
+#noisePanel button:hover {background:#f2f7fa;border-color:#a6bbc9}
+#noisePanel button:active {transform:translateY(1px)}
+#noisePanel :is(input,button):focus-visible {outline:3px solid #3068c0;outline-offset:3px}
+#noisePanel .nm-i {width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#noisePanel [aria-pressed=true] .nm-off,#noisePanel [aria-pressed=false] .nm-on,
+#noisePanel .nm-stop,#noisePanel #noiseStart[data-active] .nm-mic {display:none}
+#noisePanel #noiseStart[data-active] .nm-stop {display:block}
+#noisePanel .nm-head,#noisePanel .nm-toggles {display:flex;align-items:center;gap:10px}
+#noisePanel .nm-head {justify-content:space-between;margin:0 0 16px}
+#noisePanel .nm-head h2 {margin:0;color:var(--n-ink);font-size:clamp(24px,3.8cqi,40px);font-weight:700;letter-spacing:-.045em;line-height:1.14}
+#noiseSound i {border-radius:16px;background:#778696;display:inline-block;width:34px;padding:3px}
+#noiseSound i::before {content:'';display:block;width:14px;height:14px;border-radius:50%;background:white;transition:transform .15s}
+#noiseSound[aria-pressed=true] i {background:var(--n-green)}
+#noiseSound[aria-pressed=true] i::before {transform:translateX(14px)}
+#noisePanel .nm-display {display:grid;grid-template-columns:minmax(0,2.38fr) minmax(0,1fr);gap:clamp(12px,1.8cqi,22px)}
+#noisePanel .nm-stage,#noisePanel .nm-count {overflow:hidden;position:relative;border-radius:clamp(16px,2.5cqi,30px)}
+#noisePanel .nm-stage {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;background:linear-gradient(#d9f1fb,#e1f4d4)}
+#noiseGauge {width:100%;height:auto;display:block}
+#noisePanel .nm-count {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 40%,#fff8df,#ffedc5);
+  gap:clamp(5px,1cqi,14px);padding:10px 6px;
+}
+#noiseBell {display:block;width:75%;max-width:255px;height:auto;overflow:visible}
+#nmSwing {transform-origin:110px 20px}
+#noisePanel .nm-total {display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(17px,2.5cqi,30px);letter-spacing:-.03em;line-height:1.2;font-weight:700}
+#noiseCount {font-variant-numeric:tabular-nums;font-size:clamp(50px,9cqi,112px);line-height:.98;font-weight:700;letter-spacing:-.04em}
+#noisePanel #noiseReset {background:#fffaf0;border-color:#e6c996;color:#633f20;margin-top:1cqi;min-height:42px}
+#noisePanel #noiseReset:hover {background:white}
+#noisePanel #noiseReset .nm-i {width:18px;height:18px}
+#noisePanel .nm-controls {display:grid;grid-template-columns:minmax(215px,1fr) minmax(0,2.38fr);align-items:center;gap:clamp(16px,3.6cqi,50px);margin:clamp(16px,2.4cqi,28px) 0}
+#noisePanel .nm-actions,#noisePanel .nm-settings {display:grid;gap:10px}
+#noisePanel #noiseStart {background:var(--n-ink);color:#fff;font-size:17px;border-color:transparent;min-height:50px}
+#noisePanel #noiseStart:hover {background:#234e70}
+#noisePanel #noiseStart[data-active] {background:#9e3f36}
+#noisePanel #noiseDemo[aria-pressed=true] {background:#e5f4fb;border-color:#b3d4e5}
+#noisePanel .nm-slider {display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;min-height:45px}
+#noisePanel .nm-slider label {margin:0;font:700 17px/1.2 "DM Sans","Trebuchet MS",Arial,sans-serif;color:var(--n-ink)}
+#noisePanel #noiseLimit {border:0;outline-offset:2px;box-shadow:none;background:transparent;appearance:none;display:block;width:100%;padding:0;margin:0;min-width:0;height:40px;cursor:pointer;accent-color:var(--n-ink)}
+#noiseLimit::-webkit-slider-runnable-track {height:9px;border-radius:9px;background:linear-gradient(90deg,#43b394,#f9c158,#f0806c)}
+#noiseLimit::-moz-range-track {height:9px;border-radius:9px;background:linear-gradient(90deg,#43b394,#f9c158,#f0806c)}
+#noiseLimit::-webkit-slider-thumb {appearance:none;height:26px;width:26px;background:#132f4c;border:3px solid #fff;box-shadow:0 1px 5px #132f4c55;border-radius:50%;margin-top:-8.5px}
+#noiseLimit::-moz-range-thumb {height:20px;width:20px;background:#132f4c;border:3px solid #fff;box-shadow:0 1px 5px #132f4c55;border-radius:50%}
+#noisePanel .nm-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#noisePanel .nm-presets button {padding:8px 4px}
+#noisePanel .nm-presets button[aria-pressed=true] {background:#e1f4ed;border-color:#31826c;color:#125b4d;box-shadow:inset 0 0 0 1px #31826c}
+#noisePanel .nm-notes {padding-top:14px;border-top:1px solid var(--n-line);font-size:14px;line-height:1.5;color:#465e6e}
+#noisePanel .nm-notes p {margin:0 0 3px}
+#noisePanel .nm-notes p:first-child {color:#243f57;font-weight:700}
+#noisePanel .nm-notice {margin:14px 0 0;border-radius:12px;padding:12px 15px;background:#fff0db;color:#773c12;font-size:16px;font-weight:700}
+#noisePanel[data-tone="loud"] #nmAlert {display:inline!important}
+#noisePanel[data-tone="loud"] #nmCalm {display:none}
+#noisePanel[data-expanded] {position:fixed;inset:0;z-index:10100;overflow:auto;background:#fffdfa;padding:clamp(12px,2vmin,32px);width:100%;height:100%;display:flex;align-items:safe center}
+#noisePanel[data-expanded] .nm-wrap {max-width:max(800px,calc((100dvh - 240px) * 2.42))}
+#noisePanel[data-expanded] .nm-notes {display:none}
+#noisePanel[data-expanded] .nm-controls {margin:16px 0 0}
+body.nm-lock {overflow:hidden}
+body.nm-lock #toolsPage {container-type:normal}
+@keyframes nmRing {0%,100%{transform:rotate(0)}18%{transform:rotate(-25deg)}38%{transform:rotate(17deg)}59%{transform:rotate(-13deg)}78%{transform:rotate(7deg)}}
+@keyframes nmJump {40%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:no-preference) {
+  #noisePanel .nm-ringing #nmSwing {animation:nmRing .92s ease-out}
+  #noisePanel .nm-ringing #noiseCount {animation:nmJump .5s ease}
+}
+@container (max-width:735px) {
+  #noisePanel .nm-controls {grid-template-columns:1fr;gap:12px}
+  #noisePanel .nm-actions {grid-template-columns:1fr 1fr}
+  #noisePanel #noiseExpand span {display:none}
+  #noisePanel #noiseExpand {padding:10px}
+}
+@container (max-width:630px) {
+  #noisePanel .nm-display {grid-template-columns:1fr;gap:10px}
+  #noisePanel .nm-count {flex-direction:row;gap:12px;justify-content:flex-start;padding:8px 16px}
+  #noiseBell {width:20%;max-width:108px}
+  #noisePanel .nm-total {flex-direction:row;gap:9px;font-size:18px}
+  #noiseCount {font-size:39px}
+  #noisePanel #noiseReset {margin:0 0 0 auto;padding:8px 10px;font-size:14px;gap:5px}
+  #noisePanel .nm-head {margin-bottom:13px}
+  #noisePanel .nm-toggles {gap:6px}
+  #noisePanel #noiseSound {gap:6px;padding:8px}
+  #noiseSound span {display:none}
+  #noisePanel .nm-settings {gap:3px}
+}
+@container (max-width:480px) {
+  #noisePanel .nm-actions {gap:7px;grid-template-columns:1.1fr 1fr}
+  #noisePanel #noiseDemo,#noisePanel #noiseStart {font-size:14px;gap:5px;padding:7px}
+  #noisePanel .nm-presets {gap:5px}
+  #noisePanel .nm-presets button {font-size:13px;padding:8px 3px}
+  #noisePanel .nm-slider {grid-template-columns:minmax(0,1fr);column-gap:4px;row-gap:0}
+  #noisePanel .nm-slider label {font-size:15px}
+  #noisePanel #noiseLimit {grid-column:1/-1;grid-row:2}
+  #noisePanel .nm-notes {font-size:13px}
+  #noisePanel .nm-total {flex-direction:column;gap:1px;font-size:13px}
+  #noiseCount {font-size:31px}
+  #noisePanel .nm-count {padding:9px 11px;gap:6px}
+  #noisePanel .nm-head h2 {font-size:21px}
+}
+@container (max-width:325px) {
+  #noisePanel #noiseSound i,#noisePanel #noiseReset svg {display:none}
+  #noisePanel #noiseSound {padding:10px}
+  #noisePanel .nm-actions {grid-template-columns:1fr}
+  #noisePanel .nm-toggles {gap:3px}
+  #noisePanel .nm-count {padding:7px}
+}
+#noisePanel #noiseDemo:disabled {opacity:.55;cursor:default;transform:none;background:#f5f6f7}
+#noisePanel #noiseStart:active {transform:none}
+#noisePanel .nm-actions {grid-auto-rows:minmax(50px,auto)}
+#noisePanel[data-mode="demo"] #noiseLabel {font-size:clamp(14px,1.95cqi,23px)}
+@container (max-width:480px) {#noisePanel[data-mode="demo"] #noiseLabel {font-size:12px}}
+#noisePanel .nm-bellbar {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:clamp(12px,2.4cqi,30px);margin-top:16px;
+}
+#noisePanel #noiseTest {background:#fff1cf;color:#703709;border:1px solid #e8c278}
+#noisePanel #noiseTest:hover {background:#ffe5a7}
+#noisePanel .nm-bell-state {display:grid;align-items:center;min-width:0}
+#noisePanel #noiseProgress {display:block;appearance:none;width:100%;height:8px;overflow:hidden;border:0;border-radius:8px;background:#e6eeed;accent-color:#e36834;--bar:#d9582e}
+#noisePanel #noiseProgress[data-cooling] {--bar:#1c9277;accent-color:#1c9277}
+#noiseProgress::-webkit-progress-bar {background:#e6eeed}
+#noiseProgress::-webkit-progress-value {background:var(--bar);border-radius:8px}
+#noiseProgress::-moz-progress-bar {background:var(--bar);border-radius:8px}
+#noisePanel .nm-delay {display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:0}
+#noisePanel #noiseDelay {cursor:pointer;font:inherit;color:inherit;background-color:#fff;appearance:auto;background-image:none;padding:6px;border:1px solid #cdd7db;min-height:44px;border-radius:12px}
+#noisePanel #noiseDelay:focus-visible {outline:3px solid #3068c0;outline-offset:3px}
+#noisePanel[data-expanded] .nm-wrap {max-width:max(760px,calc((100dvh - 300px) * 2.45))}
+@container (max-width:720px) {
+  #noisePanel .nm-bellbar {grid-template-columns:1fr auto;gap:10px;margin-top:12px}
+  #noisePanel .nm-bell-state {grid-row:1;grid-column:1/-1}
+  #noisePanel #noiseTest,#noisePanel .nm-delay {font-size:14px}
+}
+@container (max-width:380px) {
+  #noisePanel #noiseTest {padding:8px 4px;gap:4px}
+  #noisePanel .nm-delay {gap:4px}
+  #noisePanel #noiseTest,#noisePanel .nm-delay {font-size:13px}
+}
+@container (max-width:310px) {
+  #noisePanel #noiseTest svg {display:none}
+}

@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="worksheets-style.css?v=2">
 <link rel="stylesheet" href="theme.css?v=5" media="screen"><link rel="stylesheet" href="latest.css?v=1" media="screen">
 <script src="downloads.js?v=1" defer></script>
-<script src="studio.js?v=8" defer></script>
-<script src="tools.js?v=2" defer></script>
+<script src="studio.js?v=9" defer></script>
+<script src="tools.js?v=3" defer></script>
+<script src="noise.js?v=1" defer></script>
 <script src="reveal.js?v=2" defer></script>
 <script src="lesson.js?v=4" defer></script>
 <script src="coupons.js?v=4" defer></script>
@@ -21,9 +22,10 @@
 <script src="classes.js?v=2" defer></script>
 <script src="calendar.js?v=2" defer></script>
 <script src="worksheets.js?v=3" defer></script>
-<script src="search.js?v=8" defer></script>
+<script src="search.js?v=9" defer></script>
 <link rel="stylesheet" href="visits.css?v=1"><script src="visits.js?v=1" defer></script><link rel="stylesheet" href="morning.css?v=1" media="screen">
-<link rel="stylesheet" href="downloads.css?v=1"></head><body>
+<link rel="stylesheet" href="downloads.css?v=1">
+<link rel="stylesheet" href="noise.css?v=1"></head><body>
 <a href="#mainContent" class="skip-link">Przejdź do treści</a><div class="shell"><header class="top"><a class="brand" href="#materialy" style="text-decoration:none"><div class="brand-mark" aria-hidden="true"><img src="assets/brand/gmorning-mark.webp" alt="" width="56" height="56"></div><div><div class="brand-name">GMorning<span>English</span></div><span class="brand-subtitle">Radosław Minicki</span></div></a><form id="globalSearchForm" class="global-search" role="search"><label class="search-sr-only" for="globalSearchInput">Szukaj w całym Lesson Studio</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="globalSearchInput" type="search" placeholder="Szukaj materiałów i gier…" autocomplete="off" maxlength="120"><button type="submit" aria-label="Szukaj w Lesson Studio">Szukaj</button></form>
 <span class="tag" id="timerBadge">Gotowe do lekcji</span></header>
 <div class="mobile-nav"><label for="mobilePagePicker">Gdzie dziś zaglądamy?</label><select id="mobilePagePicker"><option value="szukaj">Szukaj</option><option value="nowosci">Co nowego w Toolboxie?</option><option value="tablica">Biała tablica</option><option value="materialy">Materiały</option><option value="darmowe">Darmowe</option><option value="gry">Gry na lekcję</option><option value="speaking">Speaking i narzędzia</option><option value="odslon">Odsłoń i opowiedz</option><option value="lekcja">Lekcja na szybko</option><option value="plan">Daily Activities</option><option value="kupony">Kupony klasy</option><option value="karty">Live Worksheets</option><option value="klasy">Moje klasy</option><option value="kalendarz">Mój tydzień</option></select></div><div class="app-layout"><aside class="studio-sidebar"><p class="nav-caption">TWÓJ TOOLBOX</p><nav class="studio-nav" aria-label="Menu Lesson Studio"><a href="#szukaj" data-route="szukaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/></svg><span>Szukaj</span></a><a class="latest-nav" href="#nowosci" data-route="nowosci" aria-label="Co nowego w Toolboxie?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8zM19 1v6m-3-3h6m-3 11v6m-3-3h6"/></svg><span>Co nowego?</span></a><a href="#tablica" data-route="tablica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v14H2z M8 22l4-4 4 4 M7 9h10 M12 9v5"/></svg><span>Biała tablica</span></a><a href="#materialy" data-route="materialy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4z M8 5V3h8v2 M8 10h8 M8 14h6"/></svg><span>Materiały</span></a><a href="#darmowe" data-route="darmowe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z M3 6h18v4H3z M12 6v14 M12 6C5 6 6 1 9 2c2 0 3 4 3 4 M12 6c7 0 6-5 3-4-2 0-3 4-3 4"/></svg><span>Darmowe</span></a><a href="#gry" data-route="gry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8l5 13c1 3-3 4-5 0l-2-2h-4l-2 2c-2 4-6 3-5 0z M6 10h6 M9 7v6 M16 9h.1 M18 12h.1"/></svg><span>Gry na lekcję</span></a><a href="#speaking" data-route="speaking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0 M7 10h8 M7 14h5"/></svg><span>Speaking i narzędzia</span></a><a href="#odslon" data-route="odslon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z M3 15l6-6 7 11 M13 16l4-4 4 4 M16 8h.1"/></svg><span>Odsłoń i opowiedz</span></a><a href="#lekcja" data-route="lekcja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 13h6l-1 8 9-12h-7z"/></svg><span>Lekcja na szybko</span></a><a href="#plan" data-route="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v16H5z M9 3h6v4H9z M8 11h8 M8 15h5"/></svg><span>Daily Activities</span></a><a href="#kupony" data-route="kupony"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v14"/></svg><span>Kupony klasy</span></a><a href="#karty" data-route="karty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5z M14 2v5h5 M8 11h8 M8 15h8 M8 19h4"/></svg><span>Live Worksheets</span></a><a href="#klasy" data-route="klasy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M2 21v-3a6 6 0 0 1 12 0v3 M16 4a3 3 0 0 1 0 6 M16 13a6 6 0 0 1 6 6v2"/></svg><span>Moje klasy</span></a><a href="#kalendarz" data-route="kalendarz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18 M7 14h2 M12 14h2 M7 18h2"/></svg><span>Mój tydzień</span></a></nav><div class="sidebar-note"><strong>Małe narzędzia.<br>Dobre lekcje.</strong>Wybierz to, czego dziś potrzebuje Twoja klasa.</div></aside><main id="mainContent" tabindex="-1"><section id="searchPage" class="studio-page" hidden><div class="page-heading"><p class="eyebrow" id="searchEyebrow">JEDNO HASŁO, WIELE POMYSŁÓW</p><h1 id="searchHeading">Szukaj w Lesson Studio.</h1><p id="searchIntro">Materiały, gry, speaking i narzędzia. Wpisz temat, podręcznik albo pomysł na lekcję.</p></div><div class="box search-box"><form id="siteSearchForm" class="search-main-form" role="search"><label class="search-sr-only" for="siteSearchInput">Hasło do wyszukania</label><input id="siteSearchInput" type="search" placeholder="np. zwierzęta, have got, Together 4, minutnik" autocomplete="off" maxlength="120"><button type="submit" class="primary">Szukaj</button></form><div id="searchFilters" class="search-filters" aria-label="Rodzaj wyników"><button type="button" data-search-type="all" aria-pressed="true">Wszystko</button><button type="button" data-search-type="material" aria-pressed="false">Materiały</button><button type="button" data-search-type="game" aria-pressed="false">Gry</button><button type="button" data-search-type="speaking" aria-pressed="false">Speaking</button><button type="button" data-search-type="lesson" aria-pressed="false">Zadania</button><button type="button" data-search-type="tool" aria-pressed="false">Narzędzia</button></div><div id="searchSuggestions" class="search-suggestions"><span>Spróbuj:</span><button type="button" data-search-query="zwierzęta">zwierzęta</button><button type="button" data-search-query="have got">have got</button><button type="button" data-search-query="Past Simple">Past Simple</button><button type="button" data-search-query="Together 4">Together 4</button></div></div><p id="searchStatus" class="search-status" role="status">Wczytuję wyszukiwarkę…</p><div id="searchResults" class="search-results"></div><p id="searchEmpty" class="catalog-empty" hidden>Nie ma jeszcze wyników dla tego hasła. Spróbuj krótszego słowa albo zmień rodzaj wyników.</p><button id="searchMore" class="load-more" type="button" hidden>Pokaż więcej wyników</button></section>
@@ -85,7 +87,182 @@
   <button id="tab-wheel" type="button" role="tab" aria-selected="false" aria-controls="wheelPanel" data-tab="wheelPanel" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M6 18 18 6"/></svg>Koło tematów</button>
   <button id="tab-timer" type="button" role="tab" aria-selected="false" aria-controls="timerPanel" data-tab="timerPanel" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 9v5l3 2"/></svg>Minutnik</button>
   <button id="tab-groups" type="button" role="tab" aria-selected="false" aria-controls="groupsPanel" data-tab="groupsPanel" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M16 13a6 6 0 0 1 6 6v2"/></svg>Losowanie par</button>
+  <button id="tab-noise" type="button" role="tab" aria-selected="false" aria-controls="noisePanel" data-tab="noisePanel" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>Miernik hałasu</button>
  </nav>
+  <section id="noisePanel" class="panel" role="tabpanel" aria-labelledby="tab-noise" hidden>
+    <div class="nm-wrap">
+      <header class="nm-head">
+        <h2>Miernik hałasu</h2>
+        <div class="nm-toggles">
+          <button type="button" aria-pressed="true" id="noiseSound" aria-label="Dźwięk dzwoneczka" title="Dźwięk dzwoneczka">
+            <svg class="nm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="nm-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/><path class="nm-off" d="m16 9 6 6m0-6-6 6"/></svg>
+            <span>Dźwięk</span><i aria-hidden="true"></i>
+          </button>
+          <button type="button" id="noiseExpand" aria-pressed="false" aria-label="Pełny ekran" title="Pełny ekran">
+            <svg class="nm-i" viewBox="0 0 24 24" aria-hidden="true"><path class="nm-off" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="nm-on" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></svg>
+            <span>Pełny ekran</span>
+          </button>
+        </div>
+      </header>
+      <div class="nm-display">
+        <div class="nm-stage">
+          <svg id="noiseGauge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 372" aria-hidden="true" font-family="DM Sans,Arial,sans-serif">
+  <defs>
+    <linearGradient id="nmSky" x2="0" y2="1"><stop stop-color="#d9f1fb"/><stop offset=".76" stop-color="#f8fcf0"/><stop offset="1" stop-color="#fff5ce"/></linearGradient>
+    <linearGradient id="nmDown" x2=".28" y2="1"><stop stop-color="#fff394"/><stop offset=".6" stop-color="#ffdc58"/><stop offset="1" stop-color="#ffb535"/></linearGradient>
+    <linearGradient id="nmPhones" x2=".45" y2="1"><stop stop-color="#6ac6cc"/><stop offset="1" stop-color="#27869d"/></linearGradient>
+    <g id="nmPine" stroke="#347f77" stroke-width="2.6" stroke-linecap="round">
+      <path d="M0 -72Q-6 -73 -20 -27Q-22 -15 -10 -12Q-1 -9 11 -12Q23 -16 19 -29Q6 -74 0 -72" fill="currentColor" stroke="none"/>
+      <path d="M0 0V-50M0 -24l-10 -10M0 -33l8 -8" fill="none"/>
+    </g>
+    <g id="nmFlower"><path d="M0 0v12m0 -4l5 -4" stroke="#4b9d76" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M0 -2C-6 -11 -10 1 -3 1C-11 5 -2 10 0 4C6 11 11 2 4 1C11 -4 3 -9 0 -2" fill="#fffffc"/><circle cy="1" r="3" fill="#ffb847"/></g>
+  </defs>
+  <rect width="660" height="372" fill="url(#nmSky)"/>
+  <g transform="translate(71 74)" stroke="#ffb637" stroke-linecap="round" stroke-width="4">
+    <path d="M0 -40v-10M0 40v10M-40 0h-10M40 0h10M-28 -28l-8 -8M28 28l8 8M28 -28l8 -8M-28 28l-8 8" />
+    <circle r="30" fill="#ffcf55" stroke="none"/><path d="M-19 -9q5 -10 16 -12" stroke="#ffe997" fill="none" stroke-width="5"/>
+  </g>
+  <g fill="#fff" opacity=".92">
+    <path d="M-23 125q6 -28 32 -21c3 -34 51 -39 61 -6q20 -14 33 12q26 -3 27 15Z"/>
+    <path d="M506 83q3 -23 28 -21c7 -30 47 -29 56 -2q15 -12 30 6q18 0 22 17Z"/>
+    <path d="M571 162q3 -19 24 -17q9 -21 29 -15c2 -32 51 -36 57 1v31Z"/>
+  </g>
+  <path d="M133 57q8 -3 14 6q1 -11 11 -13m-33 28q5 -2 10 5q2 -8 8 -9M535 122q8 -3 14 6q2 -9 11 -11" stroke="#6792a5" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path fill="#bbe6d8" d="M0 223Q40 197 99 228T250 268L416 289Q550 241 614 206Q644 191 660 199V372H0Z"/>
+  <path fill="#97d3c4" d="M0 218Q45 221 116 262L199 309L413 316Q514 252 578 249Q628 247 660 230V372H0Z"/>
+  <g color="#5eb5a6">
+    <use href="#nmPine" transform="translate(26 268) scale(1.48)"/><use href="#nmPine" transform="translate(99 270) scale(.8)"/>
+    <use href="#nmPine" transform="translate(579 275) scale(1.22)"/><use href="#nmPine" transform="translate(646 241) scale(.79)"/>
+  </g>
+  <g color="#429f91"><use href="#nmPine" transform="translate(66 273) scale(1.18)"/><use href="#nmPine" transform="translate(619 274) scale(1.53)"/></g>
+  <path d="M0 246C60 226 118 282 217 263Q332 241 439 264C548 287 600 227 660 246V372H0Z" fill="#d4eec5"/>
+  <path d="M0 286Q29 250 81 281Q111 298 202 303L232 372H0ZM480 315Q550 309 609 280Q644 269 660 278V372H471Z" fill="#a9dab1"/>
+  <path d="M0 372V322Q100 337 188 301Q329 241 494 305Q572 337 660 319V372Z" fill="#e1f4d4"/>
+  <path d="M0 347Q100 315 189 372M475 372Q545 354 577 334Q618 311 660 311V372Z" fill="#8dceaa"/>
+  <g fill="none" stroke="#68b284" stroke-width="3" stroke-linecap="round">
+    <path d="M35 299l-6 -6m9 6l3 -10M137 326l-6 -6m10 5l2 -9M179 283l-4 -5m9 5l2 -6M509 287l-5 -6m10 5l2 -8M592 308l-4 -8m9 7l5 -9M633 349l-4 -6m9 6l3 -9"/>
+  </g>
+  <use href="#nmFlower" x="68" y="289"/><use href="#nmFlower" x="88" y="300"/><use href="#nmFlower" x="157" y="351"/>
+  <use href="#nmFlower" x="543" y="314"/><use href="#nmFlower" x="558" y="305"/><use href="#nmFlower" x="613" y="342"/>
+  <g transform="translate(-46.2 10) scale(1.14)">
+  <g id="nmDial" stroke-linecap="round"><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-87.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-83.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-78.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-74.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-69.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-65.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-60.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-56.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-51.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-47.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-42.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-38.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-33.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-29.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-24.75 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-20.25 330 235)"/><path d="M330 38V58" stroke="#26a584" stroke-width="10.6" transform="rotate(-15.75 330 235)"/><path d="M330 38V58" stroke="#ffb634" stroke-width="10.6" transform="rotate(-11.25 330 235)"/><path d="M330 38V58" stroke="#ffb634" stroke-width="10.6" transform="rotate(-6.75 330 235)"/><path d="M330 38V58" stroke="#ffb634" stroke-width="10.6" transform="rotate(-2.25 330 235)"/><path d="M330 38V58" stroke="#ffb634" stroke-width="10.6" transform="rotate(2.25 330 235)"/><path d="M330 38V58" stroke="#ffb634" stroke-width="10.6" transform="rotate(6.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(11.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(15.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(20.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(24.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(29.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(33.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(38.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(42.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(47.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(51.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(56.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(60.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(65.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(69.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(74.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(78.75 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(83.25 330 235)"/><path d="M330 38V58" stroke="#f36a58" stroke-width="10.6" transform="rotate(87.75 330 235)"/></g>
+  <g id="nmNeedle" transform="rotate(-90 330 235)">
+    <circle cx="330" cy="48" r="15" fill="#122f4c" stroke="#fff" stroke-width="4"/>
+    <circle cx="330" cy="48" r="4.3" fill="#fff"/>
+  </g>
+  <ellipse cx="330" cy="262" rx="87" ry="9" fill="#63966a" opacity=".23"/>
+  <g stroke="#233d4d" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#ffa541" d="M310 243q-22 -3 -20 11q0 7 19 6q15 -1 12 -11ZM350 243q22 -3 20 11q0 7 -19 6q-15 -1 -12 -11Z"/>
+    <g id="nmChick">
+      <path fill="#315672" d="M248 176C245 61 412 60 412 175L399 177C398 78 261 78 261 176Z"/>
+      <path fill="none" stroke="#81bbcd" stroke-width="3" d="M257 143q14 -42 63 -47"/>
+      <path fill="url(#nmDown)" d="M326 119Q314 109 316 105Q318 100 332 111Q341 99 345 103Q350 107 339 119C393 124 389 171 395 193Q417 253 330 253Q243 253 265 193C271 157 270 123 326 119Z"/>
+      <path stroke="none" fill="#ffed94" d="M282 225C287 177 372 176 378 225Q374 249 330 250Q286 249 282 225Z"/>
+      <path stroke="#b65c23" stroke-width="2.8" fill="#ffbd36" d="M272 194q-16 12 -10 31q3 8 15 1q14 -10 15 -18M388 194q16 12 10 31q-3 8 -15 1q-14 -10 -15 -18"/>
+      <g fill="#ff9876" stroke="none"><ellipse cx="292" cy="186" rx="11" ry="6"/><ellipse cx="368" cy="186" rx="11" ry="6"/></g>
+      <g id="nmCalm" fill="#233d4d">
+        <ellipse cx="304" cy="169" rx="4.7" ry="6.8"/><ellipse cx="356" cy="169" rx="4.7" ry="6.8"/>
+        <g fill="white" stroke="none"><circle cx="302" cy="166" r="2"/><circle cx="354" cy="166" r="2"/></g>
+      </g>
+      <g id="nmAlert" fill="none" style="display:none"><path d="M297 163l13 7l-13 6M363 163l-13 7l13 6" stroke-width="4.5"/></g>
+      <path fill="#ff992f" stroke="#964721" stroke-width="2.6" d="M318 179Q330 167 342 179Q331 196 318 179Z"/>
+      <path d="M319 179q11 4 22 0" fill="none" stroke="#964721" stroke-width="2"/>
+      <g id="nmEar">
+        <path d="M253 154q-17 1 -16 22q0 23 19 22Z" fill="#254e68"/>
+        <rect x="248" y="147" width="25" height="56" rx="11" fill="url(#nmPhones)" transform="rotate(5 260 175)"/>
+        <path d="M257 157l-1 14" stroke="#b9f1e5" stroke-width="4"/>
+      </g>
+      <use href="#nmEar" transform="translate(660) scale(-1 1)"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#34837e" stroke-width="3.2" stroke-linecap="round">
+    <path d="M208 171q-10 14 -6 28M221 177q-6 10 -3 18M452 171q10 14 6 28M439 177q6 10 3 18"/>
+  </g>
+  </g>
+</svg>
+
+          <div id="noiseMeter" role="meter" class="nm-sr" aria-label="Poziom hałasu" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div class="nm-count">
+          <svg xmlns="http://www.w3.org/2000/svg" id="noiseBell" aria-hidden="true" viewBox="0 0 220 145">
+  <defs>
+    <linearGradient id="nmGold" x1=".1" x2=".86" y1=".24" y2=".6">
+      <stop stop-color="#ffed88"/><stop offset=".29" stop-color="#ffd350"/><stop offset=".85" stop-color="#ffb531"/><stop offset="1" stop-color="#ff9525"/>
+    </linearGradient>
+  </defs>
+  <g fill="#ffbf35" stroke="#e0901a" stroke-linejoin="round" stroke-width="1.7">
+    <path d="M37 24q1 10 10 12q-9 2 -10 12q-2 -10 -10 -12q8 -2 10 -12ZM181 75q1 10 10 12q-9 2 -10 12q-2 -10 -10 -12q8 -2 10 -12Z"/>
+    <circle cx="192" cy="46" r="3" stroke="none"/><circle cx="41" cy="99" r="4" stroke="none"/>
+  </g>
+  <g id="nmSwing">
+    <g stroke="#643c27" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" transform="rotate(12 110 67)">
+      <circle cx="110" cy="25" r="12" fill="none" stroke-width="10"/>
+      <circle cx="110" cy="25" r="12" fill="none" stroke="#ffb831" stroke-width="4"/>
+      <circle cx="110" cy="112" r="16" fill="#ec8331"/>
+      <path d="M56 107C56 98 68 98 69 83L72 63C75 17 145 17 148 63L151 83C152 98 164 98 164 107Q164 114 155 114H65Q56 114 56 107Z" fill="url(#nmGold)"/>
+      <path d="M86 64q2 -15 18 -20M85 74l-1 6" stroke="#fff3ac" stroke-width="6" fill="none"/>
+      <path d="M70 95h80M68 105h31" fill="none" stroke="#be661d" stroke-width="3"/>
+      <path d="M66 103h35" stroke="#fff2a1" stroke-width="4"/>
+    </g>
+    <path d="M65 39Q54 46 53 60M158 34Q168 41 170 56" stroke="#d77d19" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>
+
+          <div class="nm-total" aria-live="polite" aria-atomic="true">
+            <span id="noiseCount">0</span>
+            <span id="noiseLabel">Dzwoneczki</span>
+          </div>
+          <button id="noiseReset" type="button" aria-label="Wyzeruj licznik dzwoneczków">
+            <svg class="nm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7"/></svg>Wyzeruj
+          </button>
+        </div>
+      </div>
+      <div class="nm-bellbar">
+        <button type="button" id="noiseTest" title="Odtwórz sygnał bez zmiany licznika">
+          <svg class="nm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 6 2 6 2 8H3c0-2 2-2 2-8ZM10 21q2 2 4 0M12 1v2M5 2 2 6m17-4 3 4"/></svg>
+          Test dzwonka
+        </button>
+        <div class="nm-bell-state">
+          <span id="noiseSignal" class="nm-sr" role="status">Mikrofon wyłączony</span>
+          <progress id="noiseProgress" aria-label="Postęp odliczania" max="100" value="0"></progress>
+        </div>
+        <label class="nm-delay">Dzwonek po
+          <select id="noiseDelay" aria-label="Czas do dzwonka">
+            <option value="500">0,5 s</option><option value="1000">1 s</option><option value="2000" selected>2 s</option>
+          </select>
+        </label>
+      </div>
+      <audio id="noiseChime" hidden preload="none" src="assets/noise-chime.wav?v=1"></audio>
+      <p class="nm-notice" id="noiseNotice" role="alert" hidden></p>
+      <div class="nm-controls">
+        <div class="nm-actions">
+          <button id="noiseStart" type="button">
+            <svg class="nm-i" viewBox="0 0 24 24" aria-hidden="true"><g class="nm-mic"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></g><rect class="nm-stop" x="5" y="5" rx="2" width="14" height="14" fill="currentColor"/></svg>
+            <span>Włącz mikrofon</span>
+          </button>
+          <button id="noiseDemo" type="button" aria-pressed="false">
+            <svg class="nm-i" viewBox="0 0 24 24" aria-hidden="true"><path class="nm-off" d="M7 4v16l13-8Z"/><path class="nm-on" d="M6 6l12 12M6 18 18 6"/></svg>
+            <span>Demo bez mikrofonu</span>
+          </button>
+        </div>
+        <div class="nm-settings">
+          <div class="nm-slider">
+            <label for="noiseLimit">Próg dzwonka</label>
+            <input id="noiseLimit" type="range" min="15" max="95" step="1" value="55" aria-describedby="noiseDesc">
+          </div>
+          <div class="nm-presets" role="group" aria-label="Wybierz poziom hałasu">
+            <button type="button" data-limit="35" aria-pressed="false">Praca cicha</button>
+            <button type="button" data-limit="55" aria-pressed="true">W parach</button>
+            <button type="button" data-limit="72" aria-pressed="false">W grupach</button>
+          </div>
+        </div>
+      </div>
+      <div class="nm-notes">
+        <p id="noiseDesc">Wybierz czas do dzwonka. Krótkie przerwy w mowie wstrzymują odliczanie. Po dzwonku potrzeba 2 sekund poniżej progu, by licznik mógł dodać kolejny.</p>
+        <p>Im dalej w prawo przesuniesz suwak, tym głośniej może pracować klasa. Miernik analizuje dźwięk na urządzeniu. Nie nagrywa go ani nie wysyła.</p>
+      </div>
+    </div>
+  </section>
   <section id="speaking" class="panel box" role="tabpanel" aria-labelledby="tab-speaking">
    <div class="speaking-filters">
     <div><label for="grade">Klasa</label><select id="grade"><option value="preschool">Przedszkole</option><option value="zero">Zerówka</option><option value="1">Klasa 1</option><option value="2">Klasa 2</option><option value="3">Klasa 3</option><option value="4" selected>Klasa 4</option><option value="5">Klasa 5</option><option value="6">Klasa 6</option><option value="7">Klasa 7</option><option value="8">Klasa 8</option></select></div>
