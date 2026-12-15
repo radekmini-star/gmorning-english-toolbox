@@ -269,19 +269,25 @@
       frame = requestAnimationFrame(tick);
       return;
     }
-    const dt = previous === null ? 50 : now - previous;
-    previous = now;
-    let input;
-    if (mode === 'demo') input = demoSignal(now - demoStart);
-    else {
+    if (mode === 'demo') {
+      // The entire synthetic signal is known. Sample it in small steps even
+      // when the browser skips frames. Never interpolate microphone data.
+      const end = Math.min(now, demoStart + 9700);
+      let cursor = previous ?? demoStart;
+      while (cursor < end) {
+        const step = Math.min(40, end - cursor);
+        cursor += step;
+        level += (demoSignal(cursor - demoStart) - level) * (1 - Math.exp(-step / 90));
+        if (gate.sample(Math.round(level), limit, cursor, duration)) ring();
+      }
+    } else {
+      const dt = previous === null ? 50 : now - previous;
       analyser.getFloatTimeDomainData(samples);
-      input = levelOf(samples);
+      level += (levelOf(samples) - level) * (1 - Math.exp(-dt / 90));
+      if (now >= ignoreUntil && gate.sample(Math.round(level), limit, now, duration)) ring();
     }
-    level += (input - level) * (1 - Math.exp(-dt / 90));
+    previous = now;
     display(level);
-    if (mode !== 'mic' || now >= ignoreUntil) {
-      if (gate.sample(Math.round(level), limit, now, duration)) ring();
-    }
     refreshBell();
     if (mode === 'demo' && now - demoStart >= 9700) {
       demo.querySelector('span').textContent = 'Zamknij demo';
