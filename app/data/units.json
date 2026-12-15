@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "units": [
     {
       "id": "kids-can-1-u1",
@@ -1910,11 +1910,13 @@
       "title": "Going on holiday",
       "sourceProductIds": [
         "past-simple-english-class-a2-unit-3-going-on-holiday",
-        "powtorzenie-wiadomosci-english-class-a2"
+        "powtorzenie-wiadomosci-english-class-a2",
+        "sprawdzian-english-class-a2-unit-3-going-on-holiday"
       ],
       "sourceUrls": [
         "https://zlotynauczyciel.pl/pl_PL/products/past-simple-english-class-a2-unit-3-going-on-holiday",
-        "https://zlotynauczyciel.pl/pl_PL/products/powtorzenie-wiadomosci-english-class-a2"
+        "https://zlotynauczyciel.pl/pl_PL/products/powtorzenie-wiadomosci-english-class-a2",
+        "https://zlotynauczyciel.pl/pl_PL/products/sprawdzian-english-class-a2-1"
       ],
       "confidence": "high",
       "scope": "temat potwierdzony opisem materiału",
@@ -2001,6 +2003,15 @@
             "Where did you go?",
             "I went to ...",
             "What did you do?"
+          ]
+        }
+      },
+      "sourceOptions": {
+        "sprawdzian-english-class-a2-unit-3-going-on-holiday": {
+          "label": "Sprawdzian (50 pkt)",
+          "grades": [
+            5,
+            6
           ]
         }
       }
