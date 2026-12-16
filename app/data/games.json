@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "games": [
     {
       "id": "winter-weather-pip",
@@ -614,9 +614,9 @@
       ],
       "url": "games/teddys-playroom.html",
       "source": "Zachowana gra GMorning!English",
-      "assetBytes": 17823,
+      "assetBytes": 503172,
       "thumbnail": "assets/game-previews/teddys-playroom.jpg",
-      "thumbnailAlt": "Teddy’s Playroom — układanie misia z części ciała",
+      "thumbnailAlt": "Teddy’s Playroom — pluszowy miś na dywaniku i sześć obrazków z nazwami części ciała",
       "thumbnailWidth": 1280,
       "thumbnailHeight": 838,
       "addedAt": "2026-12-05T17:12:43Z"
