@@ -1,6 +1,51 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "games": [
+    {
+      "id": "winter-in-alaska",
+      "title": "Winter in Alaska",
+      "description": "Przesuwajcie lornetkę, odgadujcie, co zniknęło, i szukajcie absurdów na zimowych ilustracjach. Odpowiedzcie na pięć pytań i porozmawiajcie w parach. 6 trybów, 31 rund i podpowiedzi po angielsku.",
+      "grades": [
+        "5",
+        "6"
+      ],
+      "level": "A1–A2",
+      "topics": [
+        "winter",
+        "Alaska",
+        "zima",
+        "speaking",
+        "mówienie",
+        "konwersacje",
+        "rozmowy w parach",
+        "pair talk",
+        "binoculars",
+        "lornetka",
+        "5 questions",
+        "what’s missing",
+        "what’s wrong",
+        "hidden objects",
+        "ukryte przedmioty",
+        "pamięć",
+        "winter clothes",
+        "ubrania",
+        "animals",
+        "zwierzęta",
+        "northern lights",
+        "zorza polarna",
+        "prepositions of place",
+        "przyimki miejsca",
+        "tablica interaktywna"
+      ],
+      "url": "games/winter-in-alaska.html",
+      "source": "GMorning!English – Winter in Alaska",
+      "assetBytes": 3812453,
+      "thumbnail": "assets/game-previews/winter-in-alaska.jpg",
+      "thumbnailAlt": "Winter in Alaska – husky w czerwonym szaliku i sześć ilustracji do wyboru trybu gry.",
+      "thumbnailWidth": 1100,
+      "thumbnailHeight": 618,
+      "addedAt": "2026-12-17T09:43:23Z"
+    },
     {
       "id": "winter-weather-pip",
       "title": "Winter & Weather – Meet Pip!",
