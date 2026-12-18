@@ -64,10 +64,11 @@ function latestCard({item, game, download, stamp}, index) {
   const card = makeEl('article','latest-card');
   card.dataset.kind = game ? 'game' : download ? 'pdf' : 'material';
   const link = makeEl('a','latest-link');
-  link.href = item.url;
-  if (download) link.download = '';
+  const film = download && /^[a-z0-9-]+[.]html$/.test(item.film || '');
+  link.href = film ? item.film : item.url;
+  if (download && !film) link.download = '';
   else { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-  const action = game ? 'Otwórz grę' : download ? 'Pobierz PDF' : 'Zobacz na Złotym Nauczycielu';
+  const action = film ? 'Obejrzyj film i pobierz PDF' : game ? 'Otwórz grę' : download ? 'Pobierz PDF' : 'Zobacz na Złotym Nauczycielu';
   link.setAttribute('aria-label',action+' – '+item.title+(download?'':' (nowa karta)'));
   const wrap = makeEl('div','latest-picture');
   const img = makeEl('img');
@@ -79,7 +80,7 @@ function latestCard({item, game, download, stamp}, index) {
   wrap.append(img);
   const body = makeEl('div','latest-copy');
   const meta = makeEl('div','latest-meta');
-  const label = game ? 'Gra' : download ? 'Darmowy PDF' : item.free ? 'Bezpłatny materiał' : item.format || 'Materiał';
+  const label = film ? 'Film + bezpłatny PDF' : game ? 'Gra' : download ? 'Darmowy PDF' : item.free ? 'Bezpłatny materiał' : item.format || 'Materiał';
   const time = makeEl('time','',latestDate.format(stamp));
   time.dateTime = new Date(stamp).toISOString();
   meta.append(makeEl('span','latest-type',label),time);
@@ -96,7 +97,7 @@ function latestCard({item, game, download, stamp}, index) {
   arrow.append(path);
   cta.append(arrow);
   body.append(cta);
-  if (download) window.GMorningDownloads?.attach(link, body);
+  if (download && !film) window.GMorningDownloads?.attach(link, body);
   link.append(wrap,body);
   card.append(link);
   if (game && /^assets\/game-previews\/[a-z0-9-]+\.(?:jpg|jpeg|webp|png)$/.test(item.thumbnail)) img.src = item.thumbnail;
@@ -137,7 +138,9 @@ function renderCatalog(){if(!catalog)return;const free=routeName==='darmowe';$('
  const base=catalog.products.filter(p=>!free||p.free);if(category!=='all'&&!catalog.categories.some(c=>c.id===category))category='all';const cats=$('categoryGrid');cats.replaceChildren();catalog.categories.forEach(c=>{const b=makeEl('button','category-tile');b.type='button';b.setAttribute('aria-pressed',String(category===c.id));const count=base.filter(p=>p.categories.includes(c.id)).length;const illustration=makeEl('img','category-illustration');const art=c.id==='przedszkole'||c.id==='zerowka'?'0':c.id.replace('klasa-','');illustration.src='assets/brand/'+art+'.webp';illustration.alt='';illustration.width=64;illustration.height=64;illustration.loading='lazy';const copy=makeEl('div','category-copy');copy.append(makeEl('strong','',c.label),makeEl('span','',materialLabel(count)));b.append(illustration,copy);b.onclick=()=>{category=category===c.id?'all':c.id;limit=12;catalogHash();renderCatalog();};cats.append(b);});
  const q=clean($('catalogSearch').value);const type=$('catalogType').value;const filtered=base.filter(p=>{if(category!=='all'&&!p.categories.includes(category))return false;const text=clean([p.title,p.description,...p.tags].join(' '));if(q&&!text.includes(q))return false;if(type==='speaking'&&!p.categories.includes('speaking')&&!text.includes('speaking')&&!text.includes('konwers'))return false;if(type==='grammar'&&!text.includes('gramaty')&&!text.includes('grammar'))return false;if(type==='revision'&&!['powtor','sprawdz','test','revision','egzamin'].some(t=>text.includes(t)))return false;return true;}).slice().reverse();
  if(category.startsWith('klasa-')){const grade=Number(category.split('-')[1]);filtered.sort((a,b)=>Number(b.primaryGrades.includes(grade))-Number(a.primaryGrades.includes(grade)));}
- const currentLabel=category==='all'?'Wszystkie klasy':catalog.categories.find(c=>c.id===category).label;$('catalogResult').textContent=currentLabel+' · '+materialLabel(filtered.length);const grid=$('productGrid');grid.replaceChildren();filtered.slice(0,limit).forEach(p=>{const download=p.free && /^downloads\/[A-Za-z0-9_-]+\.pdf$/.test(p.url);const offer=download?p.url:safeOffer(p.url);if(!offer)return;const card=makeEl('article','product-card');const imageWrap=makeEl('div','product-image-wrap');const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='Okładka: '+p.title;imageWrap.append(img);if(p.free)imageWrap.append(makeEl('span','free-badge',download?'Freebie':'Bezpłatny'));card.append(imageWrap);const body=makeEl('div','product-body');let grades=p.primaryGrades.length?p.primaryGrades:p.grades;const labels=grades.length===1?'Klasa '+grades[0]:grades.length?'Klasy '+grades.join(', '):p.categories.includes('zerowka')?'Zerówka':'Przedszkole';body.append(makeEl('p','product-meta',labels+' · '+(p.format||'Materiał')),makeEl('h3','',p.title),makeEl('p','product-description',p.description));const link=makeEl('a','product-link');link.href=offer;if(download){link.download='';link.textContent='Pobierz PDF ↓';}else{link.target='_blank';link.rel='noopener noreferrer';link.append(makeEl('span','','Zobacz na Złotym Nauczycielu'),makeEl('span','','↗'));}body.append(link);if(download)window.GMorningDownloads?.attach(link,body);card.append(body);grid.append(card);setThumbnail(img,p);});$('catalogEmpty').hidden=filtered.length>0;$('catalogMore').hidden=filtered.length<=limit;}
+ const currentLabel=category==='all'?'Wszystkie klasy':catalog.categories.find(c=>c.id===category).label;$('catalogResult').textContent=currentLabel+' · '+materialLabel(filtered.length);const grid=$('productGrid');grid.replaceChildren();filtered.slice(0,limit).forEach(p=>{const download=p.free && /^downloads\/[A-Za-z0-9_-]+\.pdf$/.test(p.url);const offer=download?p.url:safeOffer(p.url);if(!offer)return;const card=makeEl('article','product-card');const imageWrap=makeEl('div','product-image-wrap');const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='Okładka: '+p.title;imageWrap.append(img);if(p.free)imageWrap.append(makeEl('span','free-badge',download?'Freebie':'Bezpłatny'));card.append(imageWrap);const body=makeEl('div','product-body');let grades=p.primaryGrades.length?p.primaryGrades:p.grades;const labels=grades.length===1?'Klasa '+grades[0]:grades.length?'Klasy '+grades.join(', '):p.categories.includes('zerowka')?'Zerówka':'Przedszkole';body.append(makeEl('p','product-meta',labels+' · '+(p.format||'Materiał')),makeEl('h3','',p.title),makeEl('p','product-description',p.description));const link=makeEl('a','product-link');link.href=offer;if(download){link.download='';link.textContent='Pobierz PDF ↓';}else{link.target='_blank';link.rel='noopener noreferrer';link.append(makeEl('span','','Zobacz na Złotym Nauczycielu'),makeEl('span','','↗'));}if(download && /^[a-z0-9-]+[.]html$/.test(p.film || '')){
+ const watch=makeEl('a','product-link','▶ Obejrzyj film');watch.href=p.film;watch.target='_blank';watch.rel='noopener';watch.style.background='#ffebca';link.style.marginTop='6px';body.append(watch);
+}body.append(link);if(download)window.GMorningDownloads?.attach(link,body);card.append(body);grid.append(card);setThumbnail(img,p);});$('catalogEmpty').hidden=filtered.length>0;$('catalogMore').hidden=filtered.length<=limit;}
 $('catalogSearch').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{limit=12;catalogHash();renderCatalog();},150);});$('catalogType').onchange=()=>{limit=12;catalogHash();renderCatalog();};$('catalogReset').onclick=()=>{category='all';$('catalogSearch').value='';$('catalogType').value='all';limit=12;catalogHash();renderCatalog();};$('catalogMore').onclick=()=>{limit+=12;renderCatalog();};
 fetchJSON('data/catalog.json').then(data=>{catalog=data;$('catalogTotal').textContent=String(data.products.length);$('freeTotal').textContent=String(data.products.filter(p=>p.free).length);renderCatalog();}).catch(()=>{$('catalogResult').textContent='Katalog nie wczytał się. Odśwież stronę, aby spróbować ponownie.';});
 let pendingSpeakingId=null;let speakingCards=[],favorites=[],canSave=true,current=null,pool=[],dealt=0,poolSize=0;const key='gmorning-speaking-favorites-v2';

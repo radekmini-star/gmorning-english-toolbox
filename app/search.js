@@ -42,7 +42,7 @@
       const grades = gradesLabel(p.grades?.length ? p.grades : p.primaryGrades);
       const textbook = textbookLabel(p.textbook);
       const categories = (p.categories || []).map(c => c === 'przedszkole' ? 'przedszkole' : c === 'zerowka' ? 'zerówka' : c.replace(/-/g,' '));
-      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,textbook].filter(Boolean).join(' · '), free:!!p.free, url, download, external:!download, action:download ? 'Pobierz PDF ↓' : 'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
+      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,textbook].filter(Boolean).join(' · '), free:!!p.free, url, download, film:p.film, external:!download, action:download ? 'Pobierz PDF ↓' : 'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
     });
   }
   function addSpeaking(cards) {
@@ -190,6 +190,9 @@
     if(item.download) action.download='';
     if(item.external){action.target='_blank';action.rel='noopener noreferrer';action.setAttribute('aria-label',`${item.action}: ${item.title} (nowa karta)`);}
     else if(item.event)action.addEventListener('click',e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openResult(item);}});
+    if(item.download && /^[a-z0-9-]+[.]html$/.test(item.film || '')){
+      const watch=el('a','','▶ Obejrzyj film');watch.href=item.film;watch.target='_blank';watch.rel='noopener';article.append(watch);
+    }
     article.append(action);
     if(item.download) window.GMorningDownloads?.attach(action, article);
     return article;
