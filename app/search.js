@@ -6,6 +6,8 @@
   const TYPE_LABELS = {material:'Materiał', game:'Gra', speaking:'Speaking', lesson:'Zadanie', tool:'Narzędzie'};
   const TYPE_FILTERS = new Set(['all', ...Object.keys(TYPE_LABELS)]);
   const PAGE_SIZE = 24;
+  const filters = Array.from($('searchFilters').querySelectorAll('[data-search-type]'), button =>
+    ({button, key:button.dataset.searchType, label:button.textContent}));
   let docs = [], loaded = false, missing = [], query = '', type = 'all', limit = PAGE_SIZE, debounce;
 
   function normalize(value) {
@@ -36,7 +38,9 @@
     docs.push({...item, gradeTags, searchText:normalize(text), searchTitle:normalize(item.title)});
   }
   function addCatalog(products) {
-    (products || []).forEach(p => {
+    // Match the newest-first order and tie break used in "Co nowego".
+    const published = p => Date.parse(p.addedAt) || Date.parse(p.snapshotDate) || 0;
+    (products || []).slice().reverse().sort((a,b) => published(b) - published(a)).forEach(p => {
       const download = p.free && /^downloads\/[A-Za-z0-9_-]+\.pdf$/.test(p.url);
       const url = download ? p.url : externalMaterialURL(p.url); if (!url || !p.title) return;
       const grades = gradesLabel(p.grades?.length ? p.grades : p.primaryGrades);
@@ -96,16 +100,29 @@
     const aliases = {klasy:'klasa',klasie:'klasa',klase:'klasa',material:'material',materialy:'material',materialow:'material',darmowy:'darmow',darmowe:'darmow',darmowych:'darmow',zwierzat:'zwierz',zwierzeta:'zwierz',zwierzecy:'zwierz',narzedzia:'narzedz',narzedzie:'narzedz',zadania:'zadan',zadanie:'zadan',zadaniu:'zadan',uczniowie:'uczni',uczniow:'uczni',ucznia:'uczni'};
     return normalize(value).split(/[^a-z0-9]+/).filter(Boolean).map(t => aliases[t] || t).slice(0,20);
   }
+  function browseAll(items) {
+    // Keep pairs together on desktop and show every category in the first batch.
+    const groups = ['material','game','tool','speaking','lesson'].map(kind =>
+      items.filter(doc => doc.type === kind));
+    const ordered = [];
+    const longest = Math.max(...groups.map(group => group.length));
+    for (let i = 0; i < longest; i += 2) {
+      for (const group of groups) ordered.push(...group.slice(i, i + 2));
+    }
+    return ordered;
+  }
   function findMatches() {
     const tokens = termsFor(query), terms = [], grades = [];
     for (let i = 0; i < tokens.length; i++) {
       if (tokens[i] === 'klasa' && /^[1-8]$/.test(tokens[i + 1] || '')) grades.push(tokens[++i]);
       else terms.push(tokens[i]);
     }
-    let result = docs.filter(d => (type === 'all' || d.type === type) && grades.every(g => d.gradeTags.includes(g)) && terms.every(t => d.searchText.includes(t)));
+    const matches = docs.filter(d => grades.every(g => d.gradeTags.includes(g)) && terms.every(t => d.searchText.includes(t)));
+    const counts = {all:matches.length};
+    for (const doc of matches) counts[doc.type] = (counts[doc.type] || 0) + 1;
+    let result = type === 'all' ? matches : matches.filter(d => d.type === type);
     if (tokens.length) result = result.map(d => ({doc:d,score:(d.searchTitle.includes(normalize(query))?50:0)+terms.reduce((s,t)=>s+(d.searchTitle.includes(t)?5:0),0)})).sort((a,b)=>b.score-a.score || a.doc.title.localeCompare(b.doc.title,'pl')).map(r=>r.doc);
-    else if (type === 'all') result = result.filter(d => d.type === 'tool' || d.type === 'game');
-    return result;
+    return {result, counts};
   }
   function el(tag, className, value) {
     const node = document.createElement(tag); if (className) node.className = className; if (value != null) node.textContent = value; return node;
@@ -198,15 +215,17 @@
     return article;
   }
   function render() {
-    const result=findMatches();
+    const {result, counts}=findMatches();
     $('searchResults').replaceChildren(...result.slice(0,limit).map(card));
     $('searchEmpty').hidden=!loaded || result.length>0;
     $('searchMore').hidden=result.length<=limit;
-    $('searchFilters').querySelectorAll('[data-search-type]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.searchType===type)));
+    for (const {button, key, label} of filters) {
+      button.setAttribute('aria-pressed', String(key === type));
+      button.textContent = loaded ? `${label} (${counts[key] || 0})` : label;
+    }
     $('searchSuggestions').hidden=!!query.trim();
     if(!loaded)$('searchStatus').textContent='Wczytuję materiały i pomysły…';
-    else if(!query.trim()&&type==='all')$('searchStatus').textContent=`Wpisz hasło, aby przeszukać ${docs.length} materiałów, gier, kart i narzędzi. Na początek: szybkie skróty.`;
-    else $('searchStatus').textContent=`Wyniki: ${result.length}${query.trim()?` dla „${query.trim()}”`:''}${result.length>limit?` · pokazuję ${limit}`:''}.`;
+    else $('searchStatus').textContent=`Wyniki${query.trim()?` dla „${query.trim()}”`:''} · ${result.length>limit?`${limit} z `:''}${result.length}`;
     if(loaded&&missing.length)$('searchStatus').textContent+=` Nie udało się wczytać: ${missing.join(', ')}. Odśwież stronę, aby spróbować ponownie.`;
   }
   function getRoute() { return location.hash.slice(1).split('?')[0]; }
@@ -246,7 +265,7 @@
   window.addEventListener('hashchange',syncFromHash);
   window.addEventListener('hashchange',()=>{if(previewDialog?.open)previewDialog.close();});
 
-  addTools();syncFromHash();
+  syncFromHash();
   const sources=[
     ['data/catalog.json','products','materiały',addCatalog],
     ['data/speaking.json','cards','speaking',addSpeaking],
@@ -255,6 +274,8 @@
   ];
   Promise.allSettled(sources.map(async([url,key])=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();if(!Array.isArray(data[key]))throw new Error('Invalid data');return data[key];})).then(results=>{
     results.forEach((result,index)=>{if(result.status==='fulfilled')sources[index][3](result.value);else missing.push(sources[index][2]);});
+    addTools();
+    docs = browseAll(docs);
     loaded=true;render();
   });
 })();
