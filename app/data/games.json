@@ -1,6 +1,41 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "games": [
+    {
+      "id": "whats-the-time",
+      "title": "What’s the time?",
+      "description": "Odczytaj godzinę, znajdź właściwy zegar i ustaw wskazówki. W trybie Speaking odegrajcie w parach 10 dialogów o codziennych czynnościach. Trzy poziomy trudności i opcjonalna gra dwóch drużyn.",
+      "grades": [
+        "4"
+      ],
+      "level": "A1",
+      "topics": [
+        "time",
+        "telling the time",
+        "what's the time",
+        "clock",
+        "zegar",
+        "godziny",
+        "godzina",
+        "czas",
+        "o’clock",
+        "half past",
+        "quarter past",
+        "quarter to",
+        "speaking",
+        "rozmowy w parach",
+        "daily routines",
+        "tablica interaktywna"
+      ],
+      "url": "games/whats-the-time.html",
+      "source": "GMorning!English – What’s the time?",
+      "assetBytes": 95522,
+      "thumbnail": "assets/game-previews/whats-the-time.jpg",
+      "thumbnailAlt": "What’s the time? – miętowy budzik pokazuje kwadrans po dziesiątej. Klasa 4, Quiz i Speaking.",
+      "thumbnailWidth": 1100,
+      "thumbnailHeight": 618,
+      "addedAt": "2026-12-22T08:25:57Z"
+    },
     {
       "id": "winter-in-alaska",
       "title": "Winter in Alaska",
