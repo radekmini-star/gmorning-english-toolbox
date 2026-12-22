@@ -1,8 +1,25 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Missing Photo | GMorningEnglish</title>
-<style>*{box-sizing:border-box}body{margin:0;color:#1c3940;background:#faf6ec;font:17px/1.5 system-ui,sans-serif}main{width:min(94%,1000px);margin:2vh auto}a{color:#185645;text-underline-offset:4px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:12px 0}video{display:block;width:100%;aspect-ratio:16/9;max-height:68vh;background:#122832;border-radius:16px}header,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0}section a{padding:12px 18px;font-weight:700;color:white;background:#235849;border-radius:12px;text-decoration:none}p{margin:6px 0}small{color:#485f5c}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;color:#1c3940;background:#faf6ec;font:17px/1.5 system-ui,sans-serif}main{width:min(94%,1000px);margin:2vh auto}a{color:#185645;text-underline-offset:4px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:12px 0}video{display:block;width:100%;aspect-ratio:16/9;max-height:68vh;background:#122832;border-radius:16px}header,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0}section a{padding:12px 18px;font-weight:700;color:white;background:#235849;border-radius:12px;text-decoration:none}p{margin:6px 0}small{color:#485f5c}
+/* Match the film player's green and cream palette. */
+section.download-panel{gap:12px;padding:12px;background:#fffdf7;border:1px solid #e4e6d9;border-radius:16px}
+.download-panel a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px}
+.download-panel a:hover{background:#194638}
+.download-panel a:focus-visible{outline:3px solid #8a9e49;outline-offset:3px}
+.download-details{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:100%}
+.download-count{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 11px;color:#235849;background:#e8f1e7;border:1px solid #d5e5d7;border-radius:999px;font-size:14px;line-height:1.35}
+.download-count svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.download-count strong{font-variant-numeric:tabular-nums}
+@media(max-width:540px){section.download-panel{align-items:flex-start;flex-direction:column}.download-panel a{width:100%}.download-details{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}}
+</style></head>
 <body><main><header><a href="./#darmowe?klasa=klasa-4">← Darmowe materiały dla klasy 4</a><small>GMorningEnglish · Radosław Minicki</small></header>
 <h1 lang="en">The Missing Photo</h1><p>Klasa 4 · A1 · Rodzina · 3 min 26 s · Angielskie napisy</p>
 <video controls playsinline preload="metadata" poster="missing-photo.webp" aria-label="The Missing Photo – film po angielsku" src="downloads/The_Missing_Photo.mp4"></video>
-<section><a download href="downloads/The_Missing_Photo_3_karty.pdf">Pobierz 3 karty pracy (PDF) ↓</a><small>Bezpłatnie · A4 · 3 strony</small></section>
-<p>Podczas oglądania zwróć uwagę na rodziny Mii i Bena. Kto zabrał zdjęcie i gdzie się z nim schował?</p></main><script src="downloads.js?v=1"></script></body></html>
+<section class="download-panel"><a id="worksheet-download" download href="downloads/The_Missing_Photo_3_karty.pdf">Pobierz 3 karty pracy (PDF) ↓</a><div class="download-details" id="worksheet-download-details"><small>Bezpłatnie · A4 · 3 strony</small></div></section>
+<p>Podczas oglądania zwróć uwagę na rodziny Mii i Bena. Kto zabrał zdjęcie i gdzie się z nim schował?</p></main><script src="downloads.js?v=1"></script>
+<script>
+  window.GMorningDownloads?.attach(
+    document.getElementById("worksheet-download"),
+    document.getElementById("worksheet-download-details")
+  );
+</script></body></html>
