@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pl" spellcheck="false"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132f4c"><meta name="description" content="GMorning! Lesson Studio — materiały do angielskiego, speaking, plan lekcji, biała tablica i narzędzia dla nauczycieli."><title>GMorning! Lesson Studio — materiały i dobre lekcje</title><link rel="icon" type="image/webp" sizes="192x192" href="assets/brand/gmorning-mark.webp"><link rel="stylesheet" href="base.css?v=2">
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=3">
 <link rel="stylesheet" href="search-style.css?v=3">
 <link rel="stylesheet" href="lesson-style.css?v=3">
 <link rel="stylesheet" href="coupon-style.css?v=4">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="worksheets-style.css?v=2">
 <link rel="stylesheet" href="theme.css?v=5" media="screen"><link rel="stylesheet" href="latest.css?v=1" media="screen">
 <script src="downloads.js?v=1" defer></script>
-<script src="studio.js?v=10" defer></script>
+<script src="studio.js?v=11" defer></script>
 <script src="tools.js?v=3" defer></script>
 <script src="noise.js?v=2" defer></script>
 <script src="reveal.js?v=2" defer></script>
@@ -22,7 +22,7 @@
 <script src="classes.js?v=2" defer></script>
 <script src="calendar.js?v=2" defer></script>
 <script src="worksheets.js?v=3" defer></script>
-<script src="search.js?v=11" defer></script>
+<script src="search.js?v=12" defer></script>
 <link rel="stylesheet" href="visits.css?v=1"><script src="visits.js?v=1" defer></script><link rel="stylesheet" href="morning.css?v=1" media="screen">
 <link rel="stylesheet" href="downloads.css?v=1">
 <link rel="stylesheet" href="noise.css?v=1"></head><body>
@@ -54,7 +54,7 @@
        <button class="primary hero-cta" id="browseCatalog" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Przeglądaj materiały</button>
        <a class="hero-cta hero-toolbox-link" href="#speaking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12h8m4 0h8M10 11h4v4h-4z"/><rect x="2" y="7" width="20" height="14" rx="3"/></svg>Otwórz narzędzia</a>
      </div>
-     <div class="catalog-stats"><span><strong id="catalogTotal">…</strong> materiałów</span><span><strong id="freeTotal">…</strong> darmowych</span><span><strong>10</strong> katalogów</span></div>
+     <div class="catalog-stats"><span><strong id="catalogTotal">…</strong> materiałów</span><span><strong id="freeTotal">…</strong> darmowych</span><span><strong id="catalogCount">…</strong> katalogów</span></div>
    </div>
  </div>
  <section class="home-toolbox" aria-labelledby="homeToolboxHeading">
@@ -77,9 +77,9 @@
      </a>
    </div>
  </section>
- <h2 class="section-title" id="catalogClassesHeading" tabindex="-1">Dla jakiej klasy szukasz?</h2><div id="categoryGrid" class="category-grid" aria-label="Katalogi według klasy"></div>
+ <h2 class="section-title" id="catalogClassesHeading" tabindex="-1">Wybierz kategorię</h2><div id="categoryGrid" class="category-grid" aria-label="Kategorie materiałów"></div>
  <div class="catalog-toolbar"><div class="search-field"><label for="catalogSearch">Znajdź temat lub podręcznik</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="catalogSearch" type="search" placeholder="np. have got, Together 4, speaking" autocomplete="off"></div><div><label for="catalogType">Rodzaj materiału</label><select id="catalogType"><option value="all">Wszystkie rodzaje</option><option value="speaking">Speaking</option><option value="grammar">Gramatyka</option><option value="revision">Powtórki i sprawdziany</option></select></div></div>
- <div class="catalog-meta"><span id="catalogResult" role="status">Wczytuję katalog…</span><button id="catalogReset" class="link-button" type="button">Pokaż wszystkie</button></div><div id="productGrid" class="product-grid"></div><p id="catalogEmpty" class="catalog-empty" hidden>Nie ma jeszcze materiału pasującego do tych filtrów. Spróbuj innego hasła lub wybierz wszystkie klasy.</p><button id="catalogMore" class="load-more" type="button" hidden>Pokaż kolejne materiały</button><p class="catalog-footnote">Materiały oznaczone jako Freebie pobierzesz bezpośrednio tutaj. Pozostałe karty prowadzą do ofert na Złotym Nauczycielu.</p>
+ <div class="catalog-meta"><span id="catalogResult" role="status">Wczytuję katalog…</span><button id="catalogReset" class="link-button" type="button">Pokaż wszystkie</button></div><div id="productGrid" class="product-grid"></div><p id="catalogEmpty" class="catalog-empty" hidden>Nie ma jeszcze materiału pasującego do tych filtrów. Spróbuj innego hasła lub wybierz wszystkie kategorie.</p><button id="catalogMore" class="load-more" type="button" hidden>Pokaż kolejne materiały</button><p class="catalog-footnote">Materiały oznaczone jako Freebie pobierzesz bezpośrednio tutaj. Pozostałe materiały znajdziesz na Złotym Nauczycielu lub w Sklepie Nauczyciela.</p>
 </section>
 
 <section id="toolsPage" class="studio-page" hidden><div class="page-heading"><p class="eyebrow">SPEAKING & CLASSROOM TOOLS</p><h1>Niech rozmowa się zacznie.</h1><p>Małe zadania, które dają uczniom głos. I narzędzia, które ułatwiają lekcję.</p></div> <nav class="tabs" role="tablist" aria-label="Narzędzia lekcyjne">

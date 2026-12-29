@@ -29,6 +29,7 @@
     return [value.series, value.grade].filter(part => typeof part === 'string' || (typeof part === 'number' && Number.isFinite(part))).map(part => String(part).trim()).filter(Boolean).join(' ');
   }
   function externalMaterialURL(value) {
+    if (window.GMorningOffers.isTeacherStore(value)) return value;
     try { const url = new URL(value); return url.protocol === 'https:' && ['zlotynauczyciel.pl','www.zlotynauczyciel.pl'].includes(url.hostname) ? url.href : null; }
     catch { return null; }
   }
@@ -43,10 +44,10 @@
     (products || []).slice().reverse().sort((a,b) => published(b) - published(a)).forEach(p => {
       const download = p.free && /^downloads\/[A-Za-z0-9_-]+\.pdf$/.test(p.url);
       const url = download ? p.url : externalMaterialURL(p.url); if (!url || !p.title) return;
-      const grades = gradesLabel(p.grades?.length ? p.grades : p.primaryGrades);
+      const grades = p.categories?.includes("dla-nauczyciela") ? "Dla nauczyciela" : gradesLabel(p.grades?.length ? p.grades : p.primaryGrades);
       const textbook = textbookLabel(p.textbook);
       const categories = (p.categories || []).map(c => c === 'przedszkole' ? 'przedszkole' : c === 'zerowka' ? 'zerówka' : c.replace(/-/g,' '));
-      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,textbook].filter(Boolean).join(' · '), free:!!p.free, url, download, film:p.film, external:!download, action:download ? 'Pobierz PDF ↓' : 'Zobacz na ZłotyNauczyciel'}, [p.tags,categories,textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
+      addDoc({id:`material:${p.id}`, type:'material', title:p.title, description:p.description || '', meta:[grades,p.format,textbook].filter(Boolean).join(' · '), free:!!p.free, url, download, film:p.film, external:!download, action:download ? 'Pobierz PDF ↓' : window.GMorningOffers.offerLabel(url)}, [p.tags,categories,textbook,p.languageLevel,p.free?'darmowe za darmo bezpłatne free':'', 'materiały karta pracy karty worksheets']);
     });
   }
   function addSpeaking(cards) {
