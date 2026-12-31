@@ -1,10 +1,12 @@
 # GMorning! Lesson Studio
 
-Public site: https://gmorning-toolbox-app.onrender.com/
+Public site: https://gmorning-english-toolbox.onrender.com/
 
-This is a static, framework-free application. Render serves `app/` from branch `main` of `radekmini-star/gmorning-english-toolbox`. Build command: `test -s app/index.html`. Auto-deploy is disabled; deploy explicitly after committing and verify the deployed commit and public UI.
+This is a static, framework-free application. The Render static site `gmorning-english-toolbox` serves `app/` from branch `main` of `radekmini-star/gmorning-english-toolbox`. Auto-deploy is disabled. Verify the deployed commit and public site after a manual deployment.
 
-Render workspace: `tea-dc9sqrnlk1mc738bv36g`. Service: `srv-dca3j48m7kps739tnufg`.
+The Render build checks the home and winter materials and rewrites a legacy hostname. Keep production URLs correct in source even without that rewrite. Use root-relative navigation and absolute HTTPS sharing metadata for `/ferie/` and `/off-duty/`. Run `node --test tests/public-links.test.cjs` after changing these URLs.
+
+Only the exact production origin may contact CountAPI. Both landing pages load `visits.js` with `data-track-only` to share the 30-minute visit window with the home page. The daily count uses Europe/Warsaw. Keep the existing visit keys, localStorage markers and PDF key prefix across deployments. The old service identifier in the keys preserves the shared history.
 
 ## Structure
 

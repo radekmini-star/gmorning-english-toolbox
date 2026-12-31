@@ -4,10 +4,17 @@
   const total = document.getElementById('visitTotal');
   const today = document.getElementById('visitToday');
   const note = document.getElementById('visitStatsNote');
-  if (!total || !today || !note) return;
-  if (location.hostname !== 'gmorning-toolbox-app.onrender.com') {
-    total.textContent = '—'; today.textContent = '—';
-    note.textContent = 'Licznik działa na opublikowanej stronie.';
+  // Direct links to the PDF pages share the site's visit window without a footer.
+  const trackOnly = document.currentScript?.hasAttribute('data-track-only');
+  if (!trackOnly && (!total || !today || !note)) return;
+  function unavailable(message) {
+    if (trackOnly) return;
+    total.textContent = '—';
+    today.textContent = '—';
+    note.textContent = message;
+  }
+  if (location.origin !== 'https://gmorning-english-toolbox.onrender.com') {
+    unavailable('Licznik działa na opublikowanej stronie.');
     return;
   }
   const base = 'https://countapi.mileshilliard.com/api/v1';
@@ -17,24 +24,38 @@
   const day = ['year','month','day'].map(name=>dateParts.find(part=>part.type===name).value).join('');
   const format = new Intl.NumberFormat('pl-PL');
   let errors = 0;
+  let leaving = false;
+  window.addEventListener('pagehide', () => { leaving = true; }, {once:true});
   async function showCount(counterKey, node, storageKey) {
     const now = Date.now();
     let last = 0;
     try { last = Number(localStorage.getItem(storageKey)) || 0; } catch {}
     const increment = now - last >= interval || last > now;
+    if (trackOnly && !increment) return;
     const controller = new AbortController();
     const timeout = setTimeout(()=>controller.abort(), 8000);
+    // A user can follow the catalogue link before the keepalive response arrives.
+    // Mark this window now so the next document cannot send a second hit.
+    if (increment) { try { localStorage.setItem(storageKey, String(now)); } catch {} }
     try {
       const response = await fetch(`${base}/${increment?'hit':'get'}/${counterKey}`, {
-        signal:controller.signal, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'
+        signal:controller.signal, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', keepalive:increment
       });
       if (!response.ok) throw new Error('Counter unavailable');
       const data = await response.json();
       const count = Number(data.value);
       if (!Number.isSafeInteger(count) || count < 0 || data.value === null || data.value === '' || !['string','number'].includes(typeof data.value)) throw new Error('Invalid counter');
-      node.textContent = format.format(count);
-      if (increment) { try { localStorage.setItem(storageKey, String(now)); } catch {} }
+      if (!trackOnly) node.textContent = format.format(count);
     } catch {
+      // Navigation can cancel the response after the service received the hit.
+      if (leaving) return;
+      // On failure release only our own marker, never a later tab's visit.
+      if (increment) {
+        try {
+          if (localStorage.getItem(storageKey) === String(now)) localStorage.removeItem(storageKey);
+        } catch {}
+      }
+      if (trackOnly) return;
       errors++;
       node.textContent = '—';
       note.textContent = errors > 1 ? 'Statystyki są chwilowo niedostępne.' : 'Część statystyk jest chwilowo niedostępna.';
@@ -47,8 +68,7 @@
   ]);
   if (navigator.locks?.request) {
     navigator.locks.request('gmorning-visit-counter-v1', loadCounts).catch(() => {
-      total.textContent = '—'; today.textContent = '—';
-      note.textContent = 'Statystyki są chwilowo niedostępne.';
+      unavailable('Statystyki są chwilowo niedostępne.');
     });
   } else { loadCounts(); }
 })();

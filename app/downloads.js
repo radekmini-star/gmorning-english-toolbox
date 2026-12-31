@@ -1,7 +1,7 @@
 /* Shared counts of PDF download clicks. Never blocks or replaces the PDF link. */
 (() => {
   'use strict';
-  const live = location.hostname === 'gmorning-toolbox-app.onrender.com';
+  const live = location.origin === 'https://gmorning-english-toolbox.onrender.com';
   const base = 'https://countapi.mileshilliard.com/api/v1';
   const prefix = 'gmorning_toolbox_srv_dca3j48m7kps739tnufg_downloads_v1_';
   const note = 'Kliknięcia „Pobierz PDF” od 13 grudnia 2026.';
