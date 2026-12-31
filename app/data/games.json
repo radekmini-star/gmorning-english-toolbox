@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-31",
   "games": [
     {
       "id": "whats-the-time",
@@ -338,7 +338,7 @@
     {
       "id": "radio-rewind",
       "title": "Radio Rewind – Past Simple & Past Continuous",
-      "description": "Posłuchaj 18 krótkich historii. Co się działo, gdy zgasło światło? Co wydarzyło się potem? Wybieraj odpowiedzi i układaj zdarzenia w kolejności. Zagrajcie całą klasą lub w dwóch drużynach. Kartę pracy pobierzesz w grze.",
+      "description": "Posłuchaj 18 krótkich historii z brytyjskim akcentem. Co się działo, gdy zgasło światło? Co wydarzyło się potem? Wybieraj odpowiedzi i układaj zdarzenia w kolejności. Zagrajcie całą klasą lub w dwóch drużynach. Kartę pracy pobierzesz w grze.",
       "grades": [
         "5"
       ],
@@ -358,7 +358,7 @@
       ],
       "url": "games/radio-rewind.html",
       "source": "GMorning!English – Radio Rewind",
-      "assetBytes": 2959988,
+      "assetBytes": 4301650,
       "thumbnail": "assets/game-previews/radio-rewind.jpg",
       "thumbnailAlt": "Radio Rewind – dwoje prowadzących i jamnik przy mikrofonie. Wybór trybu gry, trzech rund i próba dźwięku.",
       "thumbnailWidth": 1366,
