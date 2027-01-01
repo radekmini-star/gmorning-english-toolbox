@@ -18,3 +18,178 @@
   body[data-print="worksheet"] .lw-option:before{content:'○';font-size:14pt;line-height:1.2}
   body[data-print="worksheet"] .lw-options{gap:1mm}
 }
+
+/* Live Worksheets • Soft Sketch */
+@font-face{font-family:LWNunito;src:url("assets/soft-sketch/Nunito_400Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:LWNunito;src:url("assets/soft-sketch/Nunito_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:LWPoppins;src:url("assets/soft-sketch/Poppins_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:LWCaveat;src:url("assets/soft-sketch/Caveat_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+#worksheetsPage{min-width:0}
+#worksheetsPage .lw-topbar{flex-wrap:wrap;background:#f6f5f0!important;margin-bottom:12px}
+.lw-palette{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.lw-palette strong{font:700 26px LWCaveat,cursive;margin-right:8px}
+.lw-palette button{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 13px;border-radius:20px;min-height:40px}
+.lw-palette button:before{content:"";width:16px;height:16px;border-radius:50%;background:linear-gradient(120deg,var(--wash) 50%,var(--accent) 50%)}
+.lw-palette button[aria-pressed=true]{color:var(--pen);background:var(--tint);box-shadow:inset 0 0 0 1px var(--pen);border-color:var(--pen)}
+.lw-block-settings,.lw-sketch-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.lw-subedit{margin-top:10px;border-top:1px solid #e3e5e2;padding:10px 0}
+.lw-subedit summary{cursor:pointer;overflow-wrap:anywhere;font-weight:bold}
+.lw-subedit[open] summary{margin-bottom:10px}
+.lw-student,.lw-editor,.lw-student .lw-area,.lw-picker,.lw-topbar .lw-mode-switch,.lw-sheet-head>div,.lw-set-body>*{min-width:0}
+#worksheetsPage [data-style]{--pen:#26372f;--accent:#647c62;--wash:#dce7d5;--tint:#eef4e9;--sand:#f5efdd;--badge:white}
+#worksheetsPage [data-style=navy]{--pen:#22344d;--accent:#d88543;--wash:#eec6a4;--tint:#fff7ed;--sand:#f1e5d2;--badge:#172537}
+#worksheetsPage [data-style=apricot]{--pen:#354660;--accent:#e8a078;--wash:#f6d6c1;--tint:#fff9f2;--sand:#e9dcc9;--badge:#22344d}
+#worksheetsPage [data-style=classic]{--pen:#22344d;--accent:#8d9cb2;--wash:#e2e8ef;--tint:#eff3f9;--sand:#f3f5f8;--badge:#22344d}
+#worksheetPrintable{overflow-wrap:anywhere}
+.lw-watercolour{display:block;width:135px;max-width:100%;height:100px;object-fit:contain;mix-blend-mode:multiply;margin:auto}
+.lw-sheet-head{display:flex;align-items:center;gap:12px;break-inside:avoid}
+.lw-sheet-head>div{flex:1}
+.lw-sheet-head img{width:23%;height:auto;max-height:105px}
+#worksheetPrintable .lw-paper-identity span{display:flex;gap:0;flex:1;align-items:flex-end}
+.lw-paper-identity span:after{content:"";border-bottom:1px solid var(--accent);flex:1}
+.lw-index{font-weight:700;margin-right:.45em}
+.lw-paper:not(.lw-sketch) .lw-index:after{content:"."}
+.lw-paper:not(.lw-sketch) .lw-sheet+.lw-sheet{margin-top:28px}
+#worksheetPrintable.lw-sketch{color:var(--pen);background:none;box-shadow:none;border:0;padding:0;border-radius:0;font:400 16px/1.38 LWNunito,sans-serif}
+.lw-sketch .lw-sheet{background:white;border:1px solid #e2ded6;border-radius:14px;padding:4.7%;box-shadow:0 6px 26px #2b3f4a0a}
+.lw-sketch .lw-sheet+.lw-sheet{margin-top:22px}
+.lw-sketch .lw-sheet h2,.lw-sketch .lw-brush,.lw-signature strong{position:relative;z-index:0;color:var(--pen)}
+.lw-sketch .lw-sheet h2:before,.lw-sketch .lw-brush:before,.lw-signature strong:before{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:var(--sand);z-index:-1;
+  clip-path:polygon(0 6%,10% 3%,19% 8%,27% 2%,39% 7%,46% 3%,61% 7%,73% 2%,85% 6%,99% 1%,100% 29%,98% 52%,100% 79%,99% 97%,88% 93%,81% 99%,65% 94%,48% 99%,34% 94%,24% 98%,14% 92%,1% 99%,0 65%,1% 42%)
+}
+#worksheetPrintable.lw-sketch h2{font:700 40px/1.2 LWPoppins,sans-serif;font:700 clamp(25px,5.9cqi,43px)/1.2 LWPoppins,sans-serif;letter-spacing:-.04em;padding:.23em .34em .26em;margin:0}
+.lw-sketch .lw-sheet .lw-paper-level{display:block;background:none;margin:4px 0 0;padding:0 6px;font-size:1.04em;font-weight:700;color:var(--pen);white-space:pre-wrap}
+.lw-sketch .lw-sheet .lw-paper-identity{display:flex;gap:0;margin:8px 0 0;font-weight:700;font-size:.95em}
+.lw-sketch .lw-sheet .lw-paper-instructions{font:inherit;color:inherit;margin:12px 0 0}
+.lw-reminder{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;background:var(--tint);border:1px dashed var(--accent);border-radius:14px;padding:10px 14px;margin-top:16px;break-inside:avoid}
+.lw-reminder>div{flex:1 1 8em}
+.lw-reminder strong,.lw-brush,.lw-signature strong,.lw-area[data-layout=pair] .lw-question-label{font:700 1.65em/1.12 LWCaveat,cursive}
+.lw-sketch .lw-grid,.lw-area[data-layout=gallery] .lw-items,.lw-area[data-layout=reading] .lw-items,.lw-area[data-layout=pair] .lw-set-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 5%;align-items:start}
+.lw-grid{margin-top:17px}
+.lw-area[data-layout=gallery]{grid-row:span 2}
+.lw-area[data-layout=wide],.lw-area[data-layout=reading],.lw-area[data-layout=pair]{grid-column:1/-1}
+.lw-brush{display:flex;align-items:center;gap:0;padding:4px 9px 5px 5px;margin:0 0 5px;break-after:avoid;letter-spacing:-.018em}
+.lw-sketch .lw-brush:before{background:var(--wash)}
+.lw-area[data-layout=wide] .lw-brush,.lw-area[data-layout=reading] .lw-brush,.lw-area[data-layout=pair] .lw-brush{max-width:49%}
+.lw-number,.lw-sketch .lw-index{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:var(--accent);color:var(--badge);font:700 .7em/1 LWNunito,sans-serif;width:1.54em;height:1.54em}
+.lw-sketch .lw-index{background:var(--sand);color:var(--pen);font-size:.82em;vertical-align:middle}
+.lw-directions,.lw-set-note{white-space:pre-wrap;margin:0 0 9px;break-after:avoid}
+.lw-set-note{display:flex;gap:15px;align-items:center;padding:10px 14px;border-radius:11px;background:var(--tint)}
+.lw-set-note img{width:37%;height:auto;max-height:170px}
+.lw-area[data-layout=reading] .lw-set-note{background:white;border:1px dashed var(--accent);padding:14px 16px;line-height:1.54}
+.lw-area[data-layout=gallery] .lw-set-note{padding:0;background:none;font-weight:bold;font-size:.95em}
+.lw-area[data-layout=wide] .lw-set-note{background:var(--sand);font-weight:bold;font-size:.94em}
+#worksheetPrintable .lw-area .lw-question-feedback:empty{display:none}
+#worksheetPrintable.lw-sketch .lw-student-question{margin:0;padding:0;border:0;min-width:0}
+.lw-sketch .lw-student-question .lw-question-label{font:inherit;color:inherit;margin:0 0 5px}
+.lw-sketch .lw-area[data-layout=pair] .lw-question-label{font:700 1.4em LWCaveat,cursive}
+.lw-sketch .lw-area[data-layout=pair] .lw-set-note{line-height:1.65}
+.lw-sketch .lw-items>.lw-student-question+.lw-student-question{margin-top:12px!important}
+.lw-sketch .lw-area[data-layout=gallery] .lw-items>.lw-student-question,.lw-sketch .lw-area[data-layout=reading] .lw-items>.lw-student-question{margin-top:0!important}
+.lw-sketch .lw-area .lw-answer-input{font:inherit;color:var(--pen);background:var(--tint);padding:5px 7px;min-height:36px;border-radius:6px;border:1px solid transparent;border-bottom-color:var(--accent)}
+.lw-sketch .lw-inplace .lw-answer-input{width:4em;text-align:center;padding:4px}
+.lw-sketch .lw-area[data-layout=gallery] .lw-inplace .lw-answer-input{width:calc(100% - 2em)}
+.lw-sketch .lw-area .lw-open-input{min-height:88px}
+.lw-sketch .lw-items .lw-open-input{min-height:54px}
+.lw-sketch .lw-area .lw-options{width:100%;display:flex;flex-wrap:wrap;gap:6px}
+.lw-sketch .lw-area .lw-option{display:inline-flex;padding:6px 9px;align-items:center;gap:5px;color:inherit;font:inherit;max-width:100%;background:white}
+.lw-sketch .lw-area .lw-option input{accent-color:var(--pen);margin:0;width:16px;height:16px}
+.lw-sketch .lw-option:has(input:checked){box-shadow:inset 0 0 0 2px var(--accent)}
+.lw-sketch .lw-area .lw-student-question[data-result=incorrect] .lw-answer-input{border-color:#b14a34}
+.lw-sketch .lw-area .lw-student-question[data-result=correct] .lw-answer-input{border-color:#378353}
+.lw-sketch .lw-number{margin-right:9px}
+.lw-sketch .lw-reminder{display:grid;grid-template-columns:1fr 1fr 1.15fr 1.25fr;gap:12px}
+.lw-sketch .lw-paper-identity span:after{margin-left:7px}
+.lw-sketch .lw-paper-identity span+span{margin-left:3%}
+.lw-sketch .lw-sheet .lw-student-question{line-height:1.35}
+.lw-signature{display:flex;align-items:center;gap:12px;margin:18px 0 0;break-inside:avoid}
+.lw-signature span{flex:1;font-size:.77em;border-top:1px solid var(--accent);padding-top:4px}
+.lw-signature span:last-child{text-align:right}
+.lw-signature strong{padding:3px 6%;font-size:1.5em}
+@media screen{
+  #lwStudent{container:lw / inline-size}
+  #worksheetPrintable .lw-area .lw-answer-input{min-width:0}
+  .lw-sketch .lw-area .lw-option{width:auto}
+  .lw-sketch .lw-area .lw-option input{padding:0}
+  .lw-sketch .lw-area .lw-question-feedback{font-weight:700}
+  .lw-area .lw-answer-input.lw-open-input{display:block}
+  #worksheetPrintable .lw-student-question:not(.lw-inplace)>.lw-answer-input{width:100%}
+  @supports not (container-type:inline-size){
+    @media (max-width:740px){
+      .lw-sketch .lw-grid,.lw-area[data-layout=pair] .lw-set-body,.lw-area[data-layout=reading] .lw-items,.lw-sketch .lw-reminder{grid-template-columns:1fr}
+      .lw-sketch .lw-grid .lw-area .lw-brush{max-width:none}
+      .lw-reminder>div>*{display:inline}
+      .lw-reminder>div>div:before{content:" · "}
+      #worksheetPrintable.lw-sketch h2{font-size:25px}
+      .lw-sketch .lw-set-note{flex-wrap:wrap}
+      .lw-sketch .lw-set-note img{width:60%}
+    }
+  }
+  #worksheetsPage .lw-main{grid-template-columns:minmax(0,1fr) clamp(220px,19vw,270px)}
+  .lw-area .lw-answer-input:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+  @container lw (max-width:635px){
+    .lw-sketch .lw-grid,.lw-area[data-layout=pair] .lw-set-body,.lw-area[data-layout=reading] .lw-items{grid-template-columns:1fr}
+    .lw-area[data-layout=wide] .lw-brush,    .lw-area[data-layout=reading] .lw-brush,    .lw-area[data-layout=pair] .lw-brush{max-width:none}
+    .lw-sketch .lw-reminder{grid-template-columns:1fr}
+    .lw-reminder>div>*{display:inline}
+    .lw-reminder>div>div:before{content:" · "}
+    .lw-set-note{flex-wrap:wrap}
+    .lw-set-note img{width:65%}
+    .lw-signature{gap:5px}
+    .lw-signature strong{padding:2px 3%;font-size:1.25em}
+    .lw-sheet-head{gap:4px}
+    .lw-sketch .lw-sheet .lw-paper-identity{gap:0}
+  }
+}
+@media screen and (max-width:1100px){
+  #worksheetsPage .lw-main{grid-template-columns:minmax(0,1fr)}
+  .lw-library{position:static}
+}
+@media screen and (max-width:600px){
+  .lw-block-settings,.lw-sketch-settings{grid-template-columns:minmax(0,1fr)}
+  .lw-palette strong{width:100%}
+  .lw-edit-fields,.lw-exercises,.lw-choice-editor,.lw-edit-card,.lw-library,.lw-topbar .row{min-width:0}
+  .lw-palette button{font-size:13px;padding:6px 9px}
+  #worksheetsPage .lw-picker{width:100%}
+  #worksheetsPage .lw-picker select{flex-basis:100%}
+  #worksheetsPage .lw-mode-switch{margin:0}
+  .lw-edit-fields,.lw-exercises,.lw-choice-editor{grid-template-columns:minmax(0,1fr)}
+}
+@page lwA4{size:A4 portrait;margin:10mm 12mm}
+@media print{
+  body[data-print="worksheet"]{margin:0!important;padding:0!important;background:white!important;page:lwA4}
+  body[data-print="worksheet"] #worksheetPrintable{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body[data-print="worksheet"] #worksheetPrintable.lw-sketch{padding:0!important;color:var(--pen)!important;font-size:12pt!important}
+  #worksheetPrintable .lw-sheet+.lw-sheet{break-before:page;margin-top:0}
+  .lw-sketch .lw-sheet{border:none;box-shadow:none;padding:0}
+  body[data-print="worksheet"] #worksheetPrintable.lw-sketch h2{font-size:32pt!important;color:var(--pen)!important}
+  body[data-print="worksheet"] #worksheetPrintable.lw-sketch .lw-paper-level{color:var(--pen)!important}
+  #worksheetPrintable .lw-sheet-head img{height:23mm}
+  #worksheetPrintable .lw-grid{margin-top:13px;gap:12px 5%}
+  .lw-sketch .lw-area{break-inside:avoid}
+  .lw-sketch .lw-area .lw-question-label{color:var(--pen)!important;line-height:1.35;margin:0}
+  #worksheetPrintable .lw-area .lw-options{display:block}
+  #worksheetPrintable .lw-area .lw-option{display:inline-block;margin:0 4mm 0 0;box-shadow:none;line-height:1.2;padding:.4mm 0!important}
+  #worksheetPrintable .lw-area .lw-option:before{content:"";display:inline-block;width:3mm;height:3mm;border-radius:50%;border:1px solid currentColor;margin-right:1.5mm}
+  #worksheetPrintable .lw-reminder{padding:6px 12px;margin-top:12px;font-size:11.75pt}
+  #worksheetPrintable .lw-items .lw-student-question+.lw-student-question{margin-top:8px!important}
+  #worksheetPrintable .lw-area[data-layout=gallery] .lw-items .lw-student-question,
+  #worksheetPrintable .lw-area[data-layout=reading] .lw-items .lw-student-question{margin-top:0!important}
+  #worksheetPrintable .lw-area[data-layout=normal] .lw-items .lw-inplace+.lw-inplace{margin-top:6px!important}
+  #worksheetPrintable .lw-area[data-layout=wide] .lw-items .lw-student-question+.lw-student-question{margin-top:5px!important}
+  #worksheetPrintable .lw-set-note{padding-top:7px;padding-bottom:7px}
+  #worksheetPrintable .lw-area[data-layout=gallery] .lw-set-note{padding:0}
+  #worksheetPrintable .lw-area[data-layout=reading] .lw-set-note img{height:37mm;margin-left:12px}
+  #worksheetPrintable .lw-area[data-layout=reading] .lw-set-note{padding:8px 16px;line-height:1.42;gap:0}
+  #worksheetPrintable .lw-area[data-layout=reading] .lw-items{row-gap:8px}
+  #worksheetPrintable .lw-area[data-layout=gallery] .lw-watercolour{height:19.8mm;width:100%}
+  #worksheetPrintable .lw-area[data-layout=gallery] .lw-items{row-gap:1mm}
+  #worksheetPrintable.lw-sketch .lw-print-lines{background:none;border-bottom:1px solid var(--accent);height:8mm}
+  #worksheetPrintable.lw-sketch .lw-inplace .lw-print-lines{display:inline-block!important;width:15mm;height:5.5mm;vertical-align:baseline}
+  #worksheetPrintable .lw-area[data-layout=gallery] .lw-inplace .lw-print-lines{width:calc(100% - 2em)}
+  #worksheetPrintable.lw-sketch .lw-long-lines{height:30mm;background:repeating-linear-gradient(transparent 0,transparent 9.7mm,var(--accent) 9.7mm,var(--accent) 10mm);border:none}
+  #worksheetPrintable.lw-sketch .lw-area[data-layout=wide] .lw-items .lw-long-lines{height:7.3mm;border-bottom:1px solid var(--accent);background:none}
+  #worksheetPrintable.lw-sketch .lw-area[data-layout=pair] .lw-long-lines{height:22mm}
+  #worksheetPrintable .lw-signature{margin-top:12px;break-before:avoid}
+}
